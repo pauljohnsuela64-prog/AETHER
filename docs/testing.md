@@ -12,3 +12,11 @@ For installed Chrome in PowerShell use `$env:BROWSER_CHANNEL='chrome'` before br
 GitHub Actions repeats the clean install, checks and Chromium smoke tests on push, pull request or manual dispatch. No deployment. Confirm free runner allowance before enabling hosted runs. Inspect the failing step locally before retrying.
 
 As features arrive, test seeded math and orbit error bounds in Vitest, worker cancellation and IndexedDB migrations in integration tests, and keyboard, touch, reduced motion, GPU failure and export in browser tests. Compare deterministic scene screenshots on a fixed browser and GPU. Review real-device performance separately.
+
+## Phase 01
+
+npm run check also checks route isolation and frame statistics. The default browser run includes the original two foundation checks, the unavailable-WebGL path and live mode switching. Use a WebGL 2 capable browser for the live path.
+
+For the optional evidence run, build first and stop preview. In Git Bash run `BROWSER_CHANNEL=chrome STUDY=full npm run test:e2e -- profile --reporter=list`. It writes six matched images in docs/screens and prints one JSON record per trial. STUDY=quick shortens the run for troubleshooting and also rewrites the images. Leave STUDY unset during ordinary test runs. No network service is required after installing packages and a browser.
+
+Use `BROWSER_CHANNEL=chrome CAPTURE_TARGETS=1 npm run test:e2e -- --workers=1` to include five entry cycles and regenerate Saturn and Mars captures. The long profile is separate.

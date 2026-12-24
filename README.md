@@ -15,3 +15,7 @@ Run `npm run check` for lint, types, unit tests and a production build in dist/.
 - [Acceptance](docs/acceptance.md) and [progress](PROGRESS.md)
 
 PolPol slug is `aether`. The source repository owns implementation and progress. The central workspace holds the brief and local continuity records.
+
+## Phase 01 · Visual experiments
+
+Use the comparison link at / or visit /experiments/a, /experiments/b or /experiments/c directly. See [routes, controls, screenshots and trade-offs](docs/experiments.md), [measurements](docs/performance.md) and [owner acceptance](docs/acceptance.md). Three.js and React Three Fiber load only on study routes. The owner approved D — Hybrid as a future direction. A, B and C remain the three working studies.

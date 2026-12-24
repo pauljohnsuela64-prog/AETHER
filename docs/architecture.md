@@ -1,6 +1,6 @@
 # Architecture and decisions
 
-## Current boundary
+## Foundation boundary
 
 Vite transforms index.html and src/main.tsx into static files. The entry point finds the root element and mounts App, the component that describes the status screen. React StrictMode helps expose unsafe side effects during development. TypeScript checks contracts separately because bundling alone does not verify types. The app needs no server logic, router, storage, GPU or remote assets.
 
@@ -16,3 +16,11 @@ Introduce these modules only when their first approved use arrives. This keeps t
 - Capture will export on demand. Observatory will access versioned IndexedDB records through a storage adapter. Handle quota failures visibly, support deletion and keep user content local. Browser data can be cleared, so provide export before promising persistence.
 
 No backend, tracking or cloud synchronization is planned. Revisit these decisions only with explicit scope and budget review.
+
+## Phase 01 · Isolated experiments
+
+src/main.tsx matches the three explicit paths using experiments/study.ts. React.lazy defers Laboratory.tsx, its CSS, Three.js and React Three Fiber until a study opens. The root still renders App without creating a GPU context. Browser history switches concepts in place. No router or global store is needed.
+
+Laboratory owns the accessible buttons, selected planet, fallback and motion preference. Scene.tsx owns one Canvas, seeded points, a single lit target, orbit controls and GLSL materials. OrbitControls from Three.js handles gestures. The React ref forwards explicit keyboard and button commands to the camera. Frame callbacks update the planet directly and send a summary to React roughly once per second. Resource counters describe the prior completed render. Texture objects come from useLoader. On target changes the previous GPU maps are disposed and Three can upload cached images again. Canvas unmount frees scene geometry. The experiment is not the Phase 03 engine.
+
+Browser support is checked before the scene renders. Context loss, failed asset loads or rendering errors switch to text mode. Reload restores the trial after resolving the problem.

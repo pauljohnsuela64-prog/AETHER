@@ -1,11 +1,11 @@
 # AETHER roadmap
 
-Each row is a separate owner review. Only 00 is authorized. Future exits are proposals within a ₱0 budget.
+Each row is a separate owner review. Phase 00 is closed. Phase 01 is owner accepted. Phase 02 has not started and requires separate authorization. Future exits are proposals within a ₱0 budget.
 
 | Phase | Deliverable | Exit demonstration |
 | --- | --- | --- |
 | 00 | Project foundation | Pass [acceptance checks](docs/acceptance.md) and record owner sign-off |
-| 01 | Visual experiments | Compare two isolated rendering studies with frame times and select one |
+| 01 | Visual experiments | Owner accepted [D — Hybrid](docs/experiments.md#owner-decision) on December 24, 2026. All six checks passed. Publication and remote CI pending. |
 | 02 | Design system | Review responsive type, color, focus and reduced motion examples |
 | 03 | Rendering engine | Mount, resize and dispose a scene repeatedly with a GPU-unavailable fallback |
 | 04 | Homepage | Reach all five experience entry points by keyboard and touch with availability indicated |
