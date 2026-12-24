@@ -1,0 +1,17 @@
+# AETHER
+
+An interactive universe for curious visitors, learners and creators. Phase 00 serves a static status screen. Explore, Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
+
+## Local development
+
+Use Node 24 and npm from the repository root. Run `npm ci`, then `npm run dev` and open the local URL Vite prints. Stop with Ctrl+C. No account, keys, API or paid service is required.
+
+Run `npm run check` for lint, types, unit tests and a production build in dist/. Use `npm run preview` to inspect that build. Stop preview before [browser testing](docs/testing.md).
+
+## Project records
+
+- [Architecture](docs/architecture.md) and [performance budgets](docs/performance.md)
+- [Asset policy](docs/assets.md) and [agent instructions](AGENTS.md)
+- [Acceptance](docs/acceptance.md) and [progress](PROGRESS.md)
+
+PolPol slug is `aether`. The source repository owns implementation and progress. The central workspace holds the brief and local continuity records.
