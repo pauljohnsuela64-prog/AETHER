@@ -1,0 +1,51 @@
+@font-face{font-family:Cormorant;src:url('/fonts/cormorant-garamond/cormorant-garamond-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope/manrope-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Plex;src:url('/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-display:swap}
+
+.shell {
+  color-scheme:dark;
+  --void:#05070d;
+  --surface:#0d1420;
+  --white:#f0f3f8;
+  --blue:#7dbce8;
+  --gold:#c9a77c;
+  --teal:#779c91;
+  --muted:#aab8ca;
+  --danger:#ffab9e;
+  --divider:#283445;
+  --control:#64778d;
+  --border:1px solid var(--divider);
+  --outline:1px solid var(--control);
+  --radius:8px;
+  --panel-radius:16px;
+  --lift:0 14px 48px #0009;
+  --float:0 32px 96px #000c;
+  --xs:4px;
+  --sm:8px;
+  --md:12px;
+  --lg:16px;
+  --xl:24px;
+  --xxl:32px;
+  --gutter:clamp(16px,6vw,96px);
+  --editorial:Cormorant,Georgia,serif;
+  --body:Manrope,system-ui,sans-serif;
+  --mono:Plex,monospace;
+  --title:clamp(3rem,6.4vw,6.25rem);
+  --section:clamp(1.7rem,2.1vw,2.2rem);
+  --text:1rem;
+  --small:.875rem;
+  --label:.75rem;
+  --fast:160ms;
+  --enter:420ms;
+  --ease:cubic-bezier(.22,.7,.3,1);
+}
+.shell[data-contrast=true] {
+  --void:#000;
+  --surface:#05070d;
+  --muted:var(--white);
+  --divider:#8499ae;
+  --control:var(--white);
+  --teal:#a7e3ce;
+}
+.shell[data-reduced=true]{--fast:0ms;--enter:0ms}
+@media(prefers-reduced-motion:reduce){.shell{--fast:0ms;--enter:0ms}}
