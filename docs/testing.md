@@ -20,3 +20,7 @@ npm run check also checks route isolation and frame statistics. The default brow
 For the optional evidence run, build first and stop preview. In Git Bash run `BROWSER_CHANNEL=chrome STUDY=full npm run test:e2e -- profile --reporter=list`. It writes six matched images in docs/screens and prints one JSON record per trial. STUDY=quick shortens the run for troubleshooting and also rewrites the images. Leave STUDY unset during ordinary test runs. No network service is required after installing packages and a browser.
 
 Use `BROWSER_CHANNEL=chrome CAPTURE_TARGETS=1 npm run test:e2e -- --workers=1` to include five entry cycles and regenerate Saturn and Mars captures. The long profile is separate.
+
+## Phase 02
+
+Use npm run check and then BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 in Git Bash. The shell suite includes route, keyboard, contrast preference, blocked storage, local asset, viewport and axe checks. Use SHELL_EVIDENCE=1 to refresh only the Phase 02 screenshots under docs/shell. Run BROWSER_CHANNEL=chrome CAPTURE_TARGETS=1 npm run test:e2e -- --grep 'five round trips' to repeat the optional cycle test without refreshing Phase 01 images. Leave STUDY unset. See [results and limitations](design-system.md).

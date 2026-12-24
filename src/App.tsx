@@ -1,12 +1,93 @@
-export function App() {
-  return (
-    <main style={{ display: 'grid', minHeight: '100svh', placeItems: 'center', fontFamily: 'system-ui' }}>
-      <div style={{ padding: '1.5rem', textAlign: 'center' }}>
-        <p style={{ color: '#9bcfff', letterSpacing: '0.14em' }}>PHASE 00</p>
-        <h1 style={{ fontSize: 'clamp(2rem, 9vw, 5rem)', letterSpacing: '0.12em', margin: 0 }}>AETHER</h1>
-        <p>Project foundation</p>
-        <a style={{color: "#9bcfff"}} href="/experiments/a">Compare visual studies →</a>
+import { useEffect, useState } from 'react'
+import { Button, Dialog, Icon, IconButton } from './ui/components'
+import { Eclipse } from './ui/Eclipse'
+import { Showcase } from './ui/Showcase'
+import './ui/tokens.css'
+import './ui/shell.css'
+
+const routes = ['Explore','Discover','Create','Simulate','Capture']
+
+function usePreference(key:string) {
+  const [enabled,set] = useState(() => {
+    try { return localStorage.getItem(key)==='true' }
+    catch { return false }
+  })
+  return [enabled, (value:boolean) => {
+    set(value)
+    try { localStorage.setItem(key,String(value)) }
+    catch { /* Session-only behavior when storage is blocked. */ }
+  }] as const
+}
+
+export function App({path='/'}:{path?:string}) {
+  const [preferences,show] = useState(false)
+  const [menu,expand] = useState(false)
+  const [reduced,reduce] = usePreference('aether.reducedMotion')
+  const [contrast,increase] = usePreference('aether.highContrast')
+  const library = path==='/' || path==='/design-system'
+  const current = routes.find(name => path==='/'+name.toLowerCase())
+  const title = library ? 'Design system' : current ?? 'Page not found'
+  useEffect(() => { document.title = title+' · AETHER' },[title])
+
+  return <div className="shell" data-reduced={reduced} data-contrast={contrast}>
+    <a className="skip" href="#content">Skip to content</a>
+    <header className="top" onKeyDown={e=>{
+      if (e.key==='Escape' && menu) {
+        expand(false)
+        document.querySelector<HTMLButtonElement>('[aria-controls="routes"]')?.focus()
+      }
+    }}>
+      <div className="wrap line">
+        <a className="wordmark" href="/">
+          <svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M7 36 22 6l15 30-15-8Z"/><ellipse cx="22" cy="24" rx="22" ry="6" transform="rotate(-28 22 24)"/>
+          </svg><h1>AETHER</h1>
+        </a>
+        <nav aria-label="Experiences" id="routes" data-open={menu}>
+          {routes.map(name => <a key={name} href={'/'+name.toLowerCase()}
+            aria-current={name===current?'page':undefined}>{name}</a>)}
+        </nav>
+        <div className="row utilities">
+          <a href="/design-system" className="icon-control" aria-label="Design system" aria-current={library?'page':undefined}>
+            <Icon name="grid"/>
+          </a>
+          <IconButton label="Display preferences" icon="settings" onClick={()=>show(true)}/>
+          <div className="mobile">
+            <IconButton icon={menu?'close':'menu'} label={menu?'Close navigation':'Open navigation'}
+              aria-expanded={menu} aria-controls="routes" onClick={()=>{
+                expand(!menu)
+                if (!menu) requestAnimationFrame(()=>document.querySelector<HTMLAnchorElement>('#routes a')?.focus())
+              }}/>
+          </div>
+        </div>
       </div>
+    </header>
+    <main id="content" tabIndex={-1}>
+      <div className="banner">
+        <div className="wrap">
+          <Eclipse/>
+          <div className="intro">
+            <p className="eyebrow mono">{library?'Phase 02 · Interface library':current?'Experience placeholder':'404'}</p>
+            <h2>{title}</h2>
+            <p>{library?'Interactive components, visual foundations and interface states.':
+              current?'Placeholder only. This experience is planned for a later phase.':'This route is unavailable.'}</p>
+          </div>
+        </div>
+      </div>
+      <div className="wrap library">
+        {library ? <Showcase preferences={()=>show(true)}/> :
+          <a className="action secondary" href="/design-system">Return to design system <Icon name="arrow"/></a>}
+      </div>
+      <footer className="wrap line">
+        <span className="mono">Archive / PHASE 00 · Project foundation</span>
+        <a href="/experiments/a">Compare visual studies <Icon name="arrow"/></a>
+      </footer>
     </main>
-  )
+    <Dialog title="Display preferences" open={preferences} close={()=>show(false)}>
+      <label><input type="checkbox" checked={reduced} onChange={e=>reduce(e.target.checked)}/> Reduce motion</label>
+      <label><input type="checkbox" checked={contrast} onChange={e=>increase(e.target.checked)}/> Higher contrast</label>
+      <p>Changes apply to the shell. System reduced motion is always respected.</p>
+      <Button onClick={()=>show(false)}>Done</Button>
+    </Dialog>
+  </div>
 }

@@ -10,7 +10,7 @@ if (!root) throw new Error('Missing application root')
 createRoot(root).render(
   <StrictMode>
     <Suspense fallback={<p role="status">Loading experiment…</p>}>
-      {mode ? <Study initial={mode} /> : <App />}
+      {mode ? <Study initial={mode} /> : <App path={location.pathname} />}
     </Suspense>
   </StrictMode>
 )

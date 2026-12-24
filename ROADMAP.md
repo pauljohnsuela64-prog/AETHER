@@ -1,12 +1,12 @@
 # AETHER roadmap
 
-Each row is a separate owner review. Phase 00 is closed. Phase 01 is owner accepted. Phase 02 has not started and requires separate authorization. Future exits are proposals within a ₱0 budget.
+Each row is a separate owner review. Phase 00 is closed. Phase 01 is closed. Phase 02 is owner accepted. Publication and remote CI are pending. No later phase is authorized. Future exits are proposals within a ₱0 budget.
 
 | Phase | Deliverable | Exit demonstration |
 | --- | --- | --- |
 | 00 | Project foundation | Pass [acceptance checks](docs/acceptance.md) and record owner sign-off |
-| 01 | Visual experiments | Owner accepted [D — Hybrid](docs/experiments.md#owner-decision) on December 24, 2026. All six checks passed. Publication and remote CI pending. |
-| 02 | Design system | Review responsive type, color, focus and reduced motion examples |
+| 01 | Visual experiments | Owner accepted [D — Hybrid](docs/experiments.md#owner-decision) on December 24, 2026. All six checks passed. Merged via PR #1 at 873a342. CI 51540395114 passed. |
+| 02 | Design system and application shell | Owner accepted the permanent [D — Hybrid system](docs/design-system.md) and responsive shell on December 24, 2026. All 7/7 checks passed. Publication and remote CI pending. |
 | 03 | Rendering engine | Mount, resize and dispose a scene repeatedly with a GPU-unavailable fallback |
 | 04 | Homepage | Reach all five experience entry points by keyboard and touch with availability indicated |
 | 05 | Solar system · Explore | Select each of eight planets and reset the camera |

@@ -24,3 +24,9 @@ src/main.tsx matches the three explicit paths using experiments/study.ts. React.
 Laboratory owns the accessible buttons, selected planet, fallback and motion preference. Scene.tsx owns one Canvas, seeded points, a single lit target, orbit controls and GLSL materials. OrbitControls from Three.js handles gestures. The React ref forwards explicit keyboard and button commands to the camera. Frame callbacks update the planet directly and send a summary to React roughly once per second. Resource counters describe the prior completed render. Texture objects come from useLoader. On target changes the previous GPU maps are disposed and Three can upload cached images again. Canvas unmount frees scene geometry. The experiment is not the Phase 03 engine.
 
 Browser support is checked before the scene renders. Context loss, failed asset loads or rendering errors switch to text mode. Reload restores the trial after resolving the problem.
+
+## Phase 02 · Shared shell
+
+main.tsx gives the exact experiment paths priority, then passes the current pathname to App. Native anchors and browser history are the shared navigation state. A link opens a fresh document, which resets demo controls. App owns menu and dialog state and two preference booleans. The usePreference hook reads and writes aether.reducedMotion and aether.highContrast with a memory fallback. No runtime store or router dependency is needed for this scope. Zustand remains a possible future choice for cross-feature subscriptions.
+
+src/ui/components.tsx holds reusable DOM controls. Showcase composes them and owns sample data. Eclipse is static inline SVG. The CSS tokens are scoped under .shell so experiments stay visually independent. Loading the shell never constructs a renderer. See [design system](design-system.md) for contracts, layout and measurements.
