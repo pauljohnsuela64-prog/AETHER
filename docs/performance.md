@@ -12,3 +12,30 @@ Future targets after loading a scene
 | Pixel ratio cap | 2 | 1.5 |
 
 Record hardware, browser and resolution. Measure transfer cold, then profile a 30-second orbit after five seconds of warmup, three times on each agreed device. Report the worst run. Check renderer resource counts after five enter/exit cycles for sustained growth. Reduce resolution, effects and texture sizes before raising limits. These future targets await device validation.
+
+## Phase 01 · Earth comparison, 2026-12-24
+
+Chrome 159.0.8154.113 headless on Windows, ANGLE D3D11, NVIDIA GeForce RTX 4060 Laptop GPU. 1920 × 1080 and 390 × 844 viewports, DPR 1. The narrow viewport still uses the laptop GPU. No physical phone result or battery measurement is implied.
+
+Production preview over localhost. Each trial uses a fresh browser context in the same browser process. Matched screenshots captured paused on trial one. Play starts automatic motion, followed by five seconds of warmup and a 30-second sample with a right arrow every 500 ms. The optional ?profile flag marks each React Three Fiber frame. Mean FPS is frame intervals divided by elapsed seconds. P95 is the nearest-rank 95th percentile of those intervals, not GPU execution time. First frame proxy is time from navigation start to the second world callback, allowing one draw after textures resolve. It includes local decoding and startup and is not a guaranteed presentation timestamp. The first browser launch may incur extra startup cost.
+
+| Mode | Width | Mean FPS by run | P95 ms by run | First frame proxy ms by run | Worst P95 ms |
+| --- | ---: | --- | --- | --- | ---: |
+| A | 1920 | 108 / 129 / 97 | 14.3 / 15.1 / 16.6 | 1970 / 1076 / 1027 | 16.6 |
+| B | 1920 | 107 / 103 / 116 | 14.4 / 14.4 / 14.4 | 1035 / 1133 / 1116 | 14.4 |
+| C | 1920 | 127 / 135 / 103 | 14.3 / 14.4 / 14.2 | 1203 / 1025 / 1088 | 14.4 |
+| A | 390 | 102 / 111 / 100 | 13.2 / 14.5 / 13.4 | 1077 / 1077 / 997 | 14.5 |
+| B | 390 | 111 / 105 / 109 | 14.5 / 14.5 / 14.5 | 1044 / 1052 / 1049 | 14.5 |
+| C | 390 | 104 / 135 / 108 | 14.3 / 13.9 / 14.1 | 1075 / 1073 / 1126 | 14.3 |
+
+Read columns in trial order. The short rolling HUD counter has different sampling windows. Compare the worst P95 against 16.7 ms desktop and 33.3 ms phone viewport. Do not rank visual quality by FPS. These trials cover Earth only. Browser scheduling, thermal state and other laptop activity can affect results.
+
+### Download and resource costs
+
+- Vite gzip, decimal kB. Foundation JS 70.01 versus 68.43 at Phase 00, +1.58. HTML 0.31. No study CSS, map or 3D import on the root path.
+- Lazy JS 958.98 kB minified, 252.88 kB gzip. Lazy CSS 5.43 kB minified, 2.04 kB gzip. Vite warns above 500 kB minified. All three studies share this cost on first entry. No warning threshold was changed.
+- Earth page navigation plus resource transfer from the browser timing API was 1,753,051 bytes. This includes HTML, code and maps. Local JPEG payloads are 463,087 B Earth, 965,676 B clouds, 750,547 B Mars and 199,916 B Saturn. Initial Earth transfer fits the smaller 4 MiB target.
+- Earth after warmup reported four draw calls, 36,288 triangles, four geometries and three renderer textures. Two 2048 × 1024 RGBA8 maps with mipmaps would occupy about 21.3 MiB combined. That estimate excludes internal textures, decoded images, buffers, browser overhead and driver allocations. The browser does not give a reliable total GPU utilization or VRAM reading here.
+- See [verification](testing.md) for reproduction. Real-device budgets, sustained thermal performance and driver memory behavior remain unverified.
+
+Five full page round trips between the foundation and Observatory at 1280 × 720 returned the same counts on each entry. That checks fresh renderer counts only and cannot exclude driver-level leaks. All measured P95 values were within the corresponding targets for this hardware.

@@ -1,11 +1,15 @@
-# Phase 00 · Awaiting owner acceptance
+# AETHER progress
 
-2026-12-24 · main · no commits
+## Phase 00 · Closed
 
-Implemented the static shell, tooling, CI definition, project policies and roadmap. Registered PolPol slug aether. No later phase work.
+Owner accepted and published 8540789. Owner confirmed successful GitHub Actions run 51514817283. Local foundation checks passed including Vitest, two browser sizes and a 68.43 kB gzip JS build.
 
-Node 24.17.0 and npm 11.13.0 on Windows. Clean npm ci, lint, strict type check, one Vitest test, Vite build and two Playwright production checks in installed Chrome passed. Vite reported 68.43 kB JS and 0.28 kB HTML gzip. No external resources referenced.
+## Phase 01 · Owner accepted · December 24, 2026
 
-Hosted CI has not run. Owner visual, network and documentation review remains open. Use docs/acceptance.md. No implementation blockers.
+Branch feat/aether-phase-01. All six owner checks passed. Publication and remote CI are pending.
 
-Owner decision and date pending.
+2026-12-24 · Three interactive prototypes, four local CC BY maps, eight screenshots, controls and text fallback implemented. See docs/experiments.md and docs/performance.md.
+
+Lint, strict types, three Vitest tests and production build passed. Six Chrome checks including both foundation regressions passed. The optional profile passed separately with 18 trials. Large lazy chunk warning retained. No Phase 01 remote CI, physical phone or total GPU memory measurement. No known implementation blocker. ₱0 spent.
+
+The owner approved [D — Hybrid](docs/experiments.md#owner-decision) to combine cinematic presentation with readable scientific data and selective technical controls. Creative priorities are 60% Cinematic, 30% Observatory and 10% Navigator. These weights allow design judgment without fixed implementation quotas. The original studies and benchmarks remain intact. Hybrid implementation and Phase 02 have not started.
