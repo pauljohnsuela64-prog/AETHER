@@ -1,6 +1,6 @@
 # AETHER · Universe rendering engine
 
-Phase 03 provides a single-body engine and diagnostic playground. There is no homepage, orbital system, simulation or later experience here. The engine has its own scene definitions and leaves the three visual studies intact.
+Phase 03 provides a single-body engine and diagnostic playground. The [homepage](home.md) shares the planet renderer. Playground controls and adaptive resolution stay independent. The engine has its own scene definitions and leaves the three visual studies intact.
 
 ## Open the playground
 

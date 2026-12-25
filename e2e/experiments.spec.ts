@@ -53,7 +53,7 @@ test('compare all studies and preserve the target', async ({page}) => {
 test('foundation stays isolated from textures and the 3D module', async ({page}) => {
   const requests: string[] = []
   page.on('request', request => requests.push(request.url()))
-  await page.goto('/')
+  await page.goto('/design-system')
   await expect(page.getByRole('link', {name:/Compare visual studies/})).toBeVisible()
   expect(requests.filter(url => /Laboratory|\/maps\//.test(url))).toEqual([])
 })

@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { Button, Dialog, Icon, IconButton } from './ui/components'
 import { Eclipse } from './ui/Eclipse'
 import { Showcase } from './ui/Showcase'
+import { Home } from './home/Home'
 import './ui/tokens.css'
+import './home/home.css'
 import './ui/shell.css'
 
 const routes = ['Explore','Discover','Create','Simulate','Capture']
@@ -24,12 +26,13 @@ export function App({path='/'}:{path?:string}) {
   const [menu,expand] = useState(false)
   const [reduced,reduce] = usePreference('aether.reducedMotion')
   const [contrast,increase] = usePreference('aether.highContrast')
-  const library = path==='/' || path==='/design-system'
+  const home = path==='/'
+  const library = path==='/design-system'
   const current = routes.find(name => path==='/'+name.toLowerCase())
-  const title = library ? 'Design system' : current ?? 'Page not found'
+  const title = home ? 'A universe within reach' : library ? 'Design system' : current ?? 'Page not found'
   useEffect(() => { document.title = title+' · AETHER' },[title])
 
-  return <div className="shell" data-reduced={reduced} data-contrast={contrast}>
+  return <div className="shell" data-home={home} data-reduced={reduced} data-contrast={contrast}>
     <a className="skip" href="#content">Skip to content</a>
     <header className="top" onKeyDown={e=>{
       if (e.key==='Escape' && menu) {
@@ -63,6 +66,7 @@ export function App({path='/'}:{path?:string}) {
       </div>
     </header>
     <main id="content" tabIndex={-1}>
+      {home ? <Home reduced={reduced} routes={routes}/> : <>
       <div className="banner">
         <div className="wrap">
           <Eclipse/>
@@ -78,11 +82,13 @@ export function App({path='/'}:{path?:string}) {
         {library ? <Showcase preferences={()=>show(true)}/> :
           <a className="action secondary" href="/design-system">Return to design system <Icon name="arrow"/></a>}
       </div>
+      </>}
       <footer className="wrap line">
-        <span className="mono">Archive / PHASE 00 · Project foundation</span>
+        <span className="mono">{home?'AETHER / © 2026':'Archive / PHASE 00 · Project foundation'}</span>
         <a href="/engine">Engine playground <Icon name="arrow"/></a>
         <a href="/experiments/a">Compare visual studies <Icon name="arrow"/></a>
       </footer>
+      {home && <p className="wrap credits">Saturn adapted from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope / INOVE</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Andromeda is an illustration. Facts from NASA · <a href="https://science.nasa.gov/saturn/facts/">Saturn</a> / <a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/">M31</a>.</p>}
     </main>
     <Dialog title="Display preferences" open={preferences} close={()=>show(false)}>
       <label><input type="checkbox" checked={reduced} onChange={e=>reduce(e.target.checked)}/> Reduce motion</label>

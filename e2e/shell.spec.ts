@@ -55,7 +55,7 @@ for (const width of [320,390,768,1024,1440]) {
 }
 
 test('keyboard interaction, preferences, states and focus restoration',async ({page})=>{
-  await page.goto('/')
+  await page.goto('/design-system')
   await page.keyboard.press('Tab')
   await expect(page.getByText('Skip to content')).toBeFocused()
   await page.keyboard.press('Enter')

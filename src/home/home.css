@@ -1,0 +1,79 @@
+/* The static sky and live camera share the same framing. */
+.shell[data-home=true]{overflow:clip;isolation:isolate}
+.shell[data-home=true] .top{position:relative;z-index:2;border:0}
+.shell[data-home=true] .top .wrap{border-bottom:1px solid #ffffff20}
+.journey{position:relative;overflow:clip;margin-top:-80px;--stage:max(100svh,650px);background:radial-gradient(ellipse 42% 32% at 78% 24%,#40322b88,transparent),radial-gradient(ellipse 68% 46% at 72% 29%,#11233a,transparent)}
+.journey:before,.deep:before{content:'';pointer-events:none;position:absolute;inset:0;background:url(/sky.svg);opacity:.8}
+.sky{position:sticky;top:0;height:var(--stage);overflow:hidden;pointer-events:none}
+.saturn{mix-blend-mode:screen;position:absolute;left:75%;top:50%;width:min(98vw,155svh,1550px);aspect-ratio:25/16;transform:translate(-50%,-50%)}
+.saturn img,.saturn>div{position:absolute!important;inset:0;width:100%;height:100%}
+.saturn img{mask-image:radial-gradient(ellipse 50% 50%,black 73%,transparent 100%);mix-blend-mode:screen}
+.saturn:has(canvas[data-stage=ready]) img{visibility:hidden}
+.saturn>div:not(:has(canvas[data-stage=ready])){visibility:hidden}
+.shell .opening,.shell .chapter{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:126px}
+.shell .opening{margin-top:calc(-1 * var(--stage));min-height:var(--stage)}
+.shell .lead{padding-bottom:1vh}
+.shell .lead h2,.shell .chapter h2,.shell .paths h2,.shell .launch h2{font-size:clamp(3.7rem,7vw,7.8rem);line-height:.98;letter-spacing:-.045em;margin:26px 0}
+.shell .lead h2{font-size:clamp(4.5rem,8.15vw,9.2rem)}
+.lead p:not(.mono),.chapter p:not(.mono),.launch p{max-width:36ch;color:#c5cfdd;font-size:clamp(1rem,1.3vw,1.25rem);line-height:1.65;text-wrap:pretty}
+.shell[data-contrast=true] :is(.lead,.chapter,.launch) p{color:white}
+.shell .opening .action,.shell .launch .action{min-height:52px;padding-inline:26px;gap:24px;margin-top:32px;border-radius:32px;font-weight:bold}
+.journey a svg,.paths svg,.launch svg{transition:transform var(--fast) var(--ease)}
+.shell :is(.lead,.launch) a:hover svg{transform:translateX(4px)}
+.horizon{position:absolute;inset:auto 0 3.5svh}
+.shell .horizon .mono{display:flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-size:.69rem;min-height:44px}
+.horizon svg,.paths svg{color:var(--gold)}
+.horizon a svg{transform:rotate(90deg)}
+.shell .horizon a:hover{color:white}
+.shell .chapter{min-height:100svh}
+.shell .chapter dl{margin:30px 0 18px;display:grid;grid-template-columns:auto auto;border-top:var(--border);padding-top:16px;gap:12px;font-size:.875rem;color:var(--muted)}
+.shell .chapter dd{align-self:center;text-align:right;color:var(--white)}
+.shell .onward{display:inline-flex;align-items:center;gap:18px;color:var(--gold);min-height:46px}
+.onward svg{transform:rotate(90deg)}
+.shell .deep{justify-content:flex-end}
+.deep:before{inset:0 -15%}
+.galaxy{position:absolute;right:37%;width:78%;aspect-ratio:14/9;mix-blend-mode:screen;pointer-events:none}
+.galaxy img{width:100%}
+.paths,.launch{padding-block:12svh}
+.shell .paths h2{margin-bottom:60px}
+.shell .paths a{border-top:var(--border);display:grid;grid-template-columns:5% 30% 1fr auto auto;align-items:center;gap:20px;min-height:112px;color:var(--muted)}
+.paths a:last-child{border-bottom:var(--border)}
+.paths strong{font:500 clamp(2.2rem,4vw,4rem)/1 var(--editorial);color:var(--white)}
+.paths svg{transform:rotate(-35deg)}
+.paths a:hover svg{transform:translateX(4px)}
+.paths a:is(:hover,:focus-visible) strong{color:var(--gold)}
+.shell .launch{text-align:center;background:radial-gradient(ellipse closest-side,#102139,transparent)}
+.shell .launch p{margin-inline:auto;max-width:45ch}
+@media(prefers-reduced-motion:no-preference){
+ html:has(.shell[data-home=true][data-reduced=false]){scroll-behavior:smooth}
+}
+@media(max-width:920px){
+ .journey{margin-top:-68px}
+ .shell .lead h2{font-size:8.5vw}
+ .lead p:not(.mono),.chapter p:not(.mono){max-width:37vw}
+ .shell .paths a{gap:12px}
+}
+@media(max-width:720px){
+ .shell .opening{align-items:flex-start;padding:100px 0 max(45svh,300px)}
+ .shell .lead h2{font-size:clamp(3rem,13.6vw,5rem);margin:14px 0}
+ .lead p:not(.mono),.chapter p:not(.mono){max-width:34ch}
+ .shell .opening .action{margin-top:18px;min-height:46px}
+ .saturn{width:min(145vw,78svh);left:58%;top:71%}
+ .shell .horizon .mono{font-size:.6rem;letter-spacing:.08em;gap:6px}
+ .horizon{bottom:1.5svh}
+ .journey .chapter>div{background:linear-gradient(var(--void),#05070de8);box-shadow:0 0 40px 25px var(--void)}
+ .shell .chapter{min-height:100svh;align-items:flex-start;padding:70px 0 max(45svh,280px)}
+ .shell .chapter h2,.shell .paths h2,.shell .launch h2{font-size:clamp(2.7rem,12vw,5rem)}
+ .galaxy{width:min(125%,66svh);right:50%;transform:translateX(50%);bottom:3%}
+ .shell .paths a{grid-template-columns:auto 1fr auto auto;gap:6px 10px;padding:18px 0}
+ .paths a span:nth-child(3){grid-row:2;grid-column:2/-1;font-size:.85rem}
+ .shell .paths a .mono{font-size:.65rem}
+}
+@media(max-width:720px) and (max-height:790px){
+ .journey{--stage:clamp(680px,100svh,790px)}
+ .shell .opening,.shell .chapter{min-height:var(--stage,680px)}
+ .saturn{width:min(137vw,73svh);top:73%}
+}
+
+.shell .credits{font-size:.75rem;color:var(--muted);padding-bottom:24px}
+.credits a{text-decoration:underline;text-underline-offset:3px}
