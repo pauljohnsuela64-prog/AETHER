@@ -1,0 +1,79 @@
+.shell .solar{--rim:1px solid #869fbb38;--wash:#101b2b;width:min(94%,1500px);font-size:var(--small)}
+.shell .solar h3{margin:0}
+.solar-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:24px 0 18px}
+.solar-heading h3,.readout h3{font:500 clamp(2.6rem,4.1vw,4.7rem)/1 var(--editorial);letter-spacing:-.04em}
+.solar-heading h3{padding-top:7px}
+.solar-heading p{padding-bottom:5px;color:var(--muted)}
+.solar-heading p:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:10px}
+.observatory{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,23vw,340px);align-items:center;background:radial-gradient(ellipse 52% 100% at 38% 50%,#0f1d31,transparent),#060a12;border:var(--rim);border-radius:16px 16px 0 0}
+.orbit-view{position:relative;height:clamp(400px,53svh,740px);cursor:grab;min-width:0;isolation:isolate}
+.orbit-view:active{cursor:grabbing}
+.orbit-view canvas{touch-action:none}
+.diagram,.orbit-names{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.orbit-names span{position:absolute;top:0;left:0;color:#dbe6f5;text-shadow:0 1px 3px black,0 1px 7px #000;font:12px/1.5 var(--mono);letter-spacing:.03em}
+.orbit-names [data-selected=true]{color:#ffdaa2;border-bottom:1px solid var(--gold)}
+.zoom{display:flex;gap:6px;position:absolute;bottom:16px;left:16px}
+.zoom .icon-control{background:#080e19c9;border-radius:50%;min-width:44px;min-height:44px}
+.zoom .tip:first-child [role=tooltip]{left:0;transform:none}
+.readout{border-left:var(--rim);padding:18px clamp(18px,2vw,36px)}
+.readout p.mono,.orbit-notes a{color:var(--gold)}
+.readout h3{padding:12px 0 22px}
+.readout dl{display:grid;grid-template-columns:auto 1fr;gap:16px 4px;color:var(--muted);border-block:var(--rim);padding-block:22px}
+.readout dd{color:var(--white);text-align:right;align-self:center}
+.readout .row,.readout p[role=status]{margin-top:24px}
+.readout .row{gap:8px}
+.readout .action{flex:1;padding-inline:8px}
+.planet-strip{display:grid;grid-template-columns:repeat(8,1fr);background:#0a101c;border:var(--rim);border-top:none;border-radius:0 0 16px 16px}
+.planet-strip button{display:flex;min-height:68px;align-items:center;justify-content:center;gap:10px;position:relative;color:var(--muted);border-top:2px solid transparent}
+.planet-strip button[aria-pressed=true]{background:linear-gradient(#dcb5751c,transparent);color:#ffe0ad;border-color:var(--gold)}
+.planet-strip button:hover{background-color:var(--wash);color:white}
+.planet-strip span{width:18px;height:18px;border-radius:50%;box-shadow:inset -5px -3px 6px #000a,inset 3px 2px 4px #ffffff42;position:relative}
+.planet-strip button:nth-child(5) span{background-image:repeating-linear-gradient(10deg,#994320aa,transparent 4px)}
+.planet-strip button:nth-child(6) span:after{content:'';position:absolute;inset:6px -5px;border-radius:50%;border:1px solid #f4daaa;transform:rotate(-25deg)}
+.transport,.transport label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.transport{padding:18px 0;gap:12px clamp(16px,3vw,44px);border-bottom:var(--rim)}
+.transport label{min-height:44px;cursor:pointer;gap:8px}
+.transport label:last-child{margin-left:auto}
+.transport input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.transport select{font:inherit;color:var(--white);background:var(--surface);border:var(--outline);border-radius:8px;min-height:44px;padding:0 12px}
+.transport .action{min-width:106px;color:var(--gold)}
+.orbit-notes{margin-top:18px;line-height:1.7;color:var(--muted);font-size:.82rem}
+.orbit-notes a{text-decoration:underline;text-underline-offset:3px}
+.shell[data-contrast=true] .solar{--rim:1px solid var(--control)}
+@media(max-width:1050px){
+ .planet-strip button{flex-direction:column;gap:6px;font-size:13px}
+}
+@media(max-width:850px){
+ .observatory{grid-template-columns:1fr;background:radial-gradient(ellipse at 50% 30%,#102034,transparent),#060a12}
+ .orbit-view{height:clamp(310px,47svh,490px)}
+ .readout{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border-left:0;border-top:var(--rim)}
+ .readout>div:first-child{flex:1}
+ .readout h3{padding:6px 0 10px;font-size:2.2rem}
+ .readout dl{display:flex;gap:4px 12px;flex-wrap:wrap;border:none;padding:0;font-size:12px}
+ .readout .row,.readout p[role=status]{margin:0;max-width:125px;flex-direction:column}
+ .readout .action{width:108px}
+ .planet-strip{grid-template-columns:repeat(4,1fr)}
+ .planet-strip button{min-height:58px}
+ .solar-heading{padding:16px 0;align-items:center}
+ .solar-heading p.mono{max-width:17ch;text-align:right;font-size:11px}
+ .transport{justify-content:space-between}
+ .transport label:last-child{margin:0}
+}
+@media(max-width:590px){
+ .shell .solar{width:94%}
+ .solar-heading h3{font-size:clamp(1.8rem,8.8vw,2.6rem)}
+ .solar-heading p.mono{max-width:17ch;font-size:10px}
+ .orbit-view{height:clamp(280px,80vw,405px)}
+ .readout{padding:12px;gap:10px}
+ .readout dl{display:grid;gap:3px;grid-template-columns:auto 1fr}
+ .readout dd{font-size:11px}
+ .readout .action{width:94px;padding:0 4px}
+ .readout p.mono{font-size:10px}
+ .readout .action{min-height:44px}
+ .orbit-names span{font-size:10px}
+ .zoom{bottom:6px;left:8px;gap:3px}
+ .transport{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .transport label{justify-content:center}
+ .transport label:last-child{grid-column:1/-1}
+ .transport select{padding:0 6px}
+}

@@ -66,3 +66,11 @@ The [original evaluation](optimization/report.md) remains 25/36 Intel desktop at
 Production Vite preview, local Chrome at 390 × 844 and 1440 × 900. At both sizes the shell transferred 147,165 B including fonts, star tile and poster (limit 153,600 B). Initial JS encoded body 75,269 B (limit 102,400 B). No remote requests, live canvas, map, galaxy or renderer module on cold entry. The design library transferred 134,489 B.
 
 The first motion-enabled scroll loads the shared renderer (929.69 kB uncompressed deferred chunk warning), a single canvas and Saturn map. The 96,022 B illustration loads near its chapter. These are transfer and functional checks only. Phase 03 historical frame timings do not qualify the homepage. Physical devices and comprehensive performance work remain in Phase 13.
+
+## Phase 05 · Bounded Explore smoke check
+
+Local production build in Chrome. The homepage kept zero initial rendering contexts, 75,439 B encoded JavaScript and 147,347 B total transfer at both 390 × 844 and 1440 × 900. The 100 KiB and 150 KiB limits remain unchanged. The component library transferred 134,671 B.
+
+The 1440 × 960 Explore check transferred 1,809,874 B including one renderer and three local 2K day maps. This is within the initial scene transfer budget. The renderer remains a deferred 929.69 kB uncompressed chunk with a Vite warning. The default quality is Medium. Pixel ratio stays at or below 1.5.
+
+A single two-second requestAnimationFrame timing sample after one second of settling at 1400 × 896, canvas 992 × 474, Medium overview, headless Chrome on ANGLE RTX 4060 Laptop D3D11 measured 212 intervals, 105.7 callbacks/s and P95 14.4 ms. This measures browser scheduling, not GPU completion or display presentation. It does not qualify hardware against the policy above. No benchmark matrix or GPU profiling. Physical phone, integrated GPU and sustained testing remain Phase 13 work.

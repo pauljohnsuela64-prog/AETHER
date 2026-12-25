@@ -14,6 +14,7 @@ test('homepage offers the story and all planned gateways without a GPU',()=>{
   const html=renderToStaticMarkup(<App />)
   expect(html).toContain('href="#solar"')
   expect(html).toContain('Andromeda')
-  expect(html.match(/Coming soon/g)).toHaveLength(5)
+  expect(html.match(/Coming soon/g)).toHaveLength(4)
+  expect(html).toContain('Open now')
   expect(html).not.toContain('<canvas')
 })

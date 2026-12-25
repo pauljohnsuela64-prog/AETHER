@@ -1,6 +1,6 @@
 # AETHER roadmap
 
-Each row is a separate owner review. Phase 00 is closed. Phase 01 is closed. Phase 02 is closed. The owner accepted Phase 03 on December 25, 2026. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. The owner accepted Phase 04 on December 25, 2026 (10/10 checks). GitHub publication and post-merge CI are pending. Phase 05 is not authorized. Future exits are proposals within a ₱0 budget.
+Each row is a separate owner review. Phase 00 is closed. Phase 01 is closed. Phase 02 is closed. The owner accepted Phase 03 on December 25, 2026. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. The owner accepted Phase 04 on December 25, 2026 (10/10 checks). Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. The owner accepted Phase 05 on December 25, 2026 (11/11 checks). GitHub publication and post-merge CI are pending. Phase 06 is not authorized. Future exits are proposals within a ₱0 budget.
 
 | Phase | Deliverable | Exit demonstration |
 | --- | --- | --- |
@@ -8,8 +8,8 @@ Each row is a separate owner review. Phase 00 is closed. Phase 01 is closed. Pha
 | 01 | Visual experiments | Owner accepted [D — Hybrid](docs/experiments.md#owner-decision) on December 24, 2026. All six checks passed. Merged via PR #1 at 873a342. CI 51540395114 passed. |
 | 02 | Design system and application shell | Owner accepted the permanent [D — Hybrid system](docs/design-system.md) and responsive shell on December 24, 2026. All 7/7 checks passed. Merged through PR #2 at b794562. Post-merge CI 51578875316 passed. |
 | 03 | Universe rendering engine | Implementation complete. [Owner accepted 8/8 checks](docs/acceptance.md) on December 25, 2026. [Performance acceptance](docs/performance.md) remains provisional. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. |
-| 04 | Cinematic homepage | Implementation complete. [Owner accepted 10/10 checks](docs/acceptance.md) on December 25, 2026. GitHub publication and post-merge CI are pending. [Preview](docs/home.md) |
-| 05 | Solar system · Explore | Select each of eight planets and reset the camera |
+| 04 | Cinematic homepage | Implementation complete. [Owner accepted 10/10 checks](docs/acceptance.md) on December 25, 2026. Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. [Preview](docs/home.md) |
+| 05 | Interactive solar system · Explore | Implementation complete. [Owner accepted 11/11 checks](docs/acceptance.md) on December 25, 2026. GitHub publication and post-merge CI are pending. [Preview](docs/solar.md) |
 | 06 | Planetary exploration | Inspect a selected planet, read sourced facts and return to its orbit |
 | 07 | Deep space · Discover | Browse a curated catalogue and inspect a nebula and galaxy with credits |
 | 08 | Planet workshop · Create | Regenerate the same planet from saved parameters and seed after reload |

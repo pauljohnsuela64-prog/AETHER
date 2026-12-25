@@ -1,6 +1,6 @@
 # AETHER
 
-An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. Explore, Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
+An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
 
 ## Local development
 
@@ -22,7 +22,7 @@ Use the comparison link at / or visit /experiments/a, /experiments/b or /experim
 
 ## Phase 02 · Design system and application shell
 
-Open /design-system to try the interactive library. Experience links lead to labeled placeholders. The archive opens the three original studies. See [design tokens, components, screenshots and measurements](docs/design-system.md) and [owner checks](docs/acceptance.md).
+Open /design-system to try the interactive library. Explore opens the solar system. The other four experiences remain labeled placeholders. The archive opens the three original studies. See [design tokens, components, screenshots and measurements](docs/design-system.md) and [owner checks](docs/acceptance.md).
 
 ## Phase 03 · Universe rendering engine
 

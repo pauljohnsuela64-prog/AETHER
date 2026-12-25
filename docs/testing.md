@@ -52,3 +52,7 @@ For final regression checks run npm test -- src/engine/resolution.test.ts and np
 After the build, run npm run test:e2e -- home.spec.ts with the browser channel above. Set HOME_EVIDENCE=1 only to refresh docs/home screenshots. The tests check cold bytes, local requests, the lazy canvas, chapter separation, skip and anchor focus, axe WCAG A/AA rules, touch gateways, final CTA, reduced motion and unavailable WebGL. The existing library keyboard test now opens /design-system. All its focus assertions remain intact.
 
 Phase 14 follow-up — an intermittent keyboard-focus assertion failure occurred historically in CI. The owner reports the final Phase 03 main run passed. Cause unconfirmed. Retain the assertions and collect a trace, focused element and browser version on recurrence. Recheck skip, tabs, menu and dialog restoration on hosted runners.
+
+## Phase 05 · Solar system
+
+After npm run check, run npm run test:e2e -- solar.spec.ts with installed Chrome as described above. SOLAR_EVIDENCE=1 refreshes only docs/solar captures. The bounded checks cover a cold scene, local map count, one canvas, pause, playback speed, all eight keyboard selectors, camera flight, reset, toggles, quality, drag, pinch, instant focus, narrow layouts, static WebGL fallback and axe checks. The full suite also exercises the homepage gateway. The existing library focus assertions remain unchanged. No benchmark flags are needed.

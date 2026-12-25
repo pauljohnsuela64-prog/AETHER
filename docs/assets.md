@@ -36,3 +36,7 @@ Reviewed December 24, 2026 by Codex. Solar System Scope / INOVE [2k_earth_nightm
 ## Phase 04 · Homepage
 
 The static poster public/saturn.webp and [homepage captures](home.md) adapt the [Solar System Scope / INOVE Saturn map](https://www.solarsystemscope.com/textures/download/2k_saturn.jpg) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). AETHER applied engine lighting, atmosphere, procedural rings, framing and WebP compression. Retain attribution when sharing. The star tile and Andromeda illustration are original seeded procedural graphics. Neither is a catalogue or photograph. NASA sources in the [preview guide](home.md) support the facts. No remote files are fetched at runtime.
+
+## Phase 05 · Solar system
+
+The interactive scene and [captures](solar.md) adapt the existing Solar System Scope / INOVE [Earth](https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg), [Mars](https://www.solarsystemscope.com/textures/download/2k_mars.jpg) and [Saturn](https://www.solarsystemscope.com/textures/download/2k_saturn.jpg) maps under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include lighting, scaling, orientation and procedural rings. Retain these credits when sharing. AETHER draws the other five planets, Sun, star field and orbit paths procedurally. [Data sources](solar.md) are linked for readers only. No new external assets or runtime services.
