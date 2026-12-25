@@ -17,7 +17,7 @@ function imageFor(url:string) {
   return decoded
 }
 
-export function useMaps(body:Body) {
+export function useMaps(body:Body,surfaceOnly=false) {
   const [maps,setMaps]=useState<Texture[]>([])
   const [failed,fail]=useState(false)
   useEffect(()=>{
@@ -37,6 +37,7 @@ export function useMaps(body:Body) {
         texture.needsUpdate=true
         owned.push(texture)
         setMaps([...owned])
+        if(surfaceOnly)break
       }
     }
     load().catch(()=>{if(active) fail(true)})
@@ -44,7 +45,7 @@ export function useMaps(body:Body) {
       active=false
       for(const texture of owned) texture.dispose()
     }
-  },[body])
+  },[body,surfaceOnly])
   if(failed) throw Error('Map decoding failed')
   return maps
 }

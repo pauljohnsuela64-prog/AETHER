@@ -103,13 +103,13 @@ test('navigate all placeholders with system reduced motion and blocked storage',
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('Denied')}}))
   await page.goto('/')
-  for (const name of ['Explore','Discover','Create','Simulate','Capture']) {
+  for (const name of ['Discover','Create','Simulate','Capture']) {
     await page.getByRole('link',{name,exact:true}).click()
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible()
     await expect(page.getByText(/Placeholder only/)).toBeVisible()
     await expect(page.locator('.intro')).toHaveCSS('animation-duration','0s')
     await expect(page.locator('canvas')).toHaveCount(0)
-    if (name==='Explore') {
+    if (name==='Discover') {
       await capture(page,'placeholder')
       await audit(page)
     }

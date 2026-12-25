@@ -40,3 +40,9 @@ The /engine lazy entry loads src/engine/Playground.tsx and its independent Unive
 App routes / to Home and keeps the component library at /design-system. The HTML story and static Saturn poster work without WebGL. A first scroll with motion enabled imports Orbit. Its single demand-driven React Three Fiber canvas uses the existing Planet, Saturn maps, geometry and shaders. Flight changes camera distance with scroll and offsets the view slightly for a mouse. Calling invalidate requests a fresh frame when the view changes. The DPR cap is 1.25. The playground retains its separate Adaptive controller.
 
 The poster stays until the live surface is ready and returns on failure or context loss. The chapter boundary clips the sticky scene before Andromeda. A proximity observer loads the galaxy illustration. Normal links handle section focus, history and gateway navigation. No new dependencies or services.
+
+## Phase 05 · Solar system
+
+App lazy-loads Explore at /explore. Explore owns accessible controls and keeps the static diagram independent of Three.js. Scene owns one demand-driven canvas, the engine star field, OrbitControls, camera flight and projected labels. A flight interpolates both the view and the moving target. Once focused, the camera follows the same position change as the planet. Paused views redraw on input, resource updates or a flight.
+
+system.ts separates sourced quantities from drawing radii and calculates each position from elapsed model days. Bodies.tsx uses local surfaces or procedural color shaders. The optional surfaceOnly argument on the shared map loader stops after the first map. Its default preserves the engine and homepage behavior. WebGL failure, context loss or a failed lazy scene returns to the diagram and DOM controls.

@@ -1,8 +1,8 @@
 # Phase 04 · Cinematic homepage
 
-The owner accepted Phase 04 on December 25, 2026 (10/10 checks). GitHub publication and post-merge CI are pending. Branch feat/aether-phase-04. From C:\AETHER run npm run build and npm run preview. Open / on the printed local URL. No account or network connection is needed with the existing installation.
+The owner accepted Phase 04 on December 25, 2026 (10/10 checks). Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. Branch feat/aether-phase-04. From C:\AETHER run npm run build and npm run preview. Open / on the printed local URL. No account or network connection is needed with the existing installation.
 
-Choose Begin journey or scroll. Move the mouse slightly over the first two chapters after scrolling. Follow Beyond the Milky Way and Find your path. Each experience shows its planned status and links to its existing placeholder. View Saturn in 3D opens the working playground. The header grid opens /design-system and the footer links to /experiments/a and /engine.
+Choose Begin journey or scroll. Move the mouse slightly over the first two chapters after scrolling. Follow Beyond the Milky Way and Find your path. Explore now opens the [interactive solar system](solar.md). The remaining four destinations show their planned status and link to placeholders. Captures below are historical Phase 04 evidence. View Saturn in 3D opens the working playground. The header grid opens /design-system and the footer links to /experiments/a and /engine.
 
 | Chapter | Desktop 1440 × 900 | Phone viewport 390 × 844 |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Button, Dialog, Icon, IconButton } from './ui/components'
 import { Eclipse } from './ui/Eclipse'
 import { Showcase } from './ui/Showcase'
@@ -7,6 +7,7 @@ import './ui/tokens.css'
 import './home/home.css'
 import './ui/shell.css'
 
+const Explore = lazy(()=>import('./solar/Explore'))
 const routes = ['Explore','Discover','Create','Simulate','Capture']
 
 function usePreference(key:string) {
@@ -66,7 +67,8 @@ export function App({path='/'}:{path?:string}) {
       </div>
     </header>
     <main id="content" tabIndex={-1}>
-      {home ? <Home reduced={reduced} routes={routes}/> : <>
+      {home ? <Home reduced={reduced} routes={routes}/> : current==='Explore' ?
+        <Suspense fallback={<p role="status">Opening solar system…</p>}><Explore reduced={reduced}/></Suspense> : <>
       <div className="banner">
         <div className="wrap">
           <Eclipse/>

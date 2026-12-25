@@ -1,5 +1,17 @@
 # AETHER progress
 
+## Phase 05 · Interactive solar system · Owner accepted December 25, 2026
+
+Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all 11 checks passed. Phases 00–04 remain intact. GitHub publication and post-merge CI are pending.
+
+feat/aether-phase-05 from main ac7767b. Phase 04 closed through PR #4 with main CI 51761734139 passed per owner. ₱0 total. No new packages.
+
+[Explore](docs/solar.md) opens from the homepage header and gateway. One lazy canvas renders the Sun and eight selectable planets, with camera flight and tracking, direct orbit and zoom, playback, speed, quality, labels, tracks and reset. Reduced motion starts paused with instant focus. The static diagram and sourced measurements remain usable without WebGL. Orbital animation and spin are illustrative. Body sizes and orbital distances use separate compressed scales. The model is not an ephemeris. Phase 06 and Phase 09 are untouched.
+
+Local lint, strict typecheck, Vitest 22/22, production build, Playwright 28 passed with 8 optional skips, targeted Explore 3/3 and git diff --check passed. Axe checks covered desktop, mobile and fallback. Touch drag and pinch, keyboard, all selectors, reset and shell regression checks passed. Separate smoke check selected Jupiter directly, focused it and confirmed static recovery after WebGL context loss. Screenshot review led to wider camera framing and continuous orbit lines. Existing keyboard focus assertions unchanged.
+
+[Performance](docs/performance.md) recorded initial homepage JS 75,439 B, cold homepage 147,347 B, Explore 1,809,874 B. No matrix repeated. Phase 13 covers physical smartphone qualification, broader hardware testing and the deferred renderer bundle warning. Physical touch and assistive technology coverage is incomplete.
+
 ## Phase 04 · Cinematic homepage · Owner accepted December 25, 2026
 
 Implementation complete. The owner confirmed [all ten checks passed](docs/acceptance.md). The approved Hybrid identity and Phases 00–03 are preserved. Scroll storytelling uses the shared Phase 03 engine. All five gateways lead to their planned experience placeholders.
@@ -10,11 +22,11 @@ The [homepage](docs/home.md) now opens at /. The Phase 02 library remains at /de
 
 Local lint, strict typecheck, Vitest 20/20, production build and git diff --check passed. Playwright (Chrome) 25 passed, 8 optional diagnostics skipped. Separate homepage checks 5/5 passed, including axe, keyboard focus, emulated touch, reduced motion and blocked WebGL. [Shell budgets](docs/performance.md) passed with 75,269 bytes of initial JavaScript and 147,165 bytes of cold homepage transfer. No Phase 03 matrix repeated.
 
-GitHub publication and post-merge CI are pending. Phase 13 covers physical smartphone qualification and the 929.69 kB deferred renderer bundle warning. The [historical intermittent CI focus issue](docs/testing.md) stays in Phase 14 with assertions intact. No Phase 05 or publication authorized.
+Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. Phase 13 covers physical smartphone qualification and the 929.69 kB deferred renderer bundle warning. The [historical intermittent CI focus issue](docs/testing.md) stays in Phase 14 with assertions intact. Only Phase 05 is authorized.
 
 ## Phase 03 · Universe Rendering Engine · Owner accepted · December 25, 2026
 
-Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0. Only Phase 04 is authorized.
+Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0. Only Phase 05 is authorized.
 
 Owner approved the [hardware policy](docs/performance.md). Performance provisionally accepted using historical 03.1 results only. Intel desktop 36/36 under the integrated target (25/36 originally), RTX 12/12 with one repeat per case, phone emulation 36/36. No new matrix on final code. Phase 13 owns physical smartphone tests, broader hardware qualification and comprehensive optimization.
 
