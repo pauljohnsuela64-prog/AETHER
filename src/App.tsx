@@ -80,6 +80,7 @@ export function App({path='/'}:{path?:string}) {
       </div>
       <footer className="wrap line">
         <span className="mono">Archive / PHASE 00 · Project foundation</span>
+        <a href="/engine">Engine playground <Icon name="arrow"/></a>
         <a href="/experiments/a">Compare visual studies <Icon name="arrow"/></a>
       </footer>
     </main>

@@ -30,3 +30,7 @@ Browser support is checked before the scene renders. Context loss, failed asset 
 main.tsx gives the exact experiment paths priority, then passes the current pathname to App. Native anchors and browser history are the shared navigation state. A link opens a fresh document, which resets demo controls. App owns menu and dialog state and two preference booleans. The usePreference hook reads and writes aether.reducedMotion and aether.highContrast with a memory fallback. No runtime store or router dependency is needed for this scope. Zustand remains a possible future choice for cross-feature subscriptions.
 
 src/ui/components.tsx holds reusable DOM controls. Showcase composes them and owns sample data. Eclipse is static inline SVG. The CSS tokens are scoped under .shell so experiments stay visually independent. Loading the shell never constructs a renderer. See [design system](design-system.md) for contracts, layout and measurements.
+
+## Phase 03 · Universe engine
+
+The /engine lazy entry loads src/engine/Playground.tsx and its independent Universe component. The permanent registry and typed options separate scene data from camera, monitoring, map ownership and shader code. The shell and original study components never mount the engine. The build shares a deferred Three.js chunk between both lazy entry points. No new runtime, router, global state or postprocessing dependency was introduced. See [engine architecture and shader notes](engine.md) and [measurements](engine/benchmark.md).

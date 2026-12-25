@@ -1,5 +1,15 @@
 # AETHER progress
 
+## Phase 03 · Universe Rendering Engine · Owner accepted · December 25, 2026
+
+Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. GitHub publication and post-merge CI remain pending. Total expenditure was ₱0. Phase 04 remains unauthorized.
+
+Owner approved the [hardware policy](docs/performance.md). Performance provisionally accepted using historical 03.1 results only. Intel desktop 36/36 under the integrated target (25/36 originally), RTX 12/12 with one repeat per case, phone emulation 36/36. No new matrix on final code. Phase 13 owns physical smartphone tests, broader hardware qualification and comprehensive optimization.
+
+Reverted the unsuccessful 03.2 adaptive-resolution experiment. Retained the 03.1 optimizations and the 03.2 camera position fix. Kept resident filtering, star buffers, R8 clouds, shader and telemetry improvements, exact camera endpoint reporting and regression tests. All 324 measurements retained (72 original + 168 controlled + 42 pilot + 33 diagnostic + 9 scheduling). Hashes matched for all 68 non-Markdown evidence files including screenshots and profiles. Earlier entries below describe historical decisions.
+
+Local checks passed on feat/aether-phase-03 at b794562 with uncommitted changes. Lint, strict types, Vitest 19/19, production build, Playwright (Chrome) 20 passed with 8 opt-in skips, targeted camera 2/2, Adaptive 6/6 and git diff --check. Phases 00–02 passed shell, studies, navigation and preference regressions. Shell JS 74.52 kB gzip under 100 KiB, transfer 131,582 B under 150 KiB, zero external requests or canvas on shell. Deferred 949.79 kB chunk warning remains.
+
 ## Phase 00 · Closed
 
 Owner accepted and published 8540789. Owner confirmed successful GitHub Actions run 51514817283. Local foundation checks passed including Vitest, two browser sizes and a 68.43 kB gzip JS build.
@@ -14,16 +24,40 @@ Lint, strict types, three Vitest tests and production build passed. Six Chrome c
 
 The owner approved [D — Hybrid](docs/experiments.md#owner-decision) to combine cinematic presentation with readable scientific data and selective technical controls. Creative priorities are 60% Cinematic, 30% Observatory and 10% Navigator. These weights allow design judgment without fixed implementation quotas. The original studies and benchmarks remain intact. The Hybrid shell follows in Phase 02.
 
-## Phase 02 · Owner accepted
+## Phase 02 · Closed · Owner accepted
 
 December 24, 2026 · feat/aether-phase-02 · base 873a342 · ₱0
 
 Implemented the Hybrid design system, local fonts, shell, five placeholders, display preferences and interactive library. See [the guide and screenshots](docs/design-system.md). No Phase 03 engine, Phase 04 homepage or later features.
 
-Lint, strict types, 10 Vitest cases, production build and 13 default Chrome cases passed. Seven automated accessibility scans reported no violations. The additional five-cycle test passed separately. Original study benchmark retained. Initial JS 74.40 kB gzip, measured transfer 131,456 bytes. The deferred JS warning persists. Physical phone performance, manual assistive technology review and Phase 02 remote CI are unverified.
+Lint, strict types, 10 Vitest cases, production build and 13 default Chrome cases passed. Seven automated accessibility scans reported no violations. The additional five-cycle test passed separately. Original study benchmark retained. Initial JS 74.40 kB gzip, measured transfer 131,456 bytes. The deferred JS warning persists. Physical phone performance and manual assistive technology review are unverified.
 
 On December 24, 2026, the owner confirmed [all seven checks](docs/acceptance.md) passed and approved D — Hybrid as the permanent visual identity, including the six colors, three typefaces, reusable components and responsive application shell.
 
 Recorded validation passed Vitest 10/10, Playwright 13/13 and accessibility scans 7/7. Initial JavaScript measured 74.40 kB gzip and the full shell transferred 128.4 KiB with zero external runtime requests. All three Phase 01 prototypes remain preserved. Total expenditure was ₱0.
 
-Publication and remote CI are pending. Physical smartphone performance, manual accessibility testing and cross-browser verification remain open. The experimental 3D bundle warning persists. Phase 03 has not started.
+Merged through PR #2 at b794562. Owner confirmed successful post-merge CI run 51578875316. Physical smartphone performance, manual accessibility testing and cross-browser verification remain open. The experimental 3D bundle warning persists. Phase 03 is authorized.
+
+## Phase 03 · Implemented, owner review pending
+
+December 24, 2026 · feat/aether-phase-03 · base b794562 · ₱0
+
+The [engine playground](docs/engine.md) at /engine adds the registry, three bodies, shaders, local city lights, cloud drift, sunlight, Saturn shadows, seeded stars, camera commands, texture lifetime management, WebGL fallback and recovery, quality presets and diagnostics. Existing study routes and shell components remain independent. No later experience, rendering library dependency or homepage was added.
+
+Lint, strict TypeScript, production build and 13 unit tests passed. Chrome passed all 20 standard cases. Three opt-in cases ran separately — five experimental round trips, the original study profiler in quick mode with scratch captures and the new full engine matrix. The engine quick mode produced six matched screenshots plus a separate night view from the lighting test. Existing accessibility scans covered the shell. No claim of full engine accessibility or cross-browser verification.
+
+The [72-trial matrix](docs/engine/benchmark.md) ran on Intel UHD. At 1920 × 1080, 23/36 trials met 16.7 ms p95 and only 4/12 combinations passed all repeats. Worst Saturn Medium p95 was 73.9 ms. The 390 × 844 emulated viewport met 33.3 ms in 36/36 trials using a smaller canvas. Physical phones, GPU utilization and total driver memory remain unverified. The 949.78 kB shared deferred chunk warning persists. Shell budgets passed with 74.51 kB JS gzip, 131,577 B transfer and zero remote runtime requests.
+
+Owner decision, desktop performance disposition and Phase 03 hosted CI are pending. See [acceptance](docs/acceptance.md). No publication or Phase 04 authorization.
+
+## Phase 03.1 · December 24, 2026 · Acceptance pending
+
+[Controlled comparison](docs/optimization/report.md) and [paired trials](docs/optimization/comparison.csv). Intel desktop 25/36 before and after, worst P95 72.2 → 31.5 ms. Intel phone viewport 36/36 both, RTX desktop supplementary 12/12 both. Physical devices unverified. Seven of eleven remaining misses are Mars. No waiver, publication or Phase 04 approval. ₱0 spent.
+
+Adaptive changes DPR with hysteresis and cooldown. Resident filtering, star buffers, R8 clouds, shader and telemetry changes preserved High captures within one channel level. Lint, strict types, 17 unit tests, build, 20 Chrome regressions, seven separate opt-in checks and git diff --check passed. Shell 74.51 kB JS gzip, 131576 bytes total, zero external requests. Deferred 949.79 kB chunk warning remains.
+
+## Phase 03.2 · December 25, 2026 · Owner acceptance pending
+
+The [focused comparison](docs/stability/report.md) retained 33 Mars probes, nine scheduling checks and 42 paired-build trial records. Intel desktop 13/21 baseline and 11/21 candidate on previous misses only. Faster sustained downscaling did not improve Saturn Adaptive P95. Filtering unchanged. Fixed stale final focus telemetry. No repeatable improvement, so no new full matrix or RTX run. Original 16.7/33.3 ms deadlines stand. Hardware policy proposed only. No publication or Phase 04 authorization.
+
+Lint, strict types, 19 unit, 20 standard Chrome and eight opt-in cases, production build and diff check passed. Six High regions within 1/255. No switching texture uploads. Shell 74.51 kB gzip JS, 131579 B total and no remote runtime requests. ₱0.

@@ -2,11 +2,20 @@
 
 Phase 00 gate for a clean production build is at most 100 KiB gzip across initial JavaScript, 150 KiB gzip for the full page, zero remote runtime requests and zero rendering contexts. Measure dist HTML, CSS and JS with gzip, excluding source maps. Inspect a cold preview in browser Network tools. Investigate any excess before acceptance.
 
-Future targets after loading a scene
+## Owner-approved policy · December 25, 2026
+
+| Hardware | Minimum FPS | Maximum P95 frame interval |
+| --- | ---: | ---: |
+| Dedicated desktop GPU | 60 | 16.7 ms |
+| Integrated desktop GPU | 30 | 33.3 ms |
+| Supported smartphone | 30 | 33.3 ms |
+
+Unsupported hardware must provide an accessible static fallback with readable planet details and navigation. These are acceptance criteria. Adaptive still uses viewport-based timing as described in [engine controls](engine.md).
+
+### Scene resource budgets
 
 | Metric | Desktop 1920 × 1080 | Mobile 390 × 844 |
 | --- | --- | --- |
-| 95th percentile frame time | ≤ 16.7 ms | ≤ 33.3 ms |
 | Initial scene transfer | ≤ 8 MiB | ≤ 4 MiB |
 | Estimated live texture memory | ≤ 256 MiB | ≤ 96 MiB |
 | Pixel ratio cap | 2 | 1.5 |
@@ -39,3 +48,15 @@ Read columns in trial order. The short rolling HUD counter has different samplin
 - See [verification](testing.md) for reproduction. Real-device budgets, sustained thermal performance and driver memory behavior remain unverified.
 
 Five full page round trips between the foundation and Observatory at 1280 × 720 returned the same counts on each entry. That checks fresh renderer counts only and cannot exclude driver-level leaks. All measured P95 values were within the corresponding targets for this hardware.
+
+## Phase 03 · Provisional performance acceptance
+
+Reassessment of the [03.1 optimized build](optimization/comparison.csv) under the approved policy. Counts require both thresholds. Extremes are across trials.
+
+| Historical sample | Within target | Lowest FPS | Worst P95 (ms) |
+| --- | ---: | ---: | ---: |
+| Intel UHD desktop | 36/36 | 58.22 | 31.5 |
+| RTX desktop, one trial per combination | 12/12 | 100.29 | 14.6 |
+| Intel phone viewport, emulation only | 36/36 | 84.17 | 26.6 |
+
+The [original evaluation](optimization/report.md) remains 25/36 Intel desktop at 16.7 ms, with all 11 misses retained. The [03.2 pilot](stability/report.md) passed 13/21 baseline and 11/21 candidate under that same deadline. The faster reduction was reverted. Final code retains the camera position fix and 03.1 Adaptive behavior. No matrix was run on this final combination. Physical smartphone testing, broader hardware qualification and comprehensive optimization remain Phase 13 work. The owner accepted Phase 03 on December 25, 2026. GitHub publication and post-merge CI remain pending.

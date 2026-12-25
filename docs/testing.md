@@ -24,3 +24,25 @@ Use `BROWSER_CHANNEL=chrome CAPTURE_TARGETS=1 npm run test:e2e -- --workers=1` t
 ## Phase 02
 
 Use npm run check and then BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 in Git Bash. The shell suite includes route, keyboard, contrast preference, blocked storage, local asset, viewport and axe checks. Use SHELL_EVIDENCE=1 to refresh only the Phase 02 screenshots under docs/shell. Run BROWSER_CHANNEL=chrome CAPTURE_TARGETS=1 npm run test:e2e -- --grep 'five round trips' to repeat the optional cycle test without refreshing Phase 01 images. Leave STUDY unset. See [results and limitations](design-system.md).
+
+## Phase 03 · Engine verification
+
+Use Node 24 and the existing lockfile. Run npm run check first, then stop any preview on port 4173. From Git Bash use the installed Chrome channel. The browser checks require WebGL 2 and the context-loss extension. The touch case uses Chrome DevTools Protocol.
+
+```bash
+BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1
+BROWSER_CHANNEL=chrome CAPTURE_TARGETS=1 npm run test:e2e -- --grep 'five round trips'
+BROWSER_CHANNEL=chrome ENGINE_EVIDENCE=1 npm run test:e2e -- engine.spec --workers=1
+BROWSER_CHANNEL=chrome ENGINE_PROFILE=quick npm run test:e2e -- engine-profile --workers=1
+BROWSER_CHANNEL=chrome ENGINE_PROFILE=full npm run test:e2e -- engine-profile --workers=1 --reporter=list
+```
+
+The ordinary suite covers shell isolation, frame statistics, registry and quality behavior, pixel changes with sunlight and rotation, keyboard motion, preference inheritance, touch orbit and pinch, resizing, load failure, context loss and restoration. A single canvas makes five Earth → Mars → Saturn → Earth loops. Each stage checks texture and geometry counts and the test verifies five unique map fetches and stable program counts. The separate older cycle check reloads the experimental scene.
+
+ENGINE_EVIDENCE refreshes the night view. Quick captures six matched engine images and samples one second per view. Full runs 72 sequential samples and replaces docs/engine/results.json incrementally, taking about 45 minutes on the reference laptop. Preserve a copy of earlier data before intentionally rerunning. Check the row count and refresh benchmark.md when changing the reference run. An interrupted run may leave a partial file. A passing collection test means frames were submitted. Compare the numerical worst runs separately with the budgets.
+
+See [Phase 03.1 profiling and replay](optimization/report.md) for GPU guards, paired timing, allocation probes and High fidelity comparisons.
+
+[03.2 replay instructions](stability/report.md#reproduction) cover pilot pairs, Mars isolation, scheduling and full comparison mode.
+
+For final regression checks run npm test -- src/engine/resolution.test.ts and npm run test:e2e -- engine.spec.ts --grep "focus|keyboard" after building. Keep profiling flags unset. Historical pilot instructions refer to archived behavior and can overwrite evidence.

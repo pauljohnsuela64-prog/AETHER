@@ -1,0 +1,284 @@
+[
+  {
+    "body": "Saturn",
+    "dpr": 1,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1920,
+      1080
+    ],
+    "passes": {
+      "surface": {
+        "n": 449,
+        "median": 0.399322,
+        "p95": 0.563802
+      },
+      "stars": {
+        "n": 449,
+        "median": 0.056354,
+        "p95": 0.066562
+      },
+      "halo": {
+        "n": 449,
+        "median": 0.125989,
+        "p95": 0.184375
+      },
+      "rings": {
+        "n": 449,
+        "median": 0.456614,
+        "p95": 0.579791
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Saturn",
+    "dpr": 0.7,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1343,
+      755
+    ],
+    "passes": {
+      "surface": {
+        "n": 446,
+        "median": 0.296875,
+        "p95": 0.437604
+      },
+      "stars": {
+        "n": 446,
+        "median": 0.065416,
+        "p95": 0.10625
+      },
+      "halo": {
+        "n": 446,
+        "median": 0.100937,
+        "p95": 0.161875
+      },
+      "rings": {
+        "n": 446,
+        "median": 0.377291,
+        "p95": 0.670416
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Saturn",
+    "dpr": 1,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1920,
+      1080
+    ],
+    "passes": {
+      "surface": {
+        "n": 436,
+        "median": 0.451041,
+        "p95": 0.686406
+      },
+      "stars": {
+        "n": 436,
+        "median": 0.060625,
+        "p95": 0.07125
+      },
+      "halo": {
+        "n": 436,
+        "median": 0.153645,
+        "p95": 0.24026
+      },
+      "rings": {
+        "n": 436,
+        "median": 0.501145,
+        "p95": 0.817239
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Earth",
+    "dpr": 1,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1920,
+      1080
+    ],
+    "passes": {
+      "surface": {
+        "n": 415,
+        "median": 0.920468,
+        "p95": 1.222135
+      },
+      "stars": {
+        "n": 415,
+        "median": 0.050364,
+        "p95": 0.056979
+      },
+      "cloud": {
+        "n": 415,
+        "median": 3.329583,
+        "p95": 4.379427
+      },
+      "halo": {
+        "n": 415,
+        "median": 0.222187,
+        "p95": 0.323489
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Earth",
+    "dpr": 0.7,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1343,
+      755
+    ],
+    "passes": {
+      "surface": {
+        "n": 451,
+        "median": 0.625885,
+        "p95": 0.909687
+      },
+      "stars": {
+        "n": 451,
+        "median": 0.056458,
+        "p95": 0.060312
+      },
+      "cloud": {
+        "n": 451,
+        "median": 1.901041,
+        "p95": 2.583489
+      },
+      "halo": {
+        "n": 451,
+        "median": 0.141197,
+        "p95": 0.197135
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Earth",
+    "dpr": 1,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1920,
+      1080
+    ],
+    "passes": {
+      "surface": {
+        "n": 399,
+        "median": 0.97401,
+        "p95": 1.291875
+      },
+      "stars": {
+        "n": 399,
+        "median": 0.050989,
+        "p95": 0.062708
+      },
+      "cloud": {
+        "n": 399,
+        "median": 3.585208,
+        "p95": 4.709114
+      },
+      "halo": {
+        "n": 399,
+        "median": 0.222447,
+        "p95": 0.333125
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Mars",
+    "dpr": 1,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1920,
+      1080
+    ],
+    "passes": {
+      "surface": {
+        "n": 441,
+        "median": 0.553229,
+        "p95": 0.751354
+      },
+      "stars": {
+        "n": 441,
+        "median": 0.06052,
+        "p95": 0.069895
+      },
+      "halo": {
+        "n": 441,
+        "median": 0.2225,
+        "p95": 0.345104
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Mars",
+    "dpr": 0.7,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1343,
+      755
+    ],
+    "passes": {
+      "surface": {
+        "n": 405,
+        "median": 0.381406,
+        "p95": 0.553281
+      },
+      "stars": {
+        "n": 405,
+        "median": 0.072343,
+        "p95": 0.103541
+      },
+      "halo": {
+        "n": 405,
+        "median": 0.144427,
+        "p95": 0.21625
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  },
+  {
+    "body": "Mars",
+    "dpr": 1,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1920,
+      1080
+    ],
+    "passes": {
+      "surface": {
+        "n": 450,
+        "median": 0.543593,
+        "p95": 0.771041
+      },
+      "stars": {
+        "n": 450,
+        "median": 0.055937,
+        "p95": 0.064218
+      },
+      "halo": {
+        "n": 450,
+        "median": 0.211927,
+        "p95": 0.330729
+      }
+    },
+    "disjoint": 0,
+    "pending": 0
+  }
+]
