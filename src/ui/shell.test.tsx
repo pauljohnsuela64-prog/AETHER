@@ -2,8 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { App } from '../App'
 
-test('the library is the default shell and retains the studies link', () => {
-  const html = renderToStaticMarkup(<App />)
+test('the library retains the studies link', () => {
+  const html = renderToStaticMarkup(<App path="/design-system" />)
   expect(html).toContain('Design system')
   expect(html).toContain('href="/experiments/a"')
   expect(html).toContain('role="tablist"')

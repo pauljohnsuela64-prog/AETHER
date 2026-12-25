@@ -32,3 +32,7 @@ The Phase 02 eclipse graphic in src/ui/Eclipse.tsx and controls in src/ui/compon
 ## Phase 03 · Rendering engine
 
 Reviewed December 24, 2026 by Codex. Solar System Scope / INOVE [2k_earth_nightmap.jpg](https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg) stored unchanged at public/maps/2k_earth_nightmap.jpg. [Catalogue license statement](https://www.solarsystemscope.com/textures/) and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). The renderer reuses all four Phase 01 maps. The displayed images adapt the originals through lighting, night masking, moving clouds and atmosphere. Give the same attribution, source, license and modification notice in screenshots and exports. Star positions, shaders and ring profiles are original procedural work.
+
+## Phase 04 · Homepage
+
+The static poster public/saturn.webp and [homepage captures](home.md) adapt the [Solar System Scope / INOVE Saturn map](https://www.solarsystemscope.com/textures/download/2k_saturn.jpg) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). AETHER applied engine lighting, atmosphere, procedural rings, framing and WebP compression. Retain attribution when sharing. The star tile and Andromeda illustration are original seeded procedural graphics. Neither is a catalogue or photograph. NASA sources in the [preview guide](home.md) support the facts. No remote files are fetched at runtime.

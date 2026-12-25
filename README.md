@@ -1,6 +1,6 @@
 # AETHER
 
-An interactive universe for curious visitors, learners and creators. The current entry point is the Phase 02 component showcase. Explore, Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
+An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. Explore, Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
 
 ## Local development
 
@@ -18,12 +18,12 @@ PolPol slug is `aether`. The source repository owns implementation and progress.
 
 ## Phase 01 · Visual experiments
 
-Use the comparison link at / or visit /experiments/a, /experiments/b or /experiments/c directly. See [routes, controls, screenshots and trade-offs](docs/experiments.md), [measurements](docs/performance.md) and [owner acceptance](docs/acceptance.md). Three.js and React Three Fiber load only on study routes and /engine. The owner approved D — Hybrid for the Phase 02 shell. A, B and C remain the three working studies.
+Use the comparison link at / or visit /experiments/a, /experiments/b or /experiments/c directly. See [routes, controls, screenshots and trade-offs](docs/experiments.md), [measurements](docs/performance.md) and [owner acceptance](docs/acceptance.md). The homepage defers 3D until scrolling. The owner approved D — Hybrid for the Phase 02 shell. A, B and C remain the three working studies.
 
 ## Phase 02 · Design system and application shell
 
-Open /design-system or / to try the interactive library. Experience links lead to labeled placeholders. The archive opens the three original studies. See [design tokens, components, screenshots and measurements](docs/design-system.md) and [owner checks](docs/acceptance.md).
+Open /design-system to try the interactive library. Experience links lead to labeled placeholders. The archive opens the three original studies. See [design tokens, components, screenshots and measurements](docs/design-system.md) and [owner checks](docs/acceptance.md).
 
 ## Phase 03 · Universe rendering engine
 
-Use the Engine playground link in the shell footer or /engine directly. See [controls, screenshots and renderer internals](docs/engine.md), [measured performance](docs/engine/benchmark.md), [verification](docs/testing.md) and [owner review](docs/acceptance.md). The 3D dependencies remain deferred. The owner accepted Phase 03 on December 25, 2026. GitHub publication and post-merge CI remain pending. [Provisional performance acceptance](docs/performance.md) uses historical 03.1 data. Physical smartphone testing remains pending.
+Use the Engine playground link in the shell footer or /engine directly. See [controls, screenshots and renderer internals](docs/engine.md), [measured performance](docs/engine/benchmark.md), [verification](docs/testing.md) and [owner review](docs/acceptance.md). The 3D dependencies remain deferred. The owner accepted Phase 03 on December 25, 2026. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. [Provisional performance acceptance](docs/performance.md) uses historical 03.1 data. Physical smartphone testing remains pending.

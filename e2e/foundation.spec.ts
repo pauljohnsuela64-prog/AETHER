@@ -5,7 +5,7 @@ for (const width of [360, 1280]) {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.setViewportSize({ width, height: 720 })
-    await page.goto('/')
+    await page.goto('/design-system')
     await expect(page.getByRole('heading', { name: 'AETHER', level: 1 })).toBeVisible()
     await expect(page.getByRole('main')).toContainText('PHASE 00')
     await expect(page.locator('canvas')).toHaveCount(0)

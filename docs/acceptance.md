@@ -39,7 +39,7 @@ Phase 01 closed through PR #1, merge 873a342 and passing post-merge run 51540395
 
 ## Phase 03 · Universe Rendering Engine · Owner accepted December 25, 2026
 
-Implementation complete. The owner confirmed all eight final checks passed (8/8). GitHub publication and post-merge CI remain pending. Total expenditure was ₱0. Phase 04 requires separate authorization.
+Implementation complete. The owner confirmed all eight final checks passed (8/8). Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0. Only Phase 04 is authorized.
 
 - [x] Open [the playground](engine.md) from the shell and directly at /engine. Confirm the earlier three studies, design system, saved preferences and five placeholder links still work.
 - [x] Switch Earth, Mars and Saturn repeatedly. Inspect the limb, cloud drift, Mars material, rings and mutual shadows. Compare the night side with both endpoints of the sun angle slider. Confirm no missing maps or external runtime requests.
@@ -55,3 +55,22 @@ Implementation complete. The owner confirmed all eight final checks passed (8/8)
 The owner approved the [hardware policy](performance.md). Dedicated desktop GPUs target 60 FPS with P95 ≤16.7 ms. Integrated desktop GPUs and supported smartphones target 30 FPS with P95 ≤33.3 ms. Unsupported hardware uses an accessible static fallback. Performance acceptance remains provisional based on historical Phase 03.1 evidence only.
 
 The accepted implementation retains Phase 03.1 optimizations and the Phase 03.2 camera position fix. The unsuccessful [adaptive-resolution experiment](stability/report.md) was reverted. All 324 measurements and 68 verified evidence files remain intact. See [final validation results](../PROGRESS.md).
+
+## Phase 04 · Cinematic homepage · Owner accepted December 25, 2026
+
+Implementation and owner acceptance complete. The owner confirmed 10/10 checks passed. GitHub publication and post-merge CI are pending. Total expenditure was ₱0. Phase 05 remains unauthorized.
+
+- [x] Preserve the approved Hybrid identity, typography and responsive composition.
+- [x] Use the shared rendering engine for Saturn and the scroll-driven camera pullback.
+- [x] Review the transition to Andromeda, chapter separation, facts and source credits.
+- [x] Reach Explore, Discover, Create, Simulate and Capture by keyboard and touch with planned availability indicated.
+- [x] Open Saturn in /engine from the final call to action.
+- [x] Check skip navigation, the compact menu and visible keyboard focus.
+- [x] Check contrast and reduced motion.
+- [x] Confirm the static poster, facts and links remain usable without WebGL.
+- [x] Preserve Phases 00–03, including the design library, studies and engine.
+- [x] Review shell budgets, validation results and deferred work.
+
+[Final validation](../PROGRESS.md) recorded Vitest 20/20, Playwright 25 passed with 8 optional skips and targeted homepage checks 5/5. Initial JavaScript was 75,269 bytes and cold homepage transfer was 147,165 bytes. See [preview and captures](home.md).
+
+Phase 13 covers physical smartphone qualification and the 929.69 kB renderer bundle warning. Phase 14 retains the [historical intermittent keyboard-focus CI failure](testing.md) with existing assertions intact.

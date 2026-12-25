@@ -33,4 +33,10 @@ src/ui/components.tsx holds reusable DOM controls. Showcase composes them and ow
 
 ## Phase 03 · Universe engine
 
-The /engine lazy entry loads src/engine/Playground.tsx and its independent Universe component. The permanent registry and typed options separate scene data from camera, monitoring, map ownership and shader code. The shell and original study components never mount the engine. The build shares a deferred Three.js chunk between both lazy entry points. No new runtime, router, global state or postprocessing dependency was introduced. See [engine architecture and shader notes](engine.md) and [measurements](engine/benchmark.md).
+The /engine lazy entry loads src/engine/Playground.tsx and its independent Universe component. The permanent registry and typed options separate scene data from camera, monitoring, map ownership and shader code. The library and original studies remain independent of the engine. The build shares a deferred Three.js chunk between both lazy entry points. No new runtime, router, global state or postprocessing dependency was introduced. See [engine architecture and shader notes](engine.md) and [measurements](engine/benchmark.md).
+
+## Phase 04 · Cinematic homepage
+
+App routes / to Home and keeps the component library at /design-system. The HTML story and static Saturn poster work without WebGL. A first scroll with motion enabled imports Orbit. Its single demand-driven React Three Fiber canvas uses the existing Planet, Saturn maps, geometry and shaders. Flight changes camera distance with scroll and offsets the view slightly for a mouse. Calling invalidate requests a fresh frame when the view changes. The DPR cap is 1.25. The playground retains its separate Adaptive controller.
+
+The poster stays until the live surface is ready and returns on failure or context loss. The chapter boundary clips the sticky scene before Andromeda. A proximity observer loads the galaxy illustration. Normal links handle section focus, history and gateway navigation. No new dependencies or services.

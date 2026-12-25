@@ -59,4 +59,10 @@ Reassessment of the [03.1 optimized build](optimization/comparison.csv) under th
 | RTX desktop, one trial per combination | 12/12 | 100.29 | 14.6 |
 | Intel phone viewport, emulation only | 36/36 | 84.17 | 26.6 |
 
-The [original evaluation](optimization/report.md) remains 25/36 Intel desktop at 16.7 ms, with all 11 misses retained. The [03.2 pilot](stability/report.md) passed 13/21 baseline and 11/21 candidate under that same deadline. The faster reduction was reverted. Final code retains the camera position fix and 03.1 Adaptive behavior. No matrix was run on this final combination. Physical smartphone testing, broader hardware qualification and comprehensive optimization remain Phase 13 work. The owner accepted Phase 03 on December 25, 2026. GitHub publication and post-merge CI remain pending.
+The [original evaluation](optimization/report.md) remains 25/36 Intel desktop at 16.7 ms, with all 11 misses retained. The [03.2 pilot](stability/report.md) passed 13/21 baseline and 11/21 candidate under that same deadline. The faster reduction was reverted. Final code retains the camera position fix and 03.1 Adaptive behavior. No matrix was run on this final combination. Physical smartphone testing, broader hardware qualification and comprehensive optimization remain Phase 13 work. The owner accepted Phase 03 on December 25, 2026. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner.
+
+## Phase 04 · Cold homepage
+
+Production Vite preview, local Chrome at 390 × 844 and 1440 × 900. At both sizes the shell transferred 147,165 B including fonts, star tile and poster (limit 153,600 B). Initial JS encoded body 75,269 B (limit 102,400 B). No remote requests, live canvas, map, galaxy or renderer module on cold entry. The design library transferred 134,489 B.
+
+The first motion-enabled scroll loads the shared renderer (929.69 kB uncompressed deferred chunk warning), a single canvas and Saturn map. The 96,022 B illustration loads near its chapter. These are transfer and functional checks only. Phase 03 historical frame timings do not qualify the homepage. Physical devices and comprehensive performance work remain in Phase 13.

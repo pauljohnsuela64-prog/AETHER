@@ -8,7 +8,7 @@ All seven owner checks passed. D — Hybrid is the permanent identity. The owner
 
 ## Preview
 
-Use Node 24. Run `npm ci`, `npm run build` and `npm run preview` in the source root. Open /design-system on the printed origin. The root shows the same library during this phase. It retains the foundation identifier and visual study link. This is a working reference for components. No Phase 04 homepage exists.
+Use Node 24. Run `npm ci`, `npm run build` and `npm run preview` in the source root. Open /design-system on the printed origin. The [homepage](home.md) at / reuses these tokens, navigation, display preferences, focus indicators, actions and typography. The library retains the foundation identifier and visual study link.
 
 | View | Captures |
 | --- | --- |

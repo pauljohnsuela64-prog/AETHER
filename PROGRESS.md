@@ -1,8 +1,20 @@
 # AETHER progress
 
+## Phase 04 · Cinematic homepage · Owner accepted December 25, 2026
+
+Implementation complete. The owner confirmed [all ten checks passed](docs/acceptance.md). The approved Hybrid identity and Phases 00–03 are preserved. Scroll storytelling uses the shared Phase 03 engine. All five gateways lead to their planned experience placeholders.
+
+Branch feat/aether-phase-04 from main 9f335b0. Phase 03 closed via PR #3 before homepage work. Main CI 51723634686 passed per owner. Total expenditure ₱0.
+
+The [homepage](docs/home.md) now opens at /. The Phase 02 library remains at /design-system. A static engine render precedes the scroll-driven Saturn camera. Andromeda, five planned experience links, credits and the Saturn playground CTA complete the journey. Shared Planet and existing routes remain intact. Screenshot review found Saturn overlapping the next chapter. The scene now ends at the chapter boundary with regression coverage.
+
+Local lint, strict typecheck, Vitest 20/20, production build and git diff --check passed. Playwright (Chrome) 25 passed, 8 optional diagnostics skipped. Separate homepage checks 5/5 passed, including axe, keyboard focus, emulated touch, reduced motion and blocked WebGL. [Shell budgets](docs/performance.md) passed with 75,269 bytes of initial JavaScript and 147,165 bytes of cold homepage transfer. No Phase 03 matrix repeated.
+
+GitHub publication and post-merge CI are pending. Phase 13 covers physical smartphone qualification and the 929.69 kB deferred renderer bundle warning. The [historical intermittent CI focus issue](docs/testing.md) stays in Phase 14 with assertions intact. No Phase 05 or publication authorized.
+
 ## Phase 03 · Universe Rendering Engine · Owner accepted · December 25, 2026
 
-Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. GitHub publication and post-merge CI remain pending. Total expenditure was ₱0. Phase 04 remains unauthorized.
+Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0. Only Phase 04 is authorized.
 
 Owner approved the [hardware policy](docs/performance.md). Performance provisionally accepted using historical 03.1 results only. Intel desktop 36/36 under the integrated target (25/36 originally), RTX 12/12 with one repeat per case, phone emulation 36/36. No new matrix on final code. Phase 13 owns physical smartphone tests, broader hardware qualification and comprehensive optimization.
 
