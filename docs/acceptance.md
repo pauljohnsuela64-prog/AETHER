@@ -23,7 +23,7 @@ The owner confirmed all six checks passed and approved [D — Hybrid](experiment
 
 ## Phase 02 · Owner accepted December 24, 2026
 
-The owner confirmed 7/7 checks passed and approved the [permanent D — Hybrid identity](design-system.md), six palette colors, three typefaces, reusable components and responsive shell. Publication and remote CI are pending.
+The owner confirmed 7/7 checks passed and approved the [permanent D — Hybrid identity](design-system.md), six palette colors, three typefaces, reusable components and responsive shell. Merged through PR #2 at b794562. Post-merge CI run 51578875316 passed.
 
 The checklist records the owner decision. Physical smartphone performance, manual accessibility testing and cross-browser verification remain unverified. The 958.98 kB minified experimental 3D chunk still triggers a Vite warning.
 
@@ -36,3 +36,22 @@ Phase 01 closed through PR #1, merge 873a342 and passing post-merge run 51540395
 - [x] Review 320 px, tablet and desktop layouts, browser zoom to 200%, a physical phone and a screen reader. Check contrast, focus visibility and menu reachability.
 - [x] Compare /experiments/a, /experiments/b and /experiments/c with the original evidence. Review bundle costs, local licenses and automated test limits.
 - [x] Record decision, date and any fixes in PROGRESS.md. No subsequent phase is authorized automatically.
+
+## Phase 03 · Universe Rendering Engine · Owner accepted December 25, 2026
+
+Implementation complete. The owner confirmed all eight final checks passed (8/8). GitHub publication and post-merge CI remain pending. Total expenditure was ₱0. Phase 04 requires separate authorization.
+
+- [x] Open [the playground](engine.md) from the shell and directly at /engine. Confirm the earlier three studies, design system, saved preferences and five placeholder links still work.
+- [x] Switch Earth, Mars and Saturn repeatedly. Inspect the limb, cloud drift, Mars material, rings and mutual shadows. Compare the night side with both endpoints of the sun angle slider. Confirm no missing maps or external runtime requests.
+- [x] Try dragging, wheel, touch orbit and pinch in emulation. Resize and rotate the display. Check buttons, arrow keys, +, −, F, 1–3 and native slider controls. Pause and confirm immediate focus with reduced motion.
+- [x] Test all four quality choices and read the active tier and frame statistics. Review [the worst runs](engine/benchmark.md) including the desktop misses. Review the revised assessment below.
+- [x] Review fallback and retry with WebGL 2 disabled. Review the automated recovery evidence and repeat on other hardware where available.
+- [x] Review the seven captures and CC BY notices, the large shared chunk, performance and scientific limitations, manual accessibility and cross-browser gaps.
+- [x] Compare High captures and inspect moving rings, shadows, clouds and night lights. Verify fixed modes, Adaptive reductions and recovery, camera focus and context restoration.
+- [x] Confirm final Phase 03 acceptance with physical smartphone tests, broader hardware qualification and comprehensive optimization deferred to Phase 13.
+
+### Decision and evidence
+
+The owner approved the [hardware policy](performance.md). Dedicated desktop GPUs target 60 FPS with P95 ≤16.7 ms. Integrated desktop GPUs and supported smartphones target 30 FPS with P95 ≤33.3 ms. Unsupported hardware uses an accessible static fallback. Performance acceptance remains provisional based on historical Phase 03.1 evidence only.
+
+The accepted implementation retains Phase 03.1 optimizations and the Phase 03.2 camera position fix. The unsuccessful [adaptive-resolution experiment](stability/report.md) was reverted. All 324 measurements and 68 verified evidence files remain intact. See [final validation results](../PROGRESS.md).

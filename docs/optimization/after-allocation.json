@@ -1,0 +1,122 @@
+[
+  {
+    "body": "Earth",
+    "mode": "steady",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "counts": {
+      "createTexture": 0,
+      "formats": 0,
+      "bufferData": 0,
+      "createProgram": 0,
+      "deleteProgram": 0,
+      "deleteBuffer": 0,
+      "texStorage2D": 0,
+      "texSubImage2D": 0
+    },
+    "tasks": [],
+    "frames": 476,
+    "median": 13.5,
+    "p95": 23.600000023841858,
+    "max": 33.59999990463257
+  },
+  {
+    "body": "Earth",
+    "mode": "switch",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "counts": {
+      "createTexture": 0,
+      "formats": 0,
+      "bufferData": 72,
+      "createProgram": 0,
+      "deleteProgram": 0,
+      "deleteBuffer": 72,
+      "texStorage2D": 0,
+      "texSubImage2D": 0
+    },
+    "tasks": [],
+    "frames": 736,
+    "median": 7.899999976158142,
+    "p95": 18.199999928474426,
+    "max": 47
+  },
+  {
+    "body": "Earth",
+    "mode": "steady",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "counts": {
+      "createTexture": 0,
+      "formats": 0,
+      "bufferData": 0,
+      "createProgram": 0,
+      "deleteProgram": 0,
+      "deleteBuffer": 0,
+      "texStorage2D": 0,
+      "texSubImage2D": 0
+    },
+    "tasks": [],
+    "frames": 773,
+    "median": 8,
+    "p95": 13.200000047683716,
+    "max": 34.700000047683716
+  },
+  {
+    "body": "Saturn",
+    "mode": "steady",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "counts": {
+      "createTexture": 0,
+      "formats": 0,
+      "bufferData": 0,
+      "createProgram": 0,
+      "texStorage2D": 0,
+      "texSubImage2D": 0,
+      "deleteProgram": 0,
+      "deleteBuffer": 0
+    },
+    "tasks": [],
+    "frames": 856,
+    "median": 6.899999976158142,
+    "p95": 12.5,
+    "max": 18.40000009536743
+  },
+  {
+    "body": "Saturn",
+    "mode": "switch",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "counts": {
+      "createTexture": 0,
+      "formats": 0,
+      "bufferData": 72,
+      "createProgram": 0,
+      "texStorage2D": 0,
+      "texSubImage2D": 0,
+      "deleteProgram": 0,
+      "deleteBuffer": 72
+    },
+    "tasks": [],
+    "frames": 707,
+    "median": 8.5,
+    "p95": 14.400000095367432,
+    "max": 60.10000002384186
+  },
+  {
+    "body": "Saturn",
+    "mode": "steady",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "counts": {
+      "createTexture": 0,
+      "formats": 0,
+      "bufferData": 0,
+      "createProgram": 0,
+      "texStorage2D": 0,
+      "texSubImage2D": 0,
+      "deleteProgram": 0,
+      "deleteBuffer": 0
+    },
+    "tasks": [],
+    "frames": 759,
+    "median": 6.300000071525574,
+    "p95": 21.399999976158142,
+    "max": 43
+  }
+]
