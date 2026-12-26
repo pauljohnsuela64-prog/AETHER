@@ -66,3 +66,9 @@ After npm run check use BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 i
 Run npm run check, then BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 in Git Bash. To isolate the four deep-space checks add discover.spec.ts. DEEP_EVIDENCE=1 writes only docs/discover screenshots. Coverage includes all eight direct links, category counts, no external requests, one active canvas, screenshots, lensing and animation changes, keyboard camera travel, touch drag and pinch, reduced motion, transfer samples, axe A/AA and fallback. The homepage and blocked-storage tests now expect Discover to be live. The other three placeholders retain their checks.
 
 Phase 14 follow-up · The owner reported a GitHub Actions Node.js 20 deprecation warning alongside passing main CI 51911404220. Review the action runtimes for checkout@v4 and setup-node@v4 and verify supported replacements in CI. The build already selects Node 24 for project commands. No workflow changes in Phase 07.
+
+## Phase 08 · Create
+
+Run npm run check, then npm run test:e2e -- --workers=1 with BROWSER_CHANNEL=chrome. For focused evidence set WORKSHOP_EVIDENCE=1 and pass workshop as a test filter after the double dash. The suite checks a single canvas, paused edits and reset, rotation, rings, keyboard orbit, touch zoom, persistence, file round trips, blocked storage, no WebGL, transfer size and axe. No historical benchmark flags required.
+
+Phase 14 follow-up · The owner reported another intermittent keyboard-focus failure in Phase 07 CI. The unchanged rerun passed. The cause remains open. Capture the active element, navigation timing and focus sequence on recurrence. Retain the existing screenshot-equality and GitHub Actions Node.js 20 follow-ups.

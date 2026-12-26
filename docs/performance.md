@@ -82,3 +82,7 @@ Cold Chrome preview at 390 × 844 and 1440 × 900 measured 75,452 B encoded init
 ## Phase 07 · Discover
 
 Cold local Chrome preview at 390 × 844 and 1440 × 900 measured 75,559 bytes of encoded initial JavaScript and 147,467 bytes of total homepage transfer. Both remain within 100 KiB and 150 KiB respectively. Discover transferred 555,554 bytes with zero canvases. Desktop M87* transferred 445,086 bytes and mobile Orion 430,835 bytes with one canvas each. The eight original local JPEGs total 411,996 bytes. Device pixel ratio is capped at 1.35 on destination pages. These are transfer checks only. No historical GPU benchmark matrices were repeated.
+
+## Phase 08 · Planet workshop
+
+Cold Chrome at 390 × 844 and 1440 × 900 measured 75,633 B initial homepage JavaScript and 147,541 B total transfer, within the 100 KiB and 150 KiB limits. Create transferred 394,425 B at each size with one canvas and a 1.35 pixel ratio cap. No historical GPU matrices repeated. Phase 13 retains physical device and GPU qualification and the deferred 929.69 kB renderer warning.

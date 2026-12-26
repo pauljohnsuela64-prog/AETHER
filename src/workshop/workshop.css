@@ -1,0 +1,60 @@
+.workshop{padding-top:24px}
+.workshop .work-title{margin-bottom:22px;flex-wrap:wrap}
+.work-title h2.mono,.scope{color:var(--gold);text-transform:uppercase;letter-spacing:.16em}
+.work-title h3{font-size:clamp(2rem,4vw,3.7rem)}
+.work-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:24px}
+.studio,.controls{min-width:0}
+.presets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.presets button{border:var(--border);border-radius:8px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:var(--small)}
+.presets button:hover,.presets [aria-pressed=true]{background:var(--surface);border-color:var(--gold);color:var(--gold)}
+.presets i,.still{border-radius:50%;background-image:radial-gradient(circle at 30% 30%,#fff4,transparent 21%,#020411 78%)}
+.presets i{width:21px;height:21px;flex:none}
+.viewport{position:relative;height:clamp(480px,60svh,760px);border:var(--border);border-radius:16px;isolation:isolate;margin-bottom:12px}
+.view{position:absolute;inset:0;overflow:hidden;border-radius:inherit;cursor:grab}
+.still{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:66%;aspect-ratio:1}
+.scope{position:absolute;top:18px;left:20px;pointer-events:none}
+.viewport .tools{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;background:#05070de8;gap:8px;border-radius:8px}
+.controls{border:var(--border);padding:18px 22px;background:var(--surface);border-radius:16px;font-size:var(--small)}
+.controls .quiet{padding:0 4px}
+.seed,.lighting,.files{border-top:var(--border);padding-top:12px;margin-top:10px}
+.seed{padding-bottom:10px;flex-wrap:wrap}
+.seed input,.workshop dialog input[type=text]{width:94px;margin-left:10px;height:44px;border:var(--outline);background:var(--void);border-radius:8px;padding:6px;font-size:1rem;cursor:text}
+.workshop dialog input[type=text]{flex:1;margin:0}
+.workshop dialog form label{margin-bottom:12px}
+.saved-world{border-top:var(--border);padding:12px 0}
+.saved-world .action{padding:0 8px}
+.tint input{width:60%;height:44px;background:none;padding:5px 0;border:none}
+.dial{display:grid;grid-template-columns:100px 1fr 26px;gap:8px;align-items:center}
+.dial input{margin:0;height:46px;width:100%;min-width:0;accent-color:var(--blue)}
+.dial .mono{color:var(--blue);text-align:right}
+.files .action{flex:1;padding:0 6px}
+@media(max-width:1230px){
+  .presets{grid-template-columns:repeat(3,1fr)}
+  .viewport{height:465px}
+}
+@media(max-width:960px){
+  .work-grid{grid-template-columns:1fr;gap:14px}
+  .viewport{height:clamp(260px,42svh,450px)}
+  .controls{padding:12px 16px}
+  .presets button{min-height:44px}
+}
+@media(max-width:560px){
+  .workshop{padding-top:12px}
+  .workshop .work-title{margin-bottom:12px;gap:6px}
+  .work-title h3{font-size:1.65rem}
+  .work-title .action{padding:0 8px;font-size:.8rem}
+  .presets button{font-size:.8rem;gap:4px}
+  .presets i{width:16px;height:16px}
+  .viewport{height:min(84vw,39svh);min-height:248px}
+  .scope{top:8px;left:10px;font-size:.65rem}
+  .viewport .tools{bottom:5px}
+  .seed .action{padding:0 8px}
+  .studio .caption{font-size:.75rem}
+}
+@media(max-width:960px) and (min-height:660px){
+  .studio{display:contents}
+  .work-grid{gap:10px}
+  .workshop .presets,.workshop .viewport{margin-bottom:0}
+  .workshop .viewport{position:sticky;top:4px;z-index:1;background:var(--void)}
+  .controls :is(input,button,a){scroll-margin-top:46svh}
+}

@@ -9,7 +9,7 @@ test('the library retains the studies link', () => {
   expect(html).toContain('role="tablist"')
 })
 
-test.each(['Create','Simulate','Capture'])('%s has an identified placeholder', name => {
+test.each(['Simulate','Capture'])('%s has an identified placeholder', name => {
   const path = '/' + name.toLowerCase()
   const html = renderToStaticMarkup(<App path={path} />)
   expect(html).toContain('aria-current="page"')
