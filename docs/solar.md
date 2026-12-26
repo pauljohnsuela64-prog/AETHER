@@ -1,6 +1,6 @@
 # Phase 05 · Interactive solar system
 
-The owner accepted Phase 05 on December 25, 2026 (11/11 checks). GitHub publication and post-merge CI are pending. Branch feat/aether-phase-05. From C:\AETHER run npm run build and npm run preview. Open / and choose Explore in the header or under Choose your path. The direct route is /explore.
+The owner accepted Phase 05 on December 25, 2026 (11/11 checks). Phase 05 closed via PR #5 at 0920b3a. Main CI 51806386869 passed per owner. Phase 06 adds [individual planet views](planets.md). From C:\AETHER run npm run build and npm run preview. Open / and choose Explore in the header or under Choose your path. The direct route is /explore.
 
 [Desktop overview](solar/desktop.png) · [Mobile viewport](solar/mobile.png) · [Saturn focus](solar/saturn.png)
 

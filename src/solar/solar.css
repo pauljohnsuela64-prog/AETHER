@@ -21,6 +21,7 @@
 .readout dl{display:grid;grid-template-columns:auto 1fr;gap:16px 4px;color:var(--muted);border-block:var(--rim);padding-block:22px}
 .readout dd{color:var(--white);text-align:right;align-self:center}
 .readout .row,.readout p[role=status]{margin-top:24px}
+.readout>a.action{margin-top:12px;width:100%;display:flex}
 .readout .row{gap:8px}
 .readout .action{flex:1;padding-inline:8px}
 .planet-strip{display:grid;grid-template-columns:repeat(8,1fr);background:#0a101c;border:var(--rim);border-top:none;border-radius:0 0 16px 16px}
@@ -46,7 +47,8 @@
 @media(max-width:850px){
  .observatory{grid-template-columns:1fr;background:radial-gradient(ellipse at 50% 30%,#102034,transparent),#060a12}
  .orbit-view{height:clamp(310px,47svh,490px)}
- .readout{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border-left:0;border-top:var(--rim)}
+ .readout{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px;border-left:0;border-top:var(--rim)}
+ .readout>a.action{flex:1 0 100%;margin:0}
  .readout>div:first-child{flex:1}
  .readout h3{padding:6px 0 10px;font-size:2.2rem}
  .readout dl{display:flex;gap:4px 12px;flex-wrap:wrap;border:none;padding:0;font-size:12px}

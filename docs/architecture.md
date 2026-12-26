@@ -46,3 +46,9 @@ The poster stays until the live surface is ready and returns on failure or conte
 App lazy-loads Explore at /explore. Explore owns accessible controls and keeps the static diagram independent of Three.js. Scene owns one demand-driven canvas, the engine star field, OrbitControls, camera flight and projected labels. A flight interpolates both the view and the moving target. Once focused, the camera follows the same position change as the planet. Paused views redraw on input, resource updates or a flight.
 
 system.ts separates sourced quantities from drawing radii and calculates each position from elapsed model days. Bodies.tsx uses local surfaces or procedural color shaders. The optional surfaceOnly argument on the shared map loader stops after the first map. Its default preserves the engine and homepage behavior. WebGL failure, context loss or a failed lazy scene returns to the diagram and DOM controls.
+
+## Phase 06 · Globe camera
+
+Explore resolves the slug and loads Detail separately. A single demand-driven canvas uses the shared Stars, World, Rings, OrbitControls and map loader. The profile and feature buttons live outside that canvas. If rendering fails, Boundary keeps the page usable.
+
+Lens converts each latitude and longitude into a direction from the center. It eases the camera angles along the shorter longitude arc and changes distance at the same time. This keeps the camera outside the planet. Projecting each direction onto the screen keeps the numbers attached. A dot product checks whether the point faces the camera before showing a marker.

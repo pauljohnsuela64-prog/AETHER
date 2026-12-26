@@ -74,3 +74,7 @@ Local production build in Chrome. The homepage kept zero initial rendering conte
 The 1440 × 960 Explore check transferred 1,809,874 B including one renderer and three local 2K day maps. This is within the initial scene transfer budget. The renderer remains a deferred 929.69 kB uncompressed chunk with a Vite warning. The default quality is Medium. Pixel ratio stays at or below 1.5.
 
 A single two-second requestAnimationFrame timing sample after one second of settling at 1400 × 896, canvas 992 × 474, Medium overview, headless Chrome on ANGLE RTX 4060 Laptop D3D11 measured 212 intervals, 105.7 callbacks/s and P95 14.4 ms. This measures browser scheduling, not GPU completion or display presentation. It does not qualify hardware against the policy above. No benchmark matrix or GPU profiling. Physical phone, integrated GPU and sustained testing remain Phase 13 work.
+
+## Phase 06 · Individual planets
+
+Cold Chrome preview at 390 × 844 and 1440 × 900 measured 75,452 B encoded initial homepage JavaScript and 147,360 B total transfer, within 100 KiB and 150 KiB. Earth desktop transferred 866,235 B and Jupiter mobile 402,848 B, each with one canvas. These are sampled loads, not hardware qualification. Vite still warns about the deferred 929.69 kB rendering chunk. Physical phone and broader GPU qualification remain Phase 13 work.

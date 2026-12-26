@@ -15,3 +15,10 @@ export function position(p:PlanetData,days:number){
   return [p.track*Math.cos(angle),p.track*Math.sin(angle)] as const
 }
 export type Action='left'|'right'|'up'|'down'|'near'|'far'|'focus'|'reset'|'wide'
+
+export function planetPath(index:number){
+  return '/explore/'+planets[index].name.toLowerCase()
+}
+export function planetIndex(slug:string|null){
+  return planets.findIndex(p=>p.name.toLowerCase()===slug)
+}
