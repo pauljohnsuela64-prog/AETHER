@@ -1,17 +1,11 @@
-import {Component,lazy,Suspense,useCallback,useEffect,useRef,useState,type ReactNode} from 'react'
+import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
 import {Button,Icon,IconButton} from '../ui/components'
 import {settings,type Tier} from '../engine/catalog'
-import {planets,position,type Action} from './system'
+import {planetIndex,planetPath,planets,position,type Action} from './system'
+import {Boundary} from './Boundary'
 import './solar.css'
 
 const Scene=lazy(()=>import('./Scene'))
-class Boundary extends Component<{children:ReactNode,onFail:()=>void},{failed:boolean}>{
-  state={failed:false}
-  static getDerivedStateFromError(){return {failed:true}}
-  componentDidCatch(){this.props.onFail()}
-  render(){return this.state.failed?null:this.props.children}
-}
-
 function Diagram({selected}:{selected:number}){
   return <svg className="diagram" viewBox="-12 -8 24 16" role="img" aria-label="Static diagram of eight orbits around the Sun">
     <circle r=".9" fill="#ffcb72"/>
@@ -30,11 +24,32 @@ const speeds=[.25,1,4,16]
 
 export default function Explore({reduced}:{reduced:boolean}){
   const [system,setSystem]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(()=>{
+    const media=matchMedia('(prefers-reduced-motion: reduce)')
+    const sync=()=>setSystem(media.matches)
+    media.addEventListener('change',sync)
+    return ()=>media.removeEventListener('change',sync)
+  },[])
   const quiet=reduced||system
+  const index=planetIndex(location.pathname.slice('/explore/'.length))
+  useEffect(()=>{
+    if(index>=0)document.title=planets[index].name+' · Explore · AETHER'
+  },[index])
+  if(index>=0)return <Detail index={index} quiet={quiet}/>
+  if(location.pathname!=='/explore')return <div className="wrap"><h2>Planet not found</h2><a href="/explore">Solar system</a></div>
+  return <Overview quiet={quiet}/>
+}
+
+const Detail=lazy(()=>import('./Detail'))
+
+function Overview({quiet}:{quiet:boolean}){
   const [play,setPlay]=useState(!quiet)
   const [failed,fail]=useState(false)
   const [ready,show]=useState(false)
-  const [selected,select]=useState(2)
+  const [selected,select]=useState(()=>{
+    const index=planetIndex(new URLSearchParams(location.search).get('planet'))
+    return index<0?2:index
+  })
   const [speed,setSpeed]=useState(1)
   const [labels,label]=useState(true)
   const [paths,trace]=useState(true)
@@ -44,12 +59,6 @@ export default function Explore({reduced}:{reduced:boolean}){
   const planet=planets[selected]
   const lost=useCallback(()=>fail(true),[])
   const live=ready&&!failed
-  useEffect(()=>{
-    const media=matchMedia('(prefers-reduced-motion: reduce)')
-    const sync=()=>setSystem(media.matches)
-    media.addEventListener('change',sync)
-    return ()=>media.removeEventListener('change',sync)
-  },[])
   useEffect(()=>{if(quiet)setPlay(false)},[quiet])
   function run(action:Action){
     if(action==='reset'){
@@ -104,6 +113,7 @@ export default function Explore({reduced}:{reduced:boolean}){
           <Button onClick={()=>run('focus')}><Icon name="focus"/> Focus</Button>
           <Button variant="secondary" onClick={()=>run('wide')}>Overview</Button>
         </div>}
+        <a className="action secondary" href={planetPath(selected)}>Visit {planet.name} <Icon name="arrow"/></a>
         {failed && <p role="status">Static view. 3D is unavailable. Select a planet below for its data.</p>}
       </aside>
     </div>

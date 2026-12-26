@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {planets,position} from './system'
+import {planetIndex,planetPath,planets,position} from './system'
 
 test('eight planets are ordered outward and use distinct display orbits',()=>{
   expect(planets.map(p=>p.name)).toEqual(['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'])
@@ -24,4 +24,10 @@ test('period and scale values have separate physical and display units',()=>{
   expect(planets[2]).toMatchObject({au:1,diameter:12756,days:365.2})
   expect(planets[7].au).toBe(30.06)
   expect(planets[7].track).toBeLessThan(15)
+})
+
+test('links a planet to its own address and restores selection on return',()=>{
+  expect(planetPath(3)).toBe('/explore/mars')
+  expect(planetIndex('mars')).toBe(3)
+  expect(planetIndex('pluto')).toBe(-1)
 })

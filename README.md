@@ -1,6 +1,6 @@
 # AETHER
 
-An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
+An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Choose Visit on any planet to open its [planetary view](docs/planets.md). Discover, Create, Simulate and Capture are planned in [the roadmap](ROADMAP.md).
 
 ## Local development
 

@@ -56,3 +56,7 @@ Phase 14 follow-up — an intermittent keyboard-focus assertion failure occurred
 ## Phase 05 · Solar system
 
 After npm run check, run npm run test:e2e -- solar.spec.ts with installed Chrome as described above. SOLAR_EVIDENCE=1 refreshes only docs/solar captures. The bounded checks cover a cold scene, local map count, one canvas, pause, playback speed, all eight keyboard selectors, camera flight, reset, toggles, quality, drag, pinch, instant focus, narrow layouts, static WebGL fallback and axe checks. The full suite also exercises the homepage gateway. The existing library focus assertions remain unchanged. No benchmark flags are needed.
+
+## Phase 06 · Planetary exploration
+
+After npm run check use BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 in Git Bash. For the bounded planet checks alone append planets.spec.ts. Set PLANET_EVIDENCE=1 to refresh the two captures. No GPU profiling flags. The tests exercise direct links, centering, keyboard, touch, rotation, reduced motion, fallback, local transfer and automated WCAG A/AA checks. Physical devices and manual screen-reader testing remain unverified.

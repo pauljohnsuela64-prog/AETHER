@@ -40,3 +40,7 @@ The static poster public/saturn.webp and [homepage captures](home.md) adapt the 
 ## Phase 05 · Solar system
 
 The interactive scene and [captures](solar.md) adapt the existing Solar System Scope / INOVE [Earth](https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg), [Mars](https://www.solarsystemscope.com/textures/download/2k_mars.jpg) and [Saturn](https://www.solarsystemscope.com/textures/download/2k_saturn.jpg) maps under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include lighting, scaling, orientation and procedural rings. Retain these credits when sharing. AETHER draws the other five planets, Sun, star field and orbit paths procedurally. [Data sources](solar.md) are linked for readers only. No new external assets or runtime services.
+
+## Phase 06 · Planetary exploration
+
+The [detail views and captures](planets.md) reuse the Phase 05 Earth, Mars and Saturn maps credited above to Solar System Scope / INOVE under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include new lighting, framing, marker overlays and rings. Maintain attribution when sharing the Earth screenshot. AETHER generates the remaining planets, stars, satellite icons and fallback discs locally. The Jupiter capture uses original procedural clouds. No new third-party media, packages or remote runtime requests.

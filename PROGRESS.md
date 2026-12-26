@@ -1,8 +1,18 @@
 # AETHER progress
 
+## Phase 06 · Planetary exploration · Owner accepted December 26, 2026
+
+feat/aether-phase-06 from 0920b3a. The owner accepted Phase 06 on December 26, 2026 (12/12 checks). GitHub publication and post-merge CI are pending. Total expenditure was ₱0. No packages added.
+
+[Walkthrough and screenshots](docs/planets.md) · [Owner checks](docs/acceptance.md). All eight planetary detail views and 16 interactive features are complete, including surface landmarks and atmospheric features. The cinematic camera, visualization controls, scientific profiles and illustrated moons are complete. Accessibility, navigation and previous functionality are preserved. The static fallback retains profiles and navigation. No surface landing, traversal, Phase 07 or Phase 09 work.
+
+Lint, strict TypeScript, Vitest 31/31 and production build passed. Full Chrome run had 30 passes, 8 optional skips and 2 failures. Rotation needed an explicit redraw on idle canvases, now fixed. The existing engine screenshot equality check timed out once and passed unchanged on rerun. Final targeted run passed 7/7 including targeted planetary tests (4/4), both homepage budgets and the engine check. Automated axe scans passed on desktop, mobile and static views. No historical GPU benchmarks repeated. Final Phase 06 regression on a fresh production build passed in Chrome with one worker in 2.0 minutes. Playwright recorded 32 passed, 8 optional skipped and 0 failed. Rotation and the unchanged engine screenshot assertion both passed. The earlier intermittent timeout did not recur.
+
+Cold Chrome preview at 390 × 844 and 1440 × 900 measured 75,452 B encoded initial homepage JavaScript and 147,360 B total transfer, within 100 KiB and 150 KiB. Earth desktop transferred 866,235 B and Jupiter mobile 402,848 B, each with one canvas. These are sampled loads, not hardware qualification. Vite still warns about the deferred 929.69 kB rendering chunk. Five planetary illustrations are procedural. Feature locations are approximate. Phase 13 covers physical smartphone qualification, broader hardware testing and the renderer bundle warning. Phase 14 covers manual screen-reader qualification and historical intermittent browser failures involving keyboard focus and screenshot equality.
+
 ## Phase 05 · Interactive solar system · Owner accepted December 25, 2026
 
-Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all 11 checks passed. Phases 00–04 remain intact. GitHub publication and post-merge CI are pending.
+Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all 11 checks passed. Phases 00–04 remain intact. Phase 05 closed via PR #5 at 0920b3a. Main CI 51806386869 passed per owner.
 
 feat/aether-phase-05 from main ac7767b. Phase 04 closed through PR #4 with main CI 51761734139 passed per owner. ₱0 total. No new packages.
 
@@ -22,11 +32,11 @@ The [homepage](docs/home.md) now opens at /. The Phase 02 library remains at /de
 
 Local lint, strict typecheck, Vitest 20/20, production build and git diff --check passed. Playwright (Chrome) 25 passed, 8 optional diagnostics skipped. Separate homepage checks 5/5 passed, including axe, keyboard focus, emulated touch, reduced motion and blocked WebGL. [Shell budgets](docs/performance.md) passed with 75,269 bytes of initial JavaScript and 147,165 bytes of cold homepage transfer. No Phase 03 matrix repeated.
 
-Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. Phase 13 covers physical smartphone qualification and the 929.69 kB deferred renderer bundle warning. The [historical intermittent CI focus issue](docs/testing.md) stays in Phase 14 with assertions intact. Only Phase 05 is authorized.
+Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. Phase 13 covers physical smartphone qualification and the 929.69 kB deferred renderer bundle warning. The [historical intermittent CI focus issue](docs/testing.md) stays in Phase 14 with assertions intact.
 
 ## Phase 03 · Universe Rendering Engine · Owner accepted · December 25, 2026
 
-Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0. Only Phase 05 is authorized.
+Implementation and [owner acceptance](docs/acceptance.md) complete. The owner confirmed all eight final checks passed. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0.
 
 Owner approved the [hardware policy](docs/performance.md). Performance provisionally accepted using historical 03.1 results only. Intel desktop 36/36 under the integrated target (25/36 originally), RTX 12/12 with one repeat per case, phone emulation 36/36. No new matrix on final code. Phase 13 owns physical smartphone tests, broader hardware qualification and comprehensive optimization.
 

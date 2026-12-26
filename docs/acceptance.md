@@ -39,7 +39,7 @@ Phase 01 closed through PR #1, merge 873a342 and passing post-merge run 51540395
 
 ## Phase 03 · Universe Rendering Engine · Owner accepted December 25, 2026
 
-Implementation complete. The owner confirmed all eight final checks passed (8/8). Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0. Only Phase 05 is authorized.
+Implementation complete. The owner confirmed all eight final checks passed (8/8). Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. Total expenditure was ₱0.
 
 - [x] Open [the playground](engine.md) from the shell and directly at /engine. Confirm the earlier three studies, design system, saved preferences and five placeholder links still work.
 - [x] Switch Earth, Mars and Saturn repeatedly. Inspect the limb, cloud drift, Mars material, rings and mutual shadows. Compare the night side with both endpoints of the sun angle slider. Confirm no missing maps or external runtime requests.
@@ -58,7 +58,7 @@ The accepted implementation retains Phase 03.1 optimizations and the Phase 03.2 
 
 ## Phase 04 · Cinematic homepage · Owner accepted December 25, 2026
 
-Implementation and owner acceptance complete. The owner confirmed 10/10 checks passed. Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. Total expenditure was ₱0. Only Phase 05 is authorized.
+Implementation and owner acceptance complete. The owner confirmed 10/10 checks passed. Phase 04 closed via PR #4 at ac7767b. Main CI 51761734139 passed per owner. Total expenditure was ₱0.
 
 - [x] Preserve the approved Hybrid identity, typography and responsive composition.
 - [x] Use the shared rendering engine for Saturn and the scroll-driven camera pullback.
@@ -77,7 +77,7 @@ Phase 13 covers physical smartphone qualification and the 929.69 kB renderer bun
 
 ## Phase 05 · Interactive solar system · Owner accepted December 25, 2026
 
-[Owner walkthrough and screenshots](solar.md). Implementation and owner acceptance complete. The owner confirmed 11/11 checks passed. GitHub publication and post-merge CI are pending. Total expenditure was ₱0. No Phase 06 or Phase 09 functionality is authorized.
+[Owner walkthrough and screenshots](solar.md). Implementation and owner acceptance complete. The owner confirmed 11/11 checks passed. Phase 05 closed via PR #5 at 0920b3a. Main CI 51806386869 passed per owner. Total expenditure was ₱0.
 
 - [x] Open Explore from both homepage links.
 - [x] Check the Sun and all eight planets.
@@ -92,3 +92,26 @@ Phase 13 covers physical smartphone qualification and the 929.69 kB renderer bun
 - [x] Confirm Phases 00–04 are preserved and review shell budgets and qualification limits.
 
 [Recorded validation](../PROGRESS.md) includes Vitest 22/22, Playwright 28 passed with 8 optional skips and targeted solar checks 3/3. Initial homepage JavaScript was 75,439 bytes. Cold homepage transfer was 147,347 bytes and Explore transfer was 1,809,874 bytes. Phase 13 covers physical smartphone qualification, broader hardware testing and the deferred renderer bundle warning.
+
+## Phase 06 · Planetary exploration · Owner accepted December 26, 2026
+
+The owner accepted Phase 06 on December 26, 2026 (12/12 checks). GitHub publication and post-merge CI are pending. Total expenditure was ₱0.
+
+[Walkthrough and screenshots](planets.md) · [Validation history](../PROGRESS.md)
+
+- [x] Open all eight planetary detail views and reload their direct URLs.
+- [x] Return to the solar system with the same planet selected.
+- [x] Select two interactive features per planet, 16 in total.
+- [x] Check cinematic camera journeys and close-up framing.
+- [x] Review scientific profiles, source attribution and illustrated moons.
+- [x] Distinguish atmospheric features from surface landmarks and review scale disclosures.
+- [x] Check keyboard accessibility and touch controls.
+- [x] Verify orbit, zoom, rotation, marker visibility and reset.
+- [x] Review responsive panels and desktop and mobile screenshots.
+- [x] Check reduced motion and static WebGL fallback.
+- [x] Confirm the initial JavaScript and homepage transfer budgets.
+- [x] Verify earlier routes, experiments and existing functionality.
+
+Vitest passed 31/31 and targeted planetary tests passed 4/4. Final Playwright regression recorded 32 passed, 8 optional skipped and zero failures. The rotation fix was verified and the screenshot assertion passed unchanged. Initial JavaScript measured 75,452 bytes and homepage transfer measured 147,360 bytes.
+
+Five planetary illustrations are procedural. Feature locations are approximate. Phase 13 covers physical smartphone qualification, broader hardware testing and the renderer bundle warning. Phase 14 covers manual screen-reader qualification and historical intermittent browser failures involving keyboard focus and screenshot equality.
