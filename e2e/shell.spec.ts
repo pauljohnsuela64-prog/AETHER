@@ -106,10 +106,16 @@ test('navigate all placeholders with system reduced motion and blocked storage',
   for (const name of ['Discover','Create','Simulate','Capture']) {
     await page.getByRole('link',{name,exact:true}).click()
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible()
+    if(name==='Discover'){
+      await expect(page.locator('.atlas a')).toHaveCount(8)
+      await expect(page.locator('canvas')).toHaveCount(0)
+      await audit(page)
+      continue
+    }
     await expect(page.getByText(/Placeholder only/)).toBeVisible()
     await expect(page.locator('.intro')).toHaveCSS('animation-duration','0s')
     await expect(page.locator('canvas')).toHaveCount(0)
-    if (name==='Discover') {
+    if (name==='Create') {
       await capture(page,'placeholder')
       await audit(page)
     }

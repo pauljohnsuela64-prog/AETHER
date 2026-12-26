@@ -1,8 +1,22 @@
 # AETHER progress
 
+## Phase 07 · Deep space · Owner accepted · December 26, 2026
+
+The owner accepted Phase 07 on December 26, 2026 (14/14 checks). GitHub publication and post-merge CI are pending. The owner approved the galaxy, nebula, black hole and star cluster visuals. All eight destinations across four filterable categories are accessible through Discover and direct links. Cinematic camera journeys, playback controls, scientific profiles and accessibility passed review. The visuals and gravitational lensing are artistic approximations. Total expenditure was ₱0.
+
+feat/aether-phase-07 from 5fddeb1. Total expenditure ₱0. Local changes only.
+
+[Preview, scientific references and screenshots](docs/discover.md) · [Owner checks](docs/acceptance.md). Eight directly linked destinations in four filterable categories. The homepage opens Discover. One lazy canvas renders spiral galaxies, layered nebulae, animated accretion disks with optional illustrative lensing, and open or globular clusters. Camera travel, orbit, zoom, focus, playback, background stars, reduced motion, keyboard and touch controls, and static fallback are available. NASA references accompany the profiles. No physical gravity simulation, new dependencies, paid services or Phase 08/09 work.
+
+Lint, strict typecheck, Vitest 31/31 and production build passed. Final Playwright run in Chrome with one worker took 2.2 minutes. 36 passed, 8 optional skipped, zero failures. Discover passed 4/4 including destination, mobile and fallback axe scans. The shell suite also audited the catalog. The first full run had 35 passes and one ambiguous homepage link failure. Rewording the Discover description preserved the strict Explore selector. Earlier targeted checks caught horizontal overflow, inactive lensing and a missed mobile zoom tap. All passed on the final build.
+
+Cold local Chrome preview at 390 × 844 and 1440 × 900 measured 75,559 bytes of encoded initial JavaScript and 147,467 bytes of total homepage transfer. Both remain within 100 KiB and 150 KiB respectively. Discover transferred 555,554 bytes with zero canvases. Desktop M87* transferred 445,086 bytes and mobile Orion 430,835 bytes with one canvas each. The eight original local JPEGs total 411,996 bytes. Device pixel ratio is capped at 1.35 on destination pages. These are transfer checks only. No historical GPU benchmark matrices were repeated.
+
+Phase 13 retains physical phone and broader hardware qualification and the deferred 929.69 kB renderer warning. Phase 14 retains manual screen-reader qualification, intermittent browser failures and the owner-reported GitHub Actions Node.js 20 deprecation warning. The project still builds with Node 24. No CI workflow changes.
+
 ## Phase 06 · Planetary exploration · Owner accepted December 26, 2026
 
-feat/aether-phase-06 from 0920b3a. The owner accepted Phase 06 on December 26, 2026 (12/12 checks). GitHub publication and post-merge CI are pending. Total expenditure was ₱0. No packages added.
+feat/aether-phase-06 from 0920b3a. The owner accepted Phase 06 on December 26, 2026 (12/12 checks). Phase 06 closed via PR #6 at 5fddeb1. Main CI 51911404220 passed per owner. Total expenditure was ₱0. No packages added.
 
 [Walkthrough and screenshots](docs/planets.md) · [Owner checks](docs/acceptance.md). All eight planetary detail views and 16 interactive features are complete, including surface landmarks and atmospheric features. The cinematic camera, visualization controls, scientific profiles and illustrated moons are complete. Accessibility, navigation and previous functionality are preserved. The static fallback retains profiles and navigation. No surface landing, traversal, Phase 07 or Phase 09 work.
 

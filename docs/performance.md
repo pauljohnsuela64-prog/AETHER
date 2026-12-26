@@ -78,3 +78,7 @@ A single two-second requestAnimationFrame timing sample after one second of sett
 ## Phase 06 · Individual planets
 
 Cold Chrome preview at 390 × 844 and 1440 × 900 measured 75,452 B encoded initial homepage JavaScript and 147,360 B total transfer, within 100 KiB and 150 KiB. Earth desktop transferred 866,235 B and Jupiter mobile 402,848 B, each with one canvas. These are sampled loads, not hardware qualification. Vite still warns about the deferred 929.69 kB rendering chunk. Physical phone and broader GPU qualification remain Phase 13 work.
+
+## Phase 07 · Discover
+
+Cold local Chrome preview at 390 × 844 and 1440 × 900 measured 75,559 bytes of encoded initial JavaScript and 147,467 bytes of total homepage transfer. Both remain within 100 KiB and 150 KiB respectively. Discover transferred 555,554 bytes with zero canvases. Desktop M87* transferred 445,086 bytes and mobile Orion 430,835 bytes with one canvas each. The eight original local JPEGs total 411,996 bytes. Device pixel ratio is capped at 1.35 on destination pages. These are transfer checks only. No historical GPU benchmark matrices were repeated.

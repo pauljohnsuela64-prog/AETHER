@@ -1,6 +1,6 @@
 # Planetary exploration · Phase 06
 
-The owner accepted Phase 06 on December 26, 2026 (12/12 checks). GitHub publication and post-merge CI are pending. Branch feat/aether-phase-06. Total expenditure was ₱0.
+The owner accepted Phase 06 on December 26, 2026 (12/12 checks). Phase 06 closed via PR #6 at 5fddeb1. Main CI 51911404220 passed per owner. Branch feat/aether-phase-06. Total expenditure was ₱0.
 
 [Earth desktop](planets/desktop.png) · [Jupiter mobile](planets/mobile.png)
 

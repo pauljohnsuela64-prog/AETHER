@@ -95,7 +95,7 @@ Phase 13 covers physical smartphone qualification and the 929.69 kB renderer bun
 
 ## Phase 06 · Planetary exploration · Owner accepted December 26, 2026
 
-The owner accepted Phase 06 on December 26, 2026 (12/12 checks). GitHub publication and post-merge CI are pending. Total expenditure was ₱0.
+The owner accepted Phase 06 on December 26, 2026 (12/12 checks). Phase 06 closed via PR #6 at 5fddeb1. Main CI 51911404220 passed per owner. Total expenditure was ₱0.
 
 [Walkthrough and screenshots](planets.md) · [Validation history](../PROGRESS.md)
 
@@ -115,3 +115,24 @@ The owner accepted Phase 06 on December 26, 2026 (12/12 checks). GitHub publicat
 Vitest passed 31/31 and targeted planetary tests passed 4/4. Final Playwright regression recorded 32 passed, 8 optional skipped and zero failures. The rotation fix was verified and the screenshot assertion passed unchanged. Initial JavaScript measured 75,452 bytes and homepage transfer measured 147,360 bytes.
 
 Five planetary illustrations are procedural. Feature locations are approximate. Phase 13 covers physical smartphone qualification, broader hardware testing and the renderer bundle warning. Phase 14 covers manual screen-reader qualification and historical intermittent browser failures involving keyboard focus and screenshot equality.
+
+## Phase 07 · Deep space · Owner accepted December 26, 2026
+
+Use the [preview guide and screenshots](discover.md). The owner accepted Phase 07 on December 26, 2026 (14/14 checks). GitHub publication and post-merge CI are pending. The owner approved the galaxy, nebula, black hole and star cluster visuals. All eight destinations across four filterable categories are accessible through Discover and direct links. Cinematic camera journeys, playback controls, scientific profiles and accessibility passed review. The visuals and gravitational lensing are artistic approximations. Total expenditure was ₱0.
+
+- [x] Open Discover from the homepage gateway and header.
+- [x] Filter all four categories and restore all eight destinations.
+- [x] Reload direct URLs and navigate between the views and catalog.
+- [x] Compare Andromeda and Whirlpool, including the companion.
+- [x] Compare the Orion cloud and Eagle pillars.
+- [x] Inspect both animated disks and toggle illustrative lensing.
+- [x] Compare the Pleiades and Omega Centauri star distributions.
+- [x] Review scientific sources, distances, credits and illustration disclosures.
+- [x] Test camera travel, orbit, zoom, focus and reset.
+- [x] Test playback and background star controls.
+- [x] Check keyboard, touch, responsive panels and reduced motion.
+- [x] Confirm fallback illustrations and profiles remain useful without WebGL.
+- [x] Review homepage budgets.
+- [x] Verify previous routes and experiments.
+
+Recorded results after the homepage link description correction include a passing full Playwright regression with 36 passed, 8 optional skipped and zero failures. Vitest passed 31/31 and Discover passed 4/4. Initial JavaScript measured 75,559 bytes and homepage transfer measured 147,467 bytes. See [progress](../PROGRESS.md) for Phase 13 and 14 follow-ups.

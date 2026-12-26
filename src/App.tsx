@@ -7,6 +7,7 @@ import './ui/tokens.css'
 import './home/home.css'
 import './ui/shell.css'
 
+const Discover = lazy(()=>import('./discover/Discover'))
 const Explore = lazy(()=>import('./solar/Explore'))
 const routes = ['Explore','Discover','Create','Simulate','Capture']
 
@@ -29,7 +30,7 @@ export function App({path='/'}:{path?:string}) {
   const [contrast,increase] = usePreference('aether.highContrast')
   const home = path==='/'
   const library = path==='/design-system'
-  const current = path.startsWith('/explore/') ? 'Explore' : routes.find(name => path==='/'+name.toLowerCase())
+  const current = path.startsWith('/discover/') ? 'Discover' : path.startsWith('/explore/') ? 'Explore' : routes.find(name => path==='/'+name.toLowerCase())
   const title = home ? 'A universe within reach' : library ? 'Design system' : current ?? 'Page not found'
   useEffect(() => { document.title = title+' · AETHER' },[title])
 
@@ -68,7 +69,8 @@ export function App({path='/'}:{path?:string}) {
     </header>
     <main id="content" tabIndex={-1}>
       {home ? <Home reduced={reduced} routes={routes}/> : current==='Explore' ?
-        <Suspense fallback={<p role="status">Opening solar system…</p>}><Explore reduced={reduced}/></Suspense> : <>
+        <Suspense fallback={<p role="status">Opening solar system…</p>}><Explore reduced={reduced}/></Suspense> : current==='Discover' ?
+        <Suspense fallback={<p role="status">Opening deep space…</p>}><Discover path={path} reduced={reduced}/></Suspense> : <>
       <div className="banner">
         <div className="wrap">
           <Eclipse/>

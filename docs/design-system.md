@@ -16,7 +16,7 @@ Use Node 24. Run `npm ci`, `npm run build` and `npm run preview` in the source r
 | Navigation | [Tablet](shell/menu-768.png) · [Phone](shell/menu-390.png) · [Narrow phone](shell/menu-320.png) |
 | Examples | [Foundations](shell/foundations.png) · [States](shell/states.png) · [Preferences](shell/preferences.png) · [Placeholder](shell/placeholder.png) |
 
-The primary links /explore, /discover, /create, /simulate and /capture identify placeholders. They carry no experience functionality. Unknown paths show a recovery link. The archive opens /experiments/a. Direct /experiments/b and /experiments/c links remain available. Deep links require an index.html fallback on any future static host.
+Explore and Discover now open the solar system and deep-space catalog. Create, Simulate and Capture retain placeholders. Unknown paths show a recovery link. The archive opens /experiments/a. Direct /experiments/b and /experiments/c links remain available. Deep links require an index.html fallback on any future static host.
 
 ## Tokens
 

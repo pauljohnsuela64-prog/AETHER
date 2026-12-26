@@ -44,3 +44,7 @@ The interactive scene and [captures](solar.md) adapt the existing Solar System S
 ## Phase 06 · Planetary exploration
 
 The [detail views and captures](planets.md) reuse the Phase 05 Earth, Mars and Saturn maps credited above to Solar System Scope / INOVE under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include new lighting, framing, marker overlays and rings. Maintain attribution when sharing the Earth screenshot. AETHER generates the remaining planets, stars, satellite icons and fallback discs locally. The Jupiter capture uses original procedural clouds. No new third-party media, packages or remote runtime requests.
+
+## Phase 07 · Deep space
+
+All eight public/discover JPEGs are original 840 × 560 Chrome captures of the procedural destination scenes with reduced motion, controls hidden and default framing. The catalog and static fallback reuse the same files. The [screenshots and NASA references](discover.md) cover the four categories. The science profiles paraphrase NASA information and link to sources. No third-party images or new font files were imported. Existing local font credits apply. No service keys or runtime network dependencies.
