@@ -10,7 +10,7 @@ class StaticFallback extends Component<{children:ReactNode},{failed:boolean}> {
 
 const descriptions=[
   'Tour the eight planets',
-  'Find galaxies and nebulae',
+  'Find eight deep-space objects',
   'Design your own planet',
   'Experiment with gravity',
   'Frame a cosmic photograph',
@@ -97,7 +97,7 @@ export function Home({reduced,routes}:{reduced:boolean,routes:string[]}){
       <h2>Choose your path.</h2>
       {routes.map((name,i)=><a key={name} href={'/'+name.toLowerCase()}>
         <span className="mono">0{i+1}</span><strong>{name}</strong><span>{descriptions[i]}</span>
-        <small className="mono">{name==='Explore'?'Open now':'Coming soon'}</small><Icon name="arrow"/>
+        <small className="mono">{i<2?'Open now':'Coming soon'}</small><Icon name="arrow"/>
       </a>)}
     </section>
     <section className="wrap launch">

@@ -52,3 +52,9 @@ system.ts separates sourced quantities from drawing radii and calculates each po
 Explore resolves the slug and loads Detail separately. A single demand-driven canvas uses the shared Stars, World, Rings, OrbitControls and map loader. The profile and feature buttons live outside that canvas. If rendering fails, Boundary keeps the page usable.
 
 Lens converts each latitude and longitude into a direction from the center. It eases the camera angles along the shorter longitude arc and changes distance at the same time. This keeps the camera outside the planet. Projecting each direction onto the screen keeps the numbers attached. A dot product checks whether the point faces the camera before showing a marker.
+
+## Phase 07 · Deep space
+
+App loads Discover separately. The catalog needs no WebGL. The destination loads the local poster and text while the scene module opens a single canvas. The shared Boundary restores the poster on render failure. The camera uses OrbitControls and interpolates angles and distance for travel. Reduced motion skips interpolation. Input wakes the canvas when paused.
+
+Field creates typed arrays once per galaxy or cluster. The GPU reuses the same positions, colors and point sizes as the group rotates. The nebula shader blends nine cloud slices along the viewing direction. The black hole shader varies disk brightness with time and uses an optional screen-space warp for the arcs. Neither shader calculates gravity. The background uses the engine Stars component.

@@ -60,3 +60,9 @@ After npm run check, run npm run test:e2e -- solar.spec.ts with installed Chrome
 ## Phase 06 · Planetary exploration
 
 After npm run check use BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 in Git Bash. For the bounded planet checks alone append planets.spec.ts. Set PLANET_EVIDENCE=1 to refresh the two captures. No GPU profiling flags. The tests exercise direct links, centering, keyboard, touch, rotation, reduced motion, fallback, local transfer and automated WCAG A/AA checks. Physical devices and manual screen-reader testing remain unverified.
+
+## Phase 07 · Discover
+
+Run npm run check, then BROWSER_CHANNEL=chrome npm run test:e2e -- --workers=1 in Git Bash. To isolate the four deep-space checks add discover.spec.ts. DEEP_EVIDENCE=1 writes only docs/discover screenshots. Coverage includes all eight direct links, category counts, no external requests, one active canvas, screenshots, lensing and animation changes, keyboard camera travel, touch drag and pinch, reduced motion, transfer samples, axe A/AA and fallback. The homepage and blocked-storage tests now expect Discover to be live. The other three placeholders retain their checks.
+
+Phase 14 follow-up · The owner reported a GitHub Actions Node.js 20 deprecation warning alongside passing main CI 51911404220. Review the action runtimes for checkout@v4 and setup-node@v4 and verify supported replacements in CI. The build already selects Node 24 for project commands. No workflow changes in Phase 07.

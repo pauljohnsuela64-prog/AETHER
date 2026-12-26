@@ -51,7 +51,7 @@ for(const width of [390,1440]){
     await expect(links).toHaveCount(5)
     for(const [i,path] of ['explore','discover','create','simulate','capture'].entries()){
       await expect(links.nth(i)).toHaveAttribute('href','/'+path)
-      await expect(links.nth(i)).toContainText(i===0?'Open now':'Coming soon')
+      await expect(links.nth(i)).toContainText(i<2?'Open now':'Coming soon')
     }
     await expect(page.locator('canvas')).toHaveCount(1)
     const {violations}=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
@@ -91,6 +91,7 @@ test.describe('phone navigation',()=>{
       await page.locator('#paths').getByRole('link',{name:new RegExp(name)}).tap()
       await expect(page.getByRole('heading',{name,exact:true})).toBeVisible()
       if(name==='Explore')await expect(page.getByRole('heading',{name:'Solar system'})).toBeVisible()
+      else if(name==='Discover')await expect(page.locator('.atlas a')).toHaveCount(8)
       else await expect(page.getByText(/Placeholder only/)).toBeVisible()
     }
     await page.goto('/')
