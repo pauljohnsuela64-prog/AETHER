@@ -1,10 +1,22 @@
 # AETHER progress
 
+## Phase 08 · Planet workshop · Owner accepted 15/15 · December 26, 2026
+
+feat/aether-phase-08 from 8684fb5 · ₱0 · Local changes only. Create supports six deterministic procedural presets, live customization, gas giant band controls without a solid surface, a local planet library and validated JSON import/export. The responsive editor supports keyboard, touch, reduced motion and a static fallback. One lazy canvas supports orbit, zoom, lighting and spin. Rendering is artistic, saves are browser-local and the static fallback is simplified. No new dependencies, simulation or photography.
+
+Lint, strict typecheck, Vitest 33/33 and production build passed. Full Chrome regression with one worker took 2.8 minutes. 40 passed, 8 opt-in skipped, 0 failed. Workshop 4/4 passed including axe scans on desktop, library, mobile and static fallback. Early preview checks exposed a shader compilation error, stale numeric shader inputs and an ambiguous rename selector. Fixed and recaptured all presets. Physical phones and manual screen readers remain unverified.
+
+Cold Chrome at 390 × 844 and 1440 × 900 measured 75,633 B initial homepage JavaScript and 147,541 B total transfer, within the 100 KiB and 150 KiB limits. Create transferred 394,425 B at each size with one canvas and a 1.35 pixel ratio cap. No historical GPU matrices repeated. Phase 13 retains physical device and GPU qualification and the deferred 929.69 kB renderer warning.
+
+Phase 14 follow-up · The owner reported another intermittent keyboard-focus failure in Phase 07 CI. The unchanged rerun passed. The cause remains open. Capture the active element, navigation timing and focus sequence on recurrence. Retain the existing screenshot-equality and GitHub Actions Node.js 20 follow-ups.
+
+Git publication and post-merge CI are pending. Record the merge and CI result when confirmed. Phase 09 remains out of scope.
+
 ## Phase 07 · Deep space · Owner accepted · December 26, 2026
 
-The owner accepted Phase 07 on December 26, 2026 (14/14 checks). GitHub publication and post-merge CI are pending. The owner approved the galaxy, nebula, black hole and star cluster visuals. All eight destinations across four filterable categories are accessible through Discover and direct links. Cinematic camera journeys, playback controls, scientific profiles and accessibility passed review. The visuals and gravitational lensing are artistic approximations. Total expenditure was ₱0.
+The owner accepted Phase 07 on December 26, 2026 (14/14 checks). Phase 07 closed via PR #7 at 8684fb5. Main CI 51935109574 passed per owner. The owner approved the galaxy, nebula, black hole and star cluster visuals. All eight destinations across four filterable categories are accessible through Discover and direct links. Cinematic camera journeys, playback controls, scientific profiles and accessibility passed review. The visuals and gravitational lensing are artistic approximations. Total expenditure was ₱0.
 
-feat/aether-phase-07 from 5fddeb1. Total expenditure ₱0. Local changes only.
+feat/aether-phase-07 from 5fddeb1. Total expenditure ₱0. Published via PR #7.
 
 [Preview, scientific references and screenshots](docs/discover.md) · [Owner checks](docs/acceptance.md). Eight directly linked destinations in four filterable categories. The homepage opens Discover. One lazy canvas renders spiral galaxies, layered nebulae, animated accretion disks with optional illustrative lensing, and open or globular clusters. Camera travel, orbit, zoom, focus, playback, background stars, reduced motion, keyboard and touch controls, and static fallback are available. NASA references accompany the profiles. No physical gravity simulation, new dependencies, paid services or Phase 08/09 work.
 

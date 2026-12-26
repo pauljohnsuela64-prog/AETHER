@@ -118,7 +118,7 @@ Five planetary illustrations are procedural. Feature locations are approximate. 
 
 ## Phase 07 · Deep space · Owner accepted December 26, 2026
 
-Use the [preview guide and screenshots](discover.md). The owner accepted Phase 07 on December 26, 2026 (14/14 checks). GitHub publication and post-merge CI are pending. The owner approved the galaxy, nebula, black hole and star cluster visuals. All eight destinations across four filterable categories are accessible through Discover and direct links. Cinematic camera journeys, playback controls, scientific profiles and accessibility passed review. The visuals and gravitational lensing are artistic approximations. Total expenditure was ₱0.
+Use the [preview guide and screenshots](discover.md). The owner accepted Phase 07 on December 26, 2026 (14/14 checks). Phase 07 closed via PR #7 at 8684fb5. Main CI 51935109574 passed per owner. The owner approved the galaxy, nebula, black hole and star cluster visuals. All eight destinations across four filterable categories are accessible through Discover and direct links. Cinematic camera journeys, playback controls, scientific profiles and accessibility passed review. The visuals and gravitational lensing are artistic approximations. Total expenditure was ₱0.
 
 - [x] Open Discover from the homepage gateway and header.
 - [x] Filter all four categories and restore all eight destinations.
@@ -136,3 +136,13 @@ Use the [preview guide and screenshots](discover.md). The owner accepted Phase 0
 - [x] Verify previous routes and experiments.
 
 Recorded results after the homepage link description correction include a passing full Playwright regression with 36 passed, 8 optional skipped and zero failures. Vitest passed 31/31 and Discover passed 4/4. Initial JavaScript measured 75,559 bytes and homepage transfer measured 147,467 bytes. See [progress](../PROGRESS.md) for Phase 13 and 14 follow-ups.
+
+## Phase 08 · Planet workshop · Owner accepted 15/15
+
+The owner accepted Phase 08 on December 26, 2026 (15/15 original checks). Git publication and post-merge CI are pending. See the [checklist, screenshots and validation](workshop.md).
+
+Create supports six deterministic procedural presets, live customization, gas giant band controls without a solid surface, a local planet library and validated JSON import/export. The responsive editor supports keyboard, touch, reduced motion and a static fallback. No new dependencies. Total expenditure ₱0.
+
+Lint, strict TypeScript, automated accessibility checks and production build passed. Unit tests passed 33/33. Browser regression passed 40 with 8 optional skips, including 4/4 workshop passes. Initial JavaScript measured 75,633 B / 100 KiB and homepage transfer measured 147,541 B / 150 KiB.
+
+Rendering is artistic, saves are browser-local and the static fallback is simplified. Phase 13 retains the deferred renderer bundle warning and physical smartphone qualification. Phase 14 retains manual screen-reader testing and the existing CI follow-ups.

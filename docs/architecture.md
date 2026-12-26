@@ -12,7 +12,7 @@ Introduce these modules only when their first approved use arrives. This keeps t
 - Explore and Discover will read typed, attributed catalogues. Separate physical units from compressed scene distances and label illustrative scales.
 - A shared React Three Fiber canvas will manage Three.js objects. Use Drei helpers selectively and isolate GLSL in material modules. Dispose resources on exit. GSAP may animate camera transitions with cleanup and reduced-motion alternatives. Give each property one animation owner.
 - Zustand will hold low-frequency selections and settings. Keep frame updates in the render loop to avoid rerendering the interface every frame.
-- Create and Simulate will use pure TypeScript math. Web Workers move heavy calculations off the interface thread. Send versioned parameters and job IDs, discard stale replies and terminate unused workers. Start with fixed time steps and seeded generation for reproducible tests.
+- Simulate will use pure TypeScript math. Web Workers move heavy calculations off the interface thread. Send versioned parameters and job IDs, discard stale replies and terminate unused workers. Start with fixed time steps and seeded generation for reproducible tests.
 - Capture will export on demand. Observatory will access versioned IndexedDB records through a storage adapter. Handle quota failures visibly, support deletion and keep user content local. Browser data can be cleared, so provide export before promising persistence.
 
 No backend, tracking or cloud synchronization is planned. Revisit these decisions only with explicit scope and budget review.
@@ -58,3 +58,9 @@ Lens converts each latitude and longitude into a direction from the center. It e
 App loads Discover separately. The catalog needs no WebGL. The destination loads the local poster and text while the scene module opens a single canvas. The shared Boundary restores the poster on render failure. The camera uses OrbitControls and interpolates angles and distance for travel. Reduced motion skips interpolation. Input wakes the canvas when paused.
 
 Field creates typed arrays once per galaxy or cluster. The GPU reuses the same positions, colors and point sizes as the group rotates. The nebula shader blends nine cloud slices along the viewing direction. The black hole shader varies disk brightness with time and uses an optional screen-space warp for the arcs. Neither shader calculates gravity. The background uses the engine Stars component.
+
+## Phase 08 · Planet workshop
+
+App loads the editor only on /create. A second lazy import opens one demand-driven canvas with the engine star field, OrbitControls and the existing error boundary. When idle, input requests the next frame. An integer seed selects a repeatable offset in a three-dimensional noise field. Sampling the sphere in object coordinates keeps features attached as the planet turns. The slider values are uniforms, small shader inputs that change without rebuilding meshes, textures or programs. Gas giants use latitude bands.
+
+Small versioned JSON snapshots fit localStorage without storing pixels. Only explicit library operations write the list. Malformed records block overwrites. The editor and file export remain usable if storage is denied. No new packages, workers or services.

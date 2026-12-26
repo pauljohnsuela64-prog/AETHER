@@ -48,3 +48,7 @@ The [detail views and captures](planets.md) reuse the Phase 05 Earth, Mars and S
 ## Phase 07 · Deep space
 
 All eight public/discover JPEGs are original 840 × 560 Chrome captures of the procedural destination scenes with reduced motion, controls hidden and default framing. The catalog and static fallback reuse the same files. The [screenshots and NASA references](discover.md) cover the four categories. The science profiles paraphrase NASA information and link to sources. No third-party images or new font files were imported. Existing local font credits apply. No service keys or runtime network dependencies.
+
+## Phase 08 · Create
+
+Original AETHER work, December 26, 2026 · src/workshop/shaders.ts, CSS fallback and docs/workshop screenshots. The procedural color, noise, atmosphere and ring patterns use local math and the existing star field. No external texture, source URL, third-party shader or additional credit. Existing shell font terms remain in force. The owner accepted Phase 08 on December 26, 2026.
