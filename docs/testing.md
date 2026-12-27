@@ -120,3 +120,55 @@ Local Windows Chrome, one worker · 10/10 independent gallery repetitions, 6/6 p
 ## Phase 11 · Observatory
 
 Phase 10 gallery synchronization resolved in PR #11. Main CI 52083366440 passed. With Node 24, run npm run check. Set BROWSER_CHANNEL=chrome on Windows and run npm run test:e2e -- observatory --workers=1 to isolate the four browser checks. OBSERVATORY_EVIDENCE=1 refreshes screenshots. Run npm run test:e2e -- --workers=1 for the default regression. The tests cover keyboard and touch input, source presence, filtered searches, conversions, mixed comparison rows, text alternatives, local saved notes after reload, blocked storage, narrow screens and axe. Source checks validate URL structure and data coverage without issuing network requests to every citation.
+
+## Phase 12 · Immersive polish
+
+The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Git publication and post-merge CI verification are pending. The Discover camera reset and dialog contrast corrections passed verification. The hardware WebGL investigation found pixel variation in a paused scene. Only the byte-exact engine screenshot test uses SwiftShader, with all original assertions preserved.
+
+[Final verification and hardware limitations](#phase-12--engine-screenshot-equality)
+
+Run npm run check, then npm run test:e2e -- e2e/polish.spec.ts --workers=1 with BROWSER_CHANNEL=chrome on Windows. The four tests cover a keyboard trip from Create to Capture and Back, phone navigation and axe, zoom button activation without starting simulation time, and repeat navigation with the saved motion preference. Three flight unit tests cover short turns, preserved destinations, timing, instant arrival and exact centerline reset. Run npm run test:e2e -- --workers=1 once for the full default regression, including homepage budgets, first Tab and gallery commit signals. Leave optional GPU suites off. [Matched screenshots and owner checklist](polish.md).
+
+ESLint, strict TypeScript, 46/46 unit tests and production build passed. One Windows Chrome regression with one worker took 3.6 minutes. 55 passed, 8 optional skipped and 2 failed. The Discover reset recomputed a zero angle as a tiny negative number, yielding -0.000. Axe caught low contrast during dialog entry. The camera now wraps only turns longer than half a revolution, and the new text transitions retain full opacity. Both unchanged failures passed in the final 9/9 targeted run, which included all four Phase 12 tests, both homepage widths, keyboard focus, camera journeys and accessibility. Gallery persistence passed in the full run. The later full regression is recorded below. No historical GPU matrix was repeated.
+
+## Phase 12 · Engine screenshot equality
+
+December 27, 2026 · feat/aether-phase-12 · Windows Chrome · baseline 03f4a12
+
+The equality failure was caused by treating hardware WebGL output as byte-stable. It reproduced with no camera input. On this Windows Chrome host, ANGLE used Direct3D 11 on an NVIDIA RTX 4060 Laptop GPU. The paused Earth crop sometimes changed by a single blue level even with identical shader inputs. A longer wait for camera focus or another screenshot timeout would not establish equality.
+
+### Evidence
+
+On the corrected build the earlier verification stopped at e2e/engine.spec.ts:31 after the pose assertion passed. The engine playground, its renderer sources and the original test were unchanged from 03f4a12. Explore and Discover use a separate flight helper. We compared the same production build with different browser rendering backends to isolate the engine test.
+
+- Four independent High quality, reduced-motion runs captured a 260 × 240 center crop before ArrowRight, + and F and again after focus. Two disagreed at one of 62,400 pixels. At crop coordinate (178, 136), screen (688, 376), the color changed from RGB (144, 120, 98) to (144, 120, 97). The reset and subsequent sample agreed in all four runs.
+- Three additional no-input sequences all exhibited differences between paused frames. The camera position returned to (0, 0, 4.55) at display precision. Submitted view, projection, globe and cloud matrices, sun direction and intensity matched, the night texture was enabled and there were no active DOM animations.
+- In two readback controls, the same blue channel took both values in WebGL readPixels after the third indexed planet draw, before screenshot encoding. Across 131 and 103 ready draws respectively, each trace had one distinct set of monitored inputs before keyboard input. The difference therefore exists in the rendered pixels. Waiting for a ready label, an extra frame or matching rounded pose cannot remove it.
+- In the SwiftShader control, 61 paused ready draws had a stable sampled color and crop byte sum. All six successive idle PNG comparisons and the restored crop were byte-identical. These were targeted observations, not GPU performance measurements.
+
+| Paused control with no input | Ready frames sampled | Blue 97 | Blue 98 |
+| --- | ---: | ---: | ---: |
+| Direct3D 11, first run | 131 | 16 | 115 |
+| Direct3D 11, second run | 103 | 3 | 100 |
+| SwiftShader | 61 | 0 | 61 |
+
+The table counts the blue value at the differing pixel, independently of PNG compression. The probes observed WebGL calls on temporary pages. The application has no added readback or telemetry.
+
+### Scope and reproduction
+
+Only the local shaders, directional lighting, keyboard and reduced motion test uses a Playwright fixture with --use-angle=swiftshader. Chrome runs the same WebGL scene and shaders in software for that comparison. The original test body still requires byte equality after reset, changed pixels after relighting and playback, and the original pose and keyboard checks. No screenshot tolerances, delays, timeout increases, retries, application changes or new packages. Other tests retain their existing browser settings.
+
+The exact driver or rasterization operation responsible for the one-level variation was not isolated. The evidence identifies a test environment assumption, with no observed camera restoration or timing defect. SwiftShader can be slower and does not certify hardware rendering fidelity. Browser and driver coverage remains a Phase 13–14 concern. No hosted CI was run.
+
+After building, with no preview server occupying port 4173, use PowerShell in C:\AETHER.
+
+```powershell
+$env:BROWSER_CHANNEL='chrome'
+npm run test:e2e -- -g "local shaders, directional lighting" --repeat-each=5 --workers=1 --retries=0
+npm run test:e2e -- e2e/discover.spec.ts:56 e2e/shell.spec.ts:57 e2e/planets.spec.ts:21 e2e/solar.spec.ts:14 --workers=1 --retries=0
+npm run test:e2e -- --workers=1 --retries=0
+```
+
+Final local verification on December 27, 2026 passed ESLint, strict TypeScript, 46/46 unit tests and the production build. The exact engine test passed 5/5 independent repetitions in 56.7 seconds. Related Discover, Earth, solar camera and keyboard/dialog contrast tests passed 4/4 in 28.6 seconds. One complete Chrome regression with one worker and zero retries recorded 57 passed, 8 optional skips and 0 failures in 3.6 minutes, including the first Tab and gallery persistence checks.
+
+Final production Chrome at 390 × 844 and 1440 × 900 measured 76,551 B encoded initial JavaScript (74.76 / 100 KiB) and 149,623 B homepage transfer (146.12 / 150 KiB). The homepage has 3,977 B of transfer headroom. Vite still warns about the deferred 929.79 kB rendering chunk.

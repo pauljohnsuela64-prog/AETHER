@@ -72,7 +72,7 @@ export default function Gravity({reduced}:{reduced:boolean}){
   const empty=!bs.length
   return <section className="wrap gravity">
     <header>
-      <div><h2 className="mono">Simulate</h2><h3>Gravity laboratory</h3></div>
+      <div><h2 className="mono eyebrow">Simulate</h2><h3>Gravity laboratory</h3></div>
       <label>Experiment<select value={index} onChange={e=>reset(Number(e.target.value))}>
         {names.map((s,i)=><option key={s} value={i}>{s}</option>)}
       </select></label>
@@ -81,6 +81,7 @@ export default function Gravity({reduced}:{reduced:boolean}){
       <div>
         <div className="lab-view" role="group" aria-label="Gravity viewport" tabIndex={0}
           aria-describedby="lab-help" onKeyDown={e=>{
+            if(e.target!==e.currentTarget||e.altKey||e.ctrlKey||e.metaKey)return
             if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','+','-',' ','.'].includes(e.key))return
             e.preventDefault()
             if(e.key===' '){if(!failed&&!empty)play(!playing)}
@@ -89,7 +90,7 @@ export default function Gravity({reduced}:{reduced:boolean}){
           }}>
           {failed?<svg viewBox="-4 -4 8 8" role="img" aria-label="Static X Z projection">
             {bs.map(b=><circle key={b.id} cx={b.p[0]} cy={b.p[2]} r={b.radius} fill={b.color}/>)}
-          </svg>:<Boundary onFail={lost}><Suspense fallback={null}>
+          </svg>:<Boundary onFail={lost}><Suspense fallback={<span className="scene-wait mono" role="status">Preparing orbits…</span>}>
             <Scene {...{lab,playing,tracking,speed,command,pick,refresh,lost}} selected={current} fit={fits[index]}/>
           </Suspense></Boundary>}
           <div className="lab-hud mono"><span>{failed?'Static view':playing?'Running':'Paused'}</span>

@@ -2,6 +2,7 @@ import {useLayoutEffect,useMemo,useRef,type RefObject} from 'react'
 import {Canvas,useFrame,useThree} from '@react-three/fiber'
 import {DirectionalLight,MathUtils,Spherical,Vector3} from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {startFlight,advanceFlight,type Flight} from '../engine/flight'
 import {Stars} from '../engine/Stars'
 import {settings} from '../engine/catalog'
 import {World,Rings} from './Bodies'
@@ -25,7 +26,7 @@ function Lens({index,quiet,spin,markers,command,lost}:Props){
   const points=useMemo(()=>sites.map(s=>new Vector3().setFromSpherical(direction(s.lat,s.lon,1))),[sites])
   const controls=useRef<OrbitControls|null>(null)
   const light=useRef<DirectionalLight>(null)
-  const flight=useRef<{from:Spherical,to:Spherical,t:number}|null>(null)
+  const flight=useRef<Flight|null>(null)
   const fit=Math.max(1,size.height/size.width*(index===5?1.94:1))
   useLayoutEffect(()=>{
     const orbit=new OrbitControls(camera,gl.domElement)
@@ -42,19 +43,16 @@ function Lens({index,quiet,spin,markers,command,lost}:Props){
     const [a,b]=sites
     const home=direction(index===5?23:(a.lat+b.lat)/2,(a.lon+b.lon)/2,3.95*fit)
     function travel(to:Spherical){
-      const from=new Spherical().setFromVector3(camera.position)
-      const delta=to.theta-from.theta
-      to.theta=from.theta+Math.atan2(Math.sin(delta),Math.cos(delta))
-      flight.current={from,to,t:0}
+      flight.current=startFlight(camera.position,to)
       invalidate()
     }
     camera.position.setFromSpherical(new Spherical(home.radius*1.55,home.phi,home.theta-.52))
-    travel(home.clone())
+    travel(home)
     command.current=(action,site=0)=>{
       stop()
       const pose=new Spherical().setFromVector3(camera.position)
       if(action==='focus')travel(direction(sites[site].lat,sites[site].lon,1.88))
-      else if(action==='reset')travel(home.clone())
+      else if(action==='reset')travel(home)
       else{
         if(action==='left')pose.theta-=.17
         if(action==='right')pose.theta+=.17
@@ -79,14 +77,7 @@ function Lens({index,quiet,spin,markers,command,lost}:Props){
   const projected=useMemo(()=>new Vector3(),[])
   useFrame((_,dt)=>{
     const move=flight.current
-    if(move){
-      move.t=quiet?1:Math.min(1,move.t+Math.min(dt,.08)/1.35)
-      const k=MathUtils.smootherstep(move.t,0,1)
-      const {from,to}=move
-      camera.position.setFromSphericalCoords(
-        MathUtils.lerp(from.radius,to.radius,k),MathUtils.lerp(from.phi,to.phi,k),MathUtils.lerp(from.theta,to.theta,k))
-      if(move.t===1)flight.current=null
-    }
+    if(move&&advanceFlight(move,camera.position,dt,quiet))flight.current=null
     const orbit=controls.current!
     orbit.autoRotate=spin&&!move
     orbit.update(Math.min(dt,.08))

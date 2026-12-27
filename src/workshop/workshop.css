@@ -24,9 +24,9 @@
 .saved-world{border-top:var(--border);padding:12px 0}
 .saved-world .action{padding:0 8px}
 .tint input{width:60%;height:44px;background:none;padding:5px 0;border:none}
-.dial{display:grid;grid-template-columns:100px 1fr 26px;gap:8px;align-items:center}
-.dial input{margin:0;height:46px;width:100%;min-width:0;accent-color:var(--blue)}
-.dial .mono{color:var(--blue);text-align:right}
+.workshop .dial{display:grid;grid-template-columns:100px 1fr 26px;gap:8px;align-items:center}
+.workshop .dial input{margin:0;height:46px;width:100%;min-width:0;accent-color:var(--blue)}
+.workshop .dial .mono{color:var(--blue);text-align:right}
 .files .action{flex:1;padding:0 6px}
 @media(max-width:1230px){
   .presets{grid-template-columns:repeat(3,1fr)}
@@ -57,4 +57,10 @@
   .workshop .presets,.workshop .viewport{margin-bottom:0}
   .workshop .viewport{position:sticky;top:4px;z-index:1;background:var(--void)}
   .controls :is(input,button,a){scroll-margin-top:46svh}
+}
+
+.workshop .dial:is(:hover,:focus-within){color:var(--gold)}
+.studio .caption{margin-top:10px}
+@media(max-width:365px){
+ .workshop .presets button{flex-direction:column;min-height:56px}
 }

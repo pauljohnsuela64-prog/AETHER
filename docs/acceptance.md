@@ -173,8 +173,22 @@ High resolution depends on GPU resources. The gallery is browser-local and retur
 
 ## Phase 11 · Observatory
 
-The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Git publication and post-merge CI verification are pending.
+The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Phase 11 closed via PR #12 at 03f4a125a8ce87e171aff569e9560c2466cc69eb. Main CI 52088706791 passed.
 
 Observatory includes 16 celestial objects, 24 logarithmic scale reference lengths, 8 cosmic timeline milestones and 17 glossary terms. The [nine-step walkthrough and screenshots](observatory.md) group the features for review.
 
 Unit tests passed 43/43 and Observatory tests passed 4/4. Browser regression recorded 53 passes, 8 optional skips and zero failures. Accessibility checks passed across 8 sampled views. Initial JavaScript measured 74.20 / 100 KiB and homepage transfer measured 144.43 / 150 KiB. Zero new dependencies. Total expenditure was PHP 0.
+
+## Phase 12 · Immersive polish
+
+The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Git publication and post-merge CI verification are pending.
+
+All seven experiences were refined while preserving the approved Hybrid identity of 60% Cinematic, 30% Observatory and 10% Navigator. The review includes 17 matched before/after screenshot pairs. No new dependencies. Total expenditure was PHP 0.
+
+The Discover camera reset and dialog contrast corrections passed verification. The hardware WebGL investigation found pixel variation in a paused scene. Only the byte-exact engine screenshot test uses SwiftShader, with all original assertions preserved.
+
+The final run passed 57 browser tests with 8 optional skips and zero failures. The targeted engine test passed 5/5, related camera and dialog tests passed 4/4, and unit tests passed 46/46. Initial JavaScript measured 74.76 / 100 KiB and homepage transfer measured 146.12 / 150 KiB.
+
+The exact GPU driver rounding behavior remains unidentified. Software rendering cannot qualify hardware fidelity. Phase 13 hardware qualification and Phase 14 accessibility and regression follow-ups remain open.
+
+[Polish walkthrough and screenshots](polish.md) · [Pixel evidence and test scope](testing.md#phase-12--engine-screenshot-equality)

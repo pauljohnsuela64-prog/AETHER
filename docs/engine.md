@@ -77,3 +77,7 @@ The actual pixel ratio cannot exceed the device ratio. Adaptive keeps High meshe
 The HUD reports average FPS, 95th percentile frame interval in milliseconds, draw calls, triangles, textures, geometries, shader programs and active tier. Point sprites are counted separately from triangles by WebGL. Counts describe the current renderer, not total system resources. Frame intervals include browser scheduling. They do not directly measure GPU execution time, utilization, temperature or VRAM.
 
 See [test reproduction](testing.md), [measurements](engine/benchmark.md) and [owner checklist](acceptance.md).
+
+### Paused screenshot checks
+
+The [Phase 12 equality investigation](testing.md#phase-12--engine-screenshot-equality) identified a one-level color difference across repeated hardware draws with identical inputs. Only the byte-exact lighting and camera test requests SwiftShader. The playground and other tests continue to use their normal browser renderer. This fixture is unsuitable for hardware performance measurements.

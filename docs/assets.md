@@ -64,3 +64,7 @@ The Earth, Mars and Saturn photography exports use the Phase 05 Solar System Sco
 ## Phase 11 · Observatory
 
 The route and [screenshots](observatory.md) reuse the eight local Phase 07 procedural Discover posters. Planet discs, timeline artwork and charts are original CSS and SVG. The scientific links in the reference guide are citations, not remote media. No new third-party assets.
+
+## Phase 12 · Immersive polish
+
+Original interface line icons in src/ui/components.tsx and CSS geometry reuse AETHER's visual language and existing local sky.svg. The evidence in docs/polish consists of local Chrome screenshots of the application at the Phase 11 merge and the Phase 12 working tree. Existing scene and texture credits remain applicable. No additional third-party assets, licenses or remote requests.

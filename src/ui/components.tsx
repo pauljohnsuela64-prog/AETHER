@@ -1,6 +1,14 @@
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
+export const routes=['Explore','Discover','Create','Simulate','Capture','Observatory'] as const
+
 const paths = {
+  Explore:'M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M5 12C-8 24 32 0 19 12',
+  Discover:'M4 4l1 3 3 1-3 1-1 3-1-3-2-1 2-1zM14 6q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8zM18 2v4m-2-2h4',
+  Create:'M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6',
+  Simulate:'M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 12a9 9 0 1 0 9-9M4 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  Capture:'M2 7h5l2-3h6l2 3h5v13H2zM8 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+  Observatory:'M3 18v-6a9 9 0 0 1 18 0v6M3 12h18M12 3v9M2 21h20',
   settings: 'M3 7h9m4 0h5M3 17h4m4 0h10M12 4h4v6h-4zM7 14h4v6H7z',
   menu: 'M3 6h18M3 12h18M3 18h18',
   close: 'M5 5l14 14M5 19L19 5',

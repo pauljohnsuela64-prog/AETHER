@@ -103,7 +103,7 @@ function Overview({quiet}:{quiet:boolean}){
       <aside className="readout" aria-label="Selected planet">
         <div aria-live="polite" aria-atomic="true">
           <p className="mono">0{selected+1} &nbsp; / &nbsp; {planet.kind}</p>
-          <h3>{planet.name}</h3>
+          <h3 key={planet.name}>{planet.name}</h3>
           <dl>
             <dt>Diameter</dt><dd>{planet.diameter.toLocaleString('en-US')} km</dd>
             <dt>From Sun</dt><dd>{planet.au} AU</dd>

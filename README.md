@@ -27,3 +27,7 @@ Open /design-system to try the interactive library. Explore opens the solar syst
 ## Phase 03 · Universe rendering engine
 
 Use the Engine playground link in the shell footer or /engine directly. See [controls, screenshots and renderer internals](docs/engine.md), [measured performance](docs/engine/benchmark.md), [verification](docs/testing.md) and [owner review](docs/acceptance.md). The 3D dependencies remain deferred. The owner accepted Phase 03 on December 25, 2026. Phase 03 closed via PR #3 at 9f335b0. Main CI 51723634686 passed per owner. [Provisional performance acceptance](docs/performance.md) uses historical 03.1 data. Physical smartphone testing remains pending.
+
+## Phase 12 · Immersive polish
+
+See the [Phase 12 preview and interaction review](docs/polish.md) for motion settings, cross-experience navigation and matched desktop and mobile captures.

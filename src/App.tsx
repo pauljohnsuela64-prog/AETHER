@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Button, Dialog, Icon, IconButton } from './ui/components'
+import { Button, Dialog, Icon, IconButton, routes } from './ui/components'
 import { Eclipse } from './ui/Eclipse'
 import { Showcase } from './ui/Showcase'
 import { Home } from './home/Home'
@@ -13,7 +13,9 @@ const Gravity = lazy(()=>import('./gravity/Gravity'))
 const Workshop = lazy(()=>import('./workshop/Workshop'))
 const Discover = lazy(()=>import('./discover/Discover'))
 const Explore = lazy(()=>import('./solar/Explore'))
-const routes = ['Explore','Discover','Create','Simulate','Capture','Observatory']
+function Opening({scene}:{scene:string}){
+  return <div className="opening-scene mono" role="status"><Icon name="focus"/>Opening {scene}…</div>
+}
 
 function usePreference(key:string) {
   const [enabled,set] = useState(() => {
@@ -30,10 +32,15 @@ function usePreference(key:string) {
 export function App({path:initial='/'}:{path?:string}) {
   const [path,navigate]=useState(initial)
   useEffect(()=>{
-    const change=()=>navigate(location.pathname)
+    const change=()=>{
+      // Only an in-document scene change moves focus. Leave first Tab and hash links alone.
+      if(location.pathname===path)return
+      navigate(location.pathname)
+      document.getElementById('content')?.focus({preventScroll:true})
+    }
     window.addEventListener('popstate',change)
     return ()=>window.removeEventListener('popstate',change)
-  },[])
+  },[path])
   const [preferences,show] = useState(false)
   const [menu,expand] = useState(false)
   const [reduced,reduce] = usePreference('aether.reducedMotion')
@@ -41,12 +48,13 @@ export function App({path:initial='/'}:{path?:string}) {
   const home = path==='/'
   const library = path==='/design-system'
   const current = path.startsWith('/discover/') ? 'Discover' : path.startsWith('/explore/') ? 'Explore' : routes.find(name => path==='/'+name.toLowerCase())
+  const next=current && routes[(routes.indexOf(current)+1)%routes.length]
   const title = home ? 'A universe within reach' : library ? 'Design system' : current ?? 'Page not found'
   useEffect(() => { document.title = title+' · AETHER' },[title])
 
-  return <div className="shell" data-home={home} data-reduced={reduced} data-contrast={contrast}>
+  return <div className="shell" data-home={home} data-scene={current} data-reduced={reduced} data-contrast={contrast}>
     <a className="skip" href="#content">Skip to content</a>
-    <header className="top" onKeyDown={e=>{
+    <header className="top" onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))expand(false)}} onKeyDown={e=>{
       if (e.key==='Escape' && menu) {
         expand(false)
         document.querySelector<HTMLButtonElement>('[aria-controls="routes"]')?.focus()
@@ -60,7 +68,7 @@ export function App({path:initial='/'}:{path?:string}) {
         </a>
         <nav aria-label="Experiences" id="routes" data-open={menu}>
           {routes.map(name => <a key={name} href={'/'+name.toLowerCase()}
-            aria-current={name===current?'page':undefined}>{name}</a>)}
+            aria-current={name===current?'page':undefined}><Icon name={name}/>{name}</a>)}
         </nav>
         <div className="row utilities">
           <a href="/design-system" className="icon-control" aria-label="Design system" aria-current={library?'page':undefined}>
@@ -71,20 +79,21 @@ export function App({path:initial='/'}:{path?:string}) {
             <IconButton icon={menu?'close':'menu'} label={menu?'Close navigation':'Open navigation'}
               aria-expanded={menu} aria-controls="routes" onClick={()=>{
                 expand(!menu)
-                if (!menu) requestAnimationFrame(()=>document.querySelector<HTMLAnchorElement>('#routes a')?.focus())
+                if (!menu) requestAnimationFrame(()=>(document.querySelector<HTMLAnchorElement>('#routes [aria-current]') ??
+                  document.querySelector<HTMLAnchorElement>('#routes a'))?.focus())
               }}/>
           </div>
         </div>
       </div>
     </header>
     <main id="content" tabIndex={-1}>
-      {home ? <Home reduced={reduced} routes={routes}/> : current==='Observatory' ?
-        <Suspense fallback={<p role="status">Opening observatory…</p>}><Observatory/></Suspense> : current==='Capture' ?
-        <Suspense fallback={<p role="status">Opening camera…</p>}><Photography/></Suspense> : current==='Simulate' ?
-        <Suspense fallback={<p role="status">Opening laboratory…</p>}><Gravity reduced={reduced}/></Suspense> : current==='Create' ?
-        <Suspense fallback={<p role="status">Opening workshop…</p>}><Workshop reduced={reduced}/></Suspense> : current==='Explore' ?
-        <Suspense fallback={<p role="status">Opening solar system…</p>}><Explore reduced={reduced}/></Suspense> : current==='Discover' ?
-        <Suspense fallback={<p role="status">Opening deep space…</p>}><Discover path={path} reduced={reduced}/></Suspense> : <>
+      {home ? <Home reduced={reduced}/> : current==='Observatory' ?
+        <Suspense fallback={<Opening scene="observatory"/>}><Observatory/></Suspense> : current==='Capture' ?
+        <Suspense fallback={<Opening scene="camera"/>}><Photography/></Suspense> : current==='Simulate' ?
+        <Suspense fallback={<Opening scene="laboratory"/>}><Gravity reduced={reduced}/></Suspense> : current==='Create' ?
+        <Suspense fallback={<Opening scene="workshop"/>}><Workshop reduced={reduced}/></Suspense> : current==='Explore' ?
+        <Suspense fallback={<Opening scene="solar system"/>}><Explore reduced={reduced}/></Suspense> : current==='Discover' ?
+        <Suspense fallback={<Opening scene="deep space"/>}><Discover path={path} reduced={reduced}/></Suspense> : <>
       <div className="banner">
         <div className="wrap">
           <Eclipse/>
@@ -102,7 +111,10 @@ export function App({path:initial='/'}:{path?:string}) {
       </div>
       </>}
       <footer className="wrap line">
-        <span className="mono">{home?'AETHER / © 2026':'Archive / PHASE 00 · Project foundation'}</span>
+        {next?<div className="continuation">
+          <a href="/#paths"><Icon name="grid"/>All experiences</a>
+          <a href={'/'+next.toLowerCase()}>Next · {next} <Icon name="arrow"/></a>
+        </div>:<span className="mono">{home?'AETHER / © 2026':'Archive / PHASE 00 · Project foundation'}</span>}
         <a href="/engine">Engine playground <Icon name="arrow"/></a>
         <a href="/experiments/a">Compare visual studies <Icon name="arrow"/></a>
       </footer>

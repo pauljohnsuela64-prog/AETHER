@@ -27,9 +27,9 @@
 .photo .profiles button{border:var(--outline);min-height:44px;border-radius:8px;color:var(--white)}
 .photo .profiles button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#302820}
 .photo .profiles button:hover,.photo .clear-view:hover{color:var(--blue)}
-.dial{display:grid;grid-template-columns:1fr auto;align-items:center;color:var(--white)}
-.dial span.mono{color:var(--blue)}
-.dial input{grid-column:1/-1;margin:0;width:100%;height:26px}
+.photo .dial{display:grid;grid-template-columns:1fr auto;align-items:center;color:var(--white)}
+.photo .dial span.mono{color:var(--blue)}
+.photo .dial input{grid-column:1/-1;margin:0;width:100%;height:26px}
 .photo aside h4:not(:first-child){margin:12px 0;border-top:var(--border);padding-top:14px}
 .photo aside .photo-row{margin-top:10px}
 .photo #gallery{padding-top:22px;border-top:var(--border);margin-top:22px}
@@ -53,4 +53,12 @@
  .photo .framing button{margin-left:0}
  .photo .print-bar button{margin:0}
  .photo .clear-view{right:4px;bottom:4px}
+}
+
+.photo .dial:focus-within,.photo .dial:hover{color:var(--gold)}
+.photo .negative{cursor:grab}
+.photo .negative:active{cursor:grabbing}
+@media(max-width:940px),(pointer:coarse){
+ .photo .dial input{height:44px}
+ .photo .dial+.dial{margin-top:8px}
 }

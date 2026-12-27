@@ -112,7 +112,7 @@ export default function Photography(){
   const choices=incoming?[incoming,...subjects.filter(s=>s.name!==incoming.name)]:subjects
   return <section className="wrap photo" data-clean={clean}>
     <header>
-      <div><h2 className="mono">Capture</h2><h3>Cosmic photography</h3></div>
+      <div><h2 className="mono eyebrow">Capture</h2><h3>Cosmic photography</h3></div>
       <div className="photo-row">
         <select disabled={busy} aria-label="Scene" value={subject.name} onChange={e=>{
           select(choices.find(s=>s.name===e.target.value)!)
@@ -134,6 +134,7 @@ export default function Photography(){
               <Boundary onFail={lost}><Suspense fallback={null}>
                 <View {...{api,subject,grade,ready,lost,...lens}}/>
               </Suspense></Boundary>}
+            {!loaded&&!failed&&<span role="status" className="scene-wait mono">Preparing {subject.name}…</span>}
             {!clean&&grid&&<div className="thirds"/>}
             {!clean&&guides&&<div className="safe-frame"/>}
           </div>

@@ -37,3 +37,6 @@
  .detail .breadcrumb{font-size:13px;padding-block:4px}
  .breadcrumb .mono{font-size:10px}
 }
+
+.detail .target[aria-pressed=true]{background:linear-gradient(90deg,#c9a77c1f,transparent);box-shadow:inset 2px 0 var(--gold);padding-left:10px}
+.detail .readout>button.action{margin-bottom:12px;width:auto;padding-inline:12px}
