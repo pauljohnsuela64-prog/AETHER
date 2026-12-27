@@ -161,7 +161,7 @@ The [gravity guide](gravity.md) groups the walkthrough into eight sections and i
 
 ## Phase 10 · Cosmic photography
 
-The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Git publication and post-merge CI are pending.
+The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Phase 10 closed via PR #11 at 1e4cb562be8081491bc1c396ff3a72a3ffec3cf0. Main CI 52083366440 passed. Gallery persistence test synchronization is resolved.
 
 All five primary experiences are implemented and owner-accepted — Explore, Discover, Create, Simulate and Capture. The owner approved Cinematic, Natural, Dramatic and Monochrome across the four framing options (16:9, 9:16, 1:1 and 21:9), along with PNG exports, the local gallery and cross-experience capture.
 
@@ -170,3 +170,11 @@ Unit tests passed 38/38 and photography tests passed 6/6. Browser regression rec
 High resolution depends on GPU resources. The gallery is browser-local and returning to a source can reset unsaved edits. The early mobile export failure remains unexplained. Phase 13 retains hardware qualification and Phase 14 retains accessibility and regression investigations.
 
 [Grouped walkthrough, sample exports and screenshots](photography.md)
+
+## Phase 11 · Observatory
+
+The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Git publication and post-merge CI verification are pending.
+
+Observatory includes 16 celestial objects, 24 logarithmic scale reference lengths, 8 cosmic timeline milestones and 17 glossary terms. The [nine-step walkthrough and screenshots](observatory.md) group the features for review.
+
+Unit tests passed 43/43 and Observatory tests passed 4/4. Browser regression recorded 53 passes, 8 optional skips and zero failures. Accessibility checks passed across 8 sampled views. Initial JavaScript measured 74.20 / 100 KiB and homepage transfer measured 144.43 / 150 KiB. Zero new dependencies. Total expenditure was PHP 0.

@@ -116,3 +116,7 @@ The regression test waits for each operation's success message. It verifies the 
 With the built preview server stopped, set BROWSER_CHANNEL=chrome on Windows. Run `npm run test:e2e -- photography.spec.ts -g "clean PNGs" --repeat-each=10 --workers=1`, then `npm run test:e2e -- photography.spec.ts --workers=1` and the full suite once. These repetitions are independent runs with no retries.
 
 Local Windows Chrome, one worker · 10/10 independent gallery repetitions, 6/6 photography tests, one full regression with 49 passes, 8 optional skips and zero failures including the first Tab check. ESLint, strict TypeScript, 38/38 unit tests and production build passed. At 390 and 1440 px, initial JS was 75,879 B and homepage transfer was 147,787 B, within 100 and 150 KiB respectively.
+
+## Phase 11 · Observatory
+
+Phase 10 gallery synchronization resolved in PR #11. Main CI 52083366440 passed. With Node 24, run npm run check. Set BROWSER_CHANNEL=chrome on Windows and run npm run test:e2e -- observatory --workers=1 to isolate the four browser checks. OBSERVATORY_EVIDENCE=1 refreshes screenshots. Run npm run test:e2e -- --workers=1 for the default regression. The tests cover keyboard and touch input, source presence, filtered searches, conversions, mixed comparison rows, text alternatives, local saved notes after reload, blocked storage, narrow screens and axe. Source checks validate URL structure and data coverage without issuing network requests to every citation.

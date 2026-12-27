@@ -1,6 +1,6 @@
 # AETHER
 
-An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Choose Visit on any planet to open its [planetary view](docs/planets.md). [Discover](docs/discover.md) opens eight deep-space destinations at /discover. [Create](docs/workshop.md) opens the planet workshop at /create. [Simulate](docs/gravity.md) opens the gravity laboratory at /simulate. [Capture](docs/photography.md) opens the photography studio at /capture.
+An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Choose Visit on any planet to open its [planetary view](docs/planets.md). [Discover](docs/discover.md) opens eight deep-space destinations at /discover. [Create](docs/workshop.md) opens the planet workshop at /create. [Simulate](docs/gravity.md) opens the gravity laboratory at /simulate. [Capture](docs/photography.md) opens the photography studio at /capture. [Observatory](docs/observatory.md) opens the local astronomy reference and saved observations at /observatory.
 
 ## Local development
 

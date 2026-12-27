@@ -87,6 +87,7 @@
 .shell .loading svg{color:var(--blue);animation:turn var(--enter) linear 4}
 @keyframes turn{to{transform:rotate(1turn)}}
 @media(max-width:1080px){
+ .shell nav{gap:18px}
  .shell .eclipse{right:-19%;height:88%;top:6%}
  .shell .cards .row{gap:var(--sm)}
  .shell .action{padding-inline:var(--md)}

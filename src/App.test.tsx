@@ -15,6 +15,6 @@ test('homepage offers the story and all planned gateways without a GPU',()=>{
   expect(html).toContain('href="#solar"')
   expect(html).toContain('Andromeda')
   expect(html).not.toContain('Coming soon')
-  expect(html.match(/Open now/g)).toHaveLength(5)
+  expect(html.match(/Open now/g)).toHaveLength(6)
   expect(html).not.toContain('<canvas')
 })

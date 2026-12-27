@@ -14,6 +14,7 @@ const descriptions=[
   'Design your own planet',
   'Experiment with gravity',
   'Frame a cosmic photograph',
+  'Search and compare the cosmos',
 ]
 
 function Saturn({reduced}:{reduced:boolean}){

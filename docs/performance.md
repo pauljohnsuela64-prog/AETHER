@@ -94,3 +94,7 @@ Cold local Chrome at 390 × 844 and 1440 × 900 measured 75,693 B encoded initia
 ## Phase 10 · Cosmic photography
 
 Chrome production preview at 390 × 844 and 1440 × 900 measured 75,879 B encoded initial JavaScript (74.10 / 100 KiB) and 147,787 B homepage transfer (144.32 / 150 KiB). The default Saturn camera transferred 615,056 B at both sizes with one canvas. These are transfer samples. No historical GPU matrices repeated. Vite still warns about the deferred 929.79 kB rendering chunk.
+
+## Phase 11 · Observatory
+
+At 390 × 844 and 1440 × 900, Chrome measured 75,980 B of initial homepage JavaScript (74.20 / 100 KiB) and 147,893 B total homepage transfer (144.43 / 150 KiB). A direct Observatory load transferred 565,249 B at both sizes with local images, no canvas and no 3D renderer. Vite still warns about the deferred 929.79 kB rendering chunk. These are cold production preview samples. Phase 13 retains physical device and GPU qualification.
