@@ -1,6 +1,6 @@
 # Gravity laboratory · Phase 09
 
-The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Git publication and post-merge CI are pending. Branch feat/aether-phase-09. No new dependencies. Total expenditure was ₱0. Changes stay in this tab and reset on reload.
+The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Phase 09 closed via PR #9 at 92685f6225a6f96c7b1cb065b269153ecef0dd7f. Main CI 52058060278 passed on rerun. Branch feat/aether-phase-09. No new dependencies. Total expenditure was ₱0. Changes stay in this tab and reset on reload.
 
 ## Preview
 
