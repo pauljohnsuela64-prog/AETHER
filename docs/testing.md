@@ -71,8 +71,30 @@ Phase 14 follow-up · The owner reported a GitHub Actions Node.js 20 deprecation
 
 Run npm run check, then npm run test:e2e -- --workers=1 with BROWSER_CHANNEL=chrome. For focused evidence set WORKSHOP_EVIDENCE=1 and pass workshop as a test filter after the double dash. The suite checks a single canvas, paused edits and reset, rotation, rings, keyboard orbit, touch zoom, persistence, file round trips, blocked storage, no WebGL, transfer size and axe. No historical benchmark flags required.
 
-Phase 14 follow-up · The owner reported another intermittent keyboard-focus failure in Phase 07 CI. The unchanged rerun passed. The cause remains open. Capture the active element, navigation timing and focus sequence on recurrence. Retain the existing screenshot-equality and GitHub Actions Node.js 20 follow-ups.
+Phase 14 follow-up · The owner reported another intermittent keyboard-focus failure in Phase 07 CI. The unchanged rerun passed. The December 27 investigation below reproduced the first Tab race. Capture the active element, navigation timing and focus sequence on recurrence. Retain the existing screenshot-equality and GitHub Actions Node.js 20 follow-ups.
 
 ## Phase 09 · Gravity laboratory
 
 Use Node 24 and run `npm run check`. With BROWSER_CHANNEL=chrome run `npm run test:e2e -- --workers=1`. Set GRAVITY_EVIDENCE=1 to refresh the six desktop and two phone captures. To isolate the laboratory, pass gravity as the Playwright filter. The unit suite compares 30 and 60 Hz schedules, binary radius and energy, momentum, impact mass and invalid edits. [Numerical tolerances and owner checks](gravity.md) apply to the named presets only.
+
+## Keyboard focus · December 27, 2026
+
+The first Tab on /design-system intermittently missed Skip to content in Phases 03, 07 and 09. The old test sent Tab immediately after page.goto. The document load event can fire while #root is empty. In src/main.tsx React createRoot renders into that empty container without hydration. The link is the first tab stop in src/App.tsx. The title effect does not move focus. Both dialogs start closed and the menu and tab focus handlers require interaction.
+
+A temporary production-preview probe used a MutationObserver for link insertion and recorded load, keydown, focusin, keyup and document.activeElement from a fresh page. Times below are milliseconds from navigation start on Windows Chrome 159. CPU throttling was diagnostic only.
+
+| Condition | Load | Link inserted | Tab down | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| Original, normal example | 64 | 77 | 110 | Link focused at 111. All four normal probes passed |
+| Original, 6× slowdown | 590 | 1012 | 603 | Keyup at 613, BODY still active after the 5 s assertion |
+| Original, 16× slowdown | 4926 | 10320 | 4969 | BODY remained active, mount also exceeded the assertion window |
+| Fixed, 6× slowdown | 870 | 1300 | 3192 | Link focused at 3259 |
+| Fixed, 6× slowdown | 807 | 1192 | 2639 | Link focused at 2653 |
+
+The 6× failure isolates the ordering problem. The link arrived inside the assertion window but the browser had already processed Tab. Polling focus cannot replay a key. There was no focusin followed by a competing focus change. The test now waits for the named link to be attached using its accessible role before sending Tab. It still verifies actual focus, Enter navigation to main and dialog focus restoration. No application behavior or timeout changed.
+
+The Foundation workflow uses Ubuntu, Playwright Chromium and default worker scheduling. This local regression uses Windows, installed Chrome and one worker. The probes demonstrate a sufficient failure mechanism, but the historical CI runs lack equivalent event traces. Keep Phase 14 monitoring. If it recurs, capture the same sequence and identify whether any focusin occurred before the failure.
+
+After npm run check, set BROWSER_CHANNEL=chrome locally and run `npm run test:e2e -- shell.spec.ts -g "keyboard interaction" --repeat-each=10 --workers=1`, then `npm run test:e2e -- --workers=1`. No benchmark flags are needed.
+
+ESLint, strict TypeScript, 36/36 unit tests and production build passed. Keyboard test 10/10. Full Chrome regression with one worker passed 43 with 8 optional skips and zero failures. Both 390 and 1440 px homepage checks passed at 75,693 B initial JS and 147,601 B transfer (100 KiB and 150 KiB limits).

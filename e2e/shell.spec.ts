@@ -56,8 +56,11 @@ for (const width of [320,390,768,1024,1440]) {
 
 test('keyboard interaction, preferences, states and focus restoration',async ({page})=>{
   await page.goto('/design-system')
+  // Navigation can finish before React mounts the first tab stop.
+  const skip = page.getByRole('link',{name:'Skip to content'})
+  await expect(skip).toBeAttached()
   await page.keyboard.press('Tab')
-  await expect(page.getByText('Skip to content')).toBeFocused()
+  await expect(skip).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('main')).toBeFocused()
   const tab = page.getByRole('tab',{name:'Components'})

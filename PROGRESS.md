@@ -1,8 +1,16 @@
 # AETHER progress
 
+## Keyboard focus · December 27, 2026
+
+On fix/aether-keyboard-focus from 92685f6, a production preview reproduced Tab reaching BODY before React inserted the skip link. At 6× CPU slowdown, Tab arrived at 603 ms and the link appeared at 1,012 ms. The shell test now waits for the accessible link before sending Tab. Both 6× follow-up probes passed. The real keypress, focus assertions and default timeouts remain. No application change. Historical CI event timing is unknown.
+
+ESLint, strict TypeScript, 36/36 unit tests and production build passed. Keyboard test 10/10. Full Chrome regression with one worker passed 43 with 8 optional skips and zero failures. Both 390 and 1440 px homepage checks passed at 75,693 B initial JS and 147,601 B transfer (100 KiB and 150 KiB limits).
+
+[Timing evidence](docs/testing.md#keyboard-focus--december-27-2026)
+
 ## Phase 09 · Gravity laboratory · Owner accepted 16/16
 
-The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Git publication and post-merge CI are pending.
+The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Phase 09 closed via PR #9 at 92685f6225a6f96c7b1cb065b269153ecef0dd7f. Main CI 52058060278 passed on rerun.
 
 feat/aether-phase-09 from bcfd0c5. Six interactive presets use softened Newtonian N-body gravity and fixed-step velocity Verlet integration (1/512 T). The laboratory supports celestial body editing, collision merging, orbital trails, scientific telemetry, camera tracking, playback controls, responsive layouts, keyboard and touch access, reduced motion and a static fallback. No new dependencies. Total expenditure was ₱0.
 
@@ -14,7 +22,7 @@ Cold local Chrome at 390 × 844 and 1440 × 900 measured 75,693 B initial JavaSc
 
 Manual screen-reader testing and physical phones remain unverified. Keep Phase 03 performance policy and evidence. Phase 14 retains intermittent keyboard focus, screenshot equality and GitHub Actions Node.js 20 follow-ups. On focus failure capture the active element, navigation timing and focus sequence.
 
-[Owner preview and screenshots](docs/gravity.md) · Git publication and post-merge CI pending.
+[Owner preview and screenshots](docs/gravity.md) · PR #9 merged at 92685f6. Main CI 52058060278 passed on rerun.
 
 ## Phase 08 · Planet workshop · Owner accepted 15/15 · December 26, 2026
 

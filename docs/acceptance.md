@@ -149,7 +149,7 @@ Rendering is artistic, saves are browser-local and the static fallback is simpli
 
 ## Phase 09 · Gravity laboratory
 
-The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Git publication and post-merge CI are pending.
+The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Phase 09 closed via PR #9 at 92685f6225a6f96c7b1cb065b269153ecef0dd7f. Main CI 52058060278 passed on rerun.
 
 Six interactive presets use softened Newtonian N-body gravity and fixed-step velocity Verlet integration (1/512 T). The laboratory supports celestial body editing, collision merging, orbital trails, scientific telemetry, camera tracking, playback controls, responsive layouts, keyboard and touch access, reduced motion and a static fallback. No new dependencies. Total expenditure was ₱0.
 
