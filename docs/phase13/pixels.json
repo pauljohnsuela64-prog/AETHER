@@ -1,0 +1,123 @@
+{
+  "capture-1440.png": {
+    "n": 2,
+    "max": 1,
+    "over1": 0,
+    "box": [
+      887,
+      663,
+      891,
+      667
+    ]
+  },
+  "capture-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "create-1440.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "create-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "discover-1440.png": {
+    "n": 9818,
+    "max": 35,
+    "over1": 2347,
+    "box": [
+      59,
+      324,
+      375,
+      522
+    ]
+  },
+  "discover-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "earth1.png": {
+    "n": 566,
+    "max": 34,
+    "over1": 25,
+    "box": [
+      713,
+      208,
+      1207,
+      877
+    ]
+  },
+  "explore-1440.png": {
+    "n": 18,
+    "max": 1,
+    "over1": 0,
+    "box": [
+      530,
+      428,
+      609,
+      465
+    ]
+  },
+  "explore-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "home-1440.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "home-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "intel1.png": {
+    "n": 304360,
+    "max": 105,
+    "over1": 142562,
+    "box": [
+      0,
+      1,
+      1915,
+      939
+    ]
+  },
+  "observatory-1440.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "observatory-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "simulate-1440.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  },
+  "simulate-390.png": {
+    "n": 0,
+    "max": 0,
+    "over1": 0,
+    "box": null
+  }
+}

@@ -102,3 +102,15 @@ At 390 × 844 and 1440 × 900, Chrome measured 75,980 B of initial homepage Java
 ## Phase 12 · Immersive polish
 
 Final production Chrome at 390 × 844 and 1440 × 900 measured 76,551 B encoded initial JavaScript (74.76 / 100 KiB) and 149,623 B homepage transfer (146.12 / 150 KiB). The homepage has 3,977 B of transfer headroom. Vite still warns about the deferred 929.79 kB rendering chunk. The cold page still defers the renderer and galaxy artwork. No historical GPU benchmark matrices were repeated.
+
+## Phase 13 · Optimization
+
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. Git publication and post-merge CI verification are pending.
+
+Initial JavaScript measured 64,778 B with Brotli and 75,337 B with gzip. Chrome measured 137,857 B for the homepage with Brotli. The calculated gzip total is 148,416 B. The minified deferred renderer shrank from 929.80 to 733.40 kB. The gzip estimate replaces the Brotli entry body while keeping the other 73,079 B constant. Both encodings fit 100 KiB JS and 150 KiB total. Brotli meets the preferred 135 KiB page budget with 383 B to spare. Verify actual content negotiation and transfer on the production host in Phase 15.
+
+On Adaptive Earth at 1920 × 1080, worst P95 was 14.5 ms on the RTX 4060 Laptop and 18.2 ms on Intel UHD. Both recorded zero unnecessary frames during three seconds paused. Each of five round trips returned to 3 textures, 4 geometries and 4 shader programs. WebGL recovered while paused and during playback.
+
+Mean moving FPS fell from 117.95 to 103.62 on RTX and from 114.96 to 100.41 on Intel. Median homepage LCP increased from 292 to 396 ms at 390 px and from 288 to 380 ms at 1440 px. Maximum recorded preferences-click duration rose from 120 to 144 ms and from 40 to 56 ms respectively. These homepage comparisons use the saved three-load sweep. The later CSS-corrected visits were single samples. Mobile results came from touch emulation on the laptop. Physical smartphone qualification remains unverified. Laboratory measurements do not establish field Core Web Vitals.
+
+[Measurements, route transfers, hardware conditions, visual evidence and limits](phase13.md). The historical Phase 03 records above remain unchanged.

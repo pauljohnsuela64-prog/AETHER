@@ -100,7 +100,10 @@ function Encyclopedia(){
           <div className="obs-list" role="group" aria-label="Catalog results">
             {results.map(o=><button key={o.id} aria-pressed={item===o} onClick={()=>select(o.id)}>
               {o.planet?<span className="obs-swatch" style={{backgroundColor:o.planet.color}}/>:
-                <img src={'/discover/'+o.id+'.jpg'} alt=""/>}
+                <picture>
+                  <source media="(max-width:880px)" srcSet="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E"/>
+                  <img src={'/discover/'+o.id+'.jpg'} alt=""/>
+                </picture>}
               <span>{o.name}<small>{o.kind}</small></span>
               {saved&&Object.hasOwn(saved,o.id)?<Icon name="bookmark"/>:<Icon name="arrow"/>}
             </button>)}

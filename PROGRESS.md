@@ -1,8 +1,26 @@
 # AETHER progress
 
+## Phase 13 · Optimization · Owner-accepted
+
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. Git publication and post-merge CI verification are pending.
+
+Implementation on December 27, 2026 · `feat/aether-phase-13` from `7121048`. No new dependencies. Total expenditure was PHP 0.
+
+The showcase loads separately. The deferred renderer shrank from 929.80 to 733.40 kB before compression. Hidden catalog images no longer download on mobile. Earth overlaps detail downloads, omits zero-weight night lookups and sleeps when paused. Star buffers follow the chosen count. Loading layouts reserve space to reduce shifts.
+
+Initial JavaScript measured 64,778 B with Brotli and 75,337 B with gzip. Chrome measured 137,857 B for the homepage with Brotli. The calculated gzip total is 148,416 B. Both encodings fit the mandatory budgets. Only Brotli met the preferred 135 KiB page target.
+
+On Adaptive Earth at 1920 × 1080, worst P95 was 14.5 ms on the RTX 4060 Laptop and 18.2 ms on Intel UHD. Both recorded zero unnecessary frames during three seconds paused. Each of five round trips returned to 3 textures, 4 geometries and 4 shader programs. WebGL recovered while paused and during playback.
+
+Mean moving FPS fell from 117.95 to 103.62 on RTX and from 114.96 to 100.41 on Intel. Median homepage LCP increased from 292 to 396 ms at 390 px and from 288 to 380 ms at 1440 px. Maximum recorded preferences-click duration rose from 120 to 144 ms and from 40 to 56 ms respectively. Mobile results came from touch emulation on the laptop. Physical smartphone qualification remains unverified. Laboratory measurements do not establish field Core Web Vitals.
+
+ESLint, strict TypeScript, the production build, 46/46 unit tests and 11/11 performance and lifecycle tests passed. The final Chrome regression on the CSS-corrected build recorded 61 passed, 8 optional skips, zero failures and zero retries in 3.4 minutes with one worker.
+
+[Measurements and limitations](docs/phase13.md) · [Validation history](docs/testing.md). Phase 14 retains the QA backlog. Phase 15 must verify Brotli and gzip delivery on the production host.
+
 ## Phase 12 · Immersive polish · Owner-accepted
 
-The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Git publication and post-merge CI verification are pending.
+The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Phase 12 closed through PR #13 at 7121048a9077ba7c2d9663389cdcc4e540807193. Main CI 52112002572 passed. The Phase 13 baseline was clean.
 
 All seven experiences were refined while preserving the approved Hybrid identity of 60% Cinematic, 30% Observatory and 10% Navigator. The review includes 17 matched before/after screenshot pairs. No new dependencies. Total expenditure was PHP 0. The final run passed 57 browser tests with 8 optional skips and zero failures. The targeted engine test passed 5/5, related camera and dialog tests passed 4/4, and unit tests passed 46/46. Initial JavaScript measured 74.76 / 100 KiB and homepage transfer measured 146.12 / 150 KiB.
 

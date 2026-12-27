@@ -1,0 +1,162 @@
+[
+  {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "args": [
+      "--force-low-power-gpu",
+      "--force_low_power_gpu"
+    ],
+    "version": "159.0.8154.113",
+    "runs": [
+      {
+        "ms": 30011.900000095367,
+        "frames": 2968,
+        "p95": 14.700000047683716,
+        "fps": 98.89835169413843,
+        "pose": "0.000,0.000,4.550",
+        "end": "3.888,0.000,-2.363",
+        "metrics": {
+          "fps": 93,
+          "p95": 14.9,
+          "tier": "High",
+          "dpr": 1,
+          "calls": 4,
+          "triangles": 48384,
+          "textures": 3,
+          "geometries": 4,
+          "programs": 4
+        }
+      },
+      {
+        "ms": 30010.100000023842,
+        "frames": 2746,
+        "p95": 18.199999928474426,
+        "fps": 91.53020496756656,
+        "pose": "3.888,0.000,-2.363",
+        "end": "-4.038,0.000,-2.096",
+        "metrics": {
+          "fps": 109,
+          "p95": 13.9,
+          "tier": "High",
+          "dpr": 0.7,
+          "calls": 4,
+          "triangles": 48384,
+          "textures": 3,
+          "geometries": 4,
+          "programs": 4
+        }
+      },
+      {
+        "ms": 30005.5,
+        "frames": 3323,
+        "p95": 16.799999952316284,
+        "fps": 110.79611780008672,
+        "pose": "-4.038,0.000,-2.096",
+        "end": "0.306,0.000,4.540",
+        "metrics": {
+          "fps": 91,
+          "p95": 23.6,
+          "tier": "High",
+          "dpr": 0.6,
+          "calls": 4,
+          "triangles": 48384,
+          "textures": 3,
+          "geometries": 4,
+          "programs": 4
+        }
+      }
+    ],
+    "network": {
+      "bytes": 1986187,
+      "js": 236878,
+      "files": [
+        [
+          "/engine",
+          511,
+          811
+        ],
+        [
+          "/assets/index-Ck0WdRYu.js",
+          64857,
+          65157
+        ],
+        [
+          "/assets/index-BgacIvuE.css",
+          5728,
+          6028
+        ],
+        [
+          "/assets/Playground-BJ1TF_Es.js",
+          3717,
+          4017
+        ],
+        [
+          "/assets/catalog-JUWXam2R.js",
+          869,
+          1169
+        ],
+        [
+          "/assets/react-three-fiber.esm-C3rPCc-B.js",
+          159335,
+          159635
+        ],
+        [
+          "/assets/OrbitControls-DqCgCGpQ.js",
+          3994,
+          4294
+        ],
+        [
+          "/assets/Planet-G3n3UaGq.js",
+          2249,
+          2549
+        ],
+        [
+          "/assets/assets-BFdEjUzD.js",
+          933,
+          1233
+        ],
+        [
+          "/assets/Stars-Cx2GUImN.js",
+          924,
+          1224
+        ],
+        [
+          "/assets/Playground-GiTcl1Bn.css",
+          1556,
+          1856
+        ],
+        [
+          "/fonts/manrope/manrope-latin-400-normal.woff2",
+          14404,
+          14704
+        ],
+        [
+          "/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2",
+          14648,
+          14948
+        ],
+        [
+          "/fonts/cormorant-garamond/cormorant-garamond-latin-500-normal.woff2",
+          23312,
+          23612
+        ],
+        [
+          "/maps/2k_earth_daymap.jpg",
+          463087,
+          463387
+        ],
+        [
+          "/maps/2k_earth_clouds.jpg",
+          965676,
+          965976
+        ],
+        [
+          "/maps/2k_earth_nightmap.jpg",
+          255287,
+          255587
+        ]
+      ]
+    },
+    "idleFrames": 0,
+    "idleTaskMs": 2.0650000000000546
+  }
+]

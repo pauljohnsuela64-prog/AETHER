@@ -123,7 +123,7 @@ Phase 10 gallery synchronization resolved in PR #11. Main CI 52083366440 passed.
 
 ## Phase 12 · Immersive polish
 
-The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Git publication and post-merge CI verification are pending. The Discover camera reset and dialog contrast corrections passed verification. The hardware WebGL investigation found pixel variation in a paused scene. Only the byte-exact engine screenshot test uses SwiftShader, with all original assertions preserved.
+The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Phase 12 closed through PR #13 at 7121048a9077ba7c2d9663389cdcc4e540807193. Main CI 52112002572 passed. The Phase 13 baseline was clean. The Discover camera reset and dialog contrast corrections passed verification. The hardware WebGL investigation found pixel variation in a paused scene. Only the byte-exact engine screenshot test uses SwiftShader, with all original assertions preserved.
 
 [Final verification and hardware limitations](#phase-12--engine-screenshot-equality)
 
@@ -172,3 +172,11 @@ npm run test:e2e -- --workers=1 --retries=0
 Final local verification on December 27, 2026 passed ESLint, strict TypeScript, 46/46 unit tests and the production build. The exact engine test passed 5/5 independent repetitions in 56.7 seconds. Related Discover, Earth, solar camera and keyboard/dialog contrast tests passed 4/4 in 28.6 seconds. One complete Chrome regression with one worker and zero retries recorded 57 passed, 8 optional skips and 0 failures in 3.6 minutes, including the first Tab and gallery persistence checks.
 
 Final production Chrome at 390 × 844 and 1440 × 900 measured 76,551 B encoded initial JavaScript (74.76 / 100 KiB) and 149,623 B homepage transfer (146.12 / 150 KiB). The homepage has 3,977 B of transfer headroom. Vite still warns about the deferred 929.79 kB rendering chunk.
+
+## Phase 13 · Optimization · Owner-accepted on December 28, 2026
+
+ESLint, strict TypeScript, 46/46 unit tests, production build and the 11/11 targeted resource and performance checks passed. One full regression before the last Observatory CSS correction passed 61 tests in 4.3 minutes, with 8 optional skips and zero failures. After the CSS correction the build, lint, types, unit tests and 4/4 targeted production checks passed (18.6 seconds for the browser checks).
+
+**Final verification on the corrected build.** The complete production Chrome run passed 61 tests in 3.4 minutes (206.81 seconds including command overhead), with 8 optional skips, zero failures and zero retries. One worker ran the suite. The Observatory thumbnail alignment, first Tab, gallery persistence, WebGL recovery and isolated byte-exact screenshot checks passed. Both homepage widths reproduced 64,778 B of encoded JavaScript and 137,857 B total transfer. The build and `git diff --check` passed. The owner accepted all 16 checks, provisional mobile qualification and the documented trade-offs. Git publication and post-merge CI verification are pending.
+
+On a production build, run `npm run test:e2e -- e2e/optimization.spec.ts e2e/engine.spec.ts --workers=1 --retries=0`. These tests cover idle draws, input wakeup, paused and active context recovery, resource reuse, progressive maps, parallel requests, responsive art, thumbnail alignment and identical decoded entry bytes across encodings. The full suite keeps the original SwiftShader boundary. [Performance evidence and final verification](phase13.md).
