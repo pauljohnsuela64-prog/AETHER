@@ -90,3 +90,7 @@ Cold Chrome at 390 × 844 and 1440 × 900 measured 75,633 B initial homepage Jav
 ## Phase 09 · Gravity laboratory
 
 Cold local Chrome at 390 × 844 and 1440 × 900 measured 75,693 B encoded initial homepage JavaScript and 147,601 B total transfer, within 100 KiB and 150 KiB. Simulate transferred 394,365 B at both widths with one canvas. These are sampled transfer checks. No GPU matrix was repeated. The deferred 929.73 kB renderer still triggers a Vite warning. Physical phones and broader GPU qualification remain Phase 13 work.
+
+## Phase 10 · Cosmic photography
+
+Chrome production preview at 390 × 844 and 1440 × 900 measured 75,879 B encoded initial JavaScript (74.10 / 100 KiB) and 147,787 B homepage transfer (144.32 / 150 KiB). The default Saturn camera transferred 615,056 B at both sizes with one canvas. These are transfer samples. No historical GPU matrices repeated. Vite still warns about the deferred 929.79 kB rendering chunk.

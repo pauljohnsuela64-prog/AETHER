@@ -158,3 +158,15 @@ ESLint, strict TypeScript, 36/36 unit tests, targeted accessibility and touch ch
 The educational model caps systems at 16 bodies. Softening weakens close-range gravity. Extreme velocities can skip collisions between steps. Mergers conserve mass and linear momentum but change mechanical energy.
 
 The [gravity guide](gravity.md) groups the walkthrough into eight sections and includes screenshots, numerical tolerances and validation evidence.
+
+## Phase 10 · Cosmic photography
+
+The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Git publication and post-merge CI are pending.
+
+All five primary experiences are implemented and owner-accepted — Explore, Discover, Create, Simulate and Capture. The owner approved Cinematic, Natural, Dramatic and Monochrome across the four framing options (16:9, 9:16, 1:1 and 21:9), along with PNG exports, the local gallery and cross-experience capture.
+
+Unit tests passed 38/38 and photography tests passed 6/6. Browser regression recorded 49 passes, 8 optional skips and zero failures. Initial JavaScript measured 74.10 KiB and homepage transfer measured 144.32 KiB. No new dependencies. Total expenditure was ₱0.
+
+High resolution depends on GPU resources. The gallery is browser-local and returning to a source can reset unsaved edits. The early mobile export failure remains unexplained. Phase 13 retains hardware qualification and Phase 14 retains accessibility and regression investigations.
+
+[Grouped walkthrough, sample exports and screenshots](photography.md)

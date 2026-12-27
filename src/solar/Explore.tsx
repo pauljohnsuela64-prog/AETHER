@@ -1,3 +1,4 @@
+import {Photograph} from '../photo/Photograph'
 import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
 import {Button,Icon,IconButton} from '../ui/components'
 import {settings,type Tier} from '../engine/catalog'
@@ -114,6 +115,7 @@ function Overview({quiet}:{quiet:boolean}){
           <Button variant="secondary" onClick={()=>run('wide')}>Overview</Button>
         </div>}
         <a className="action secondary" href={planetPath(selected)}>Visit {planet.name} <Icon name="arrow"/></a>
+        <Photograph subject={{name:planet.name,pose:undefined}}/>
         {failed && <p role="status">Static view. 3D is unavailable. Select a planet below for its data.</p>}
       </aside>
     </div>

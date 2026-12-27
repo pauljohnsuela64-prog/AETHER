@@ -68,3 +68,7 @@ Small versioned JSON snapshots fit localStorage without storing pixels. Only exp
 ## Phase 09 · Gravity laboratory
 
 App lazy-loads Gravity for /simulate. The independent model.ts uses double-precision numbers for the solver. At 16 bodies a force pass has at most 120 pairs, so it runs locally without a worker. Scene drives fixed steps from elapsed time, updates meshes and uses the engine Stars, OrbitControls and one demand-driven Fiber canvas capped at DPR 1.35. The solar error boundary switches to a manual projection. No persistence. See [equations and limits](gravity.md).
+
+## Phase 10 · Cosmic photography
+
+The lazy Capture route receives scene snapshots through history state. It composes existing scene components in one demand-driven canvas. The camera renders a graded frame, encodes an on-demand PNG with credit metadata and restores the preview. IndexedDB stores local images separately from the planet library. [Rendering, transfer and storage limits](photography.md).

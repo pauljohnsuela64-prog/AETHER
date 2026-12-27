@@ -9,12 +9,12 @@ test('the library retains the studies link', () => {
   expect(html).toContain('role="tablist"')
 })
 
-test.each(['Capture'])('%s has an identified placeholder', name => {
+test.each(['Capture'])('%s defers the camera', name => {
   const path = '/' + name.toLowerCase()
   const html = renderToStaticMarkup(<App path={path} />)
   expect(html).toContain('aria-current="page"')
-  expect(html).toContain('Placeholder')
-  expect(html).toContain('>'+name+'</h2>')
+  expect(html).toContain('Opening camera')
+  expect(html).not.toContain('Placeholder only')
   expect(html).not.toContain('<canvas')
 })
 

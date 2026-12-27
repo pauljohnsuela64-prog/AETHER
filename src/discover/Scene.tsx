@@ -99,6 +99,8 @@ function Telescope({entry,playing,quiet,stars,lens,command,lost}:Props){
       if(object.current)object.current.rotation.y+=step*.045
     }
     const state=gl.domElement.dataset
+    state.elapsed=String(material.current?.uniforms.elapsed.value??0)
+    state.spin=String(object.current?.rotation.y??0)
     const view=flight.current?'flight':'ready'
     if(state.view!==view)state.view=view
     if(move||!state.pose)state.pose=camera.position.toArray().map(v=>v.toFixed(3)).join(',')

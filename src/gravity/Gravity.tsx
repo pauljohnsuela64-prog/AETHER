@@ -1,3 +1,4 @@
+import {Photograph} from '../photo/Photograph'
 import {lazy,Suspense,useCallback,useEffect,useReducer,useRef,useState} from 'react'
 import {Button,Icon} from '../ui/components'
 import {Boundary} from '../solar/Boundary'
@@ -107,6 +108,7 @@ export default function Gravity({reduced}:{reduced:boolean}){
           </select>
           <Button variant="quiet" onClick={()=>reset(index)}><Icon name="reset"/>Reset</Button>
         </div>
+        {current&&<Photograph subject={{name:names[index]+' · '+current.name,bodies:bs,target:tracking?current.p:[0,0,0]}}/>}
         <p id="lab-help">{failed?'3D unavailable. Use Step to update the static projection.':
           'Drag or use arrows to orbit · Pinch, scroll or + / − to zoom · Space to play · Period to step'}</p>
         <dl>

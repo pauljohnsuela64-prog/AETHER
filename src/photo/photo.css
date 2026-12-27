@@ -1,0 +1,56 @@
+.photo{padding-top:28px;color:var(--muted);font-size:var(--small)}
+.photo header,.photo-row,.photo .clear-view{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo header{justify-content:space-between;margin-bottom:22px}
+.photo h2,.photo h4{color:var(--gold);text-transform:uppercase;margin:0;letter-spacing:.14em}
+.photo h3{font-size:clamp(2.25rem,4vw,4rem);color:var(--white)}
+.photo select,.photo dialog input{color:var(--white);border:var(--outline);background:var(--surface);font:inherit;padding:8px 12px;min-height:46px;max-width:100%;border-radius:var(--radius)}
+.photo header select{min-width:180px}
+.photo .action{color:var(--white)}
+.photo .primary{color:var(--void)}
+.photo-studio{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-bottom:22px}
+.photo-left{min-width:0}
+.matte{background:#010205;position:relative;display:grid;place-items:center;border:var(--border);border-radius:14px;overflow:hidden;min-height:340px}
+.negative{position:relative;touch-action:none}
+.negative img{width:100%;height:100%;object-fit:cover;position:absolute}
+.thirds,.safe-frame{pointer-events:none;position:absolute;inset:0}
+.thirds{background:linear-gradient(90deg,transparent calc(100% - 1px),#ffffff80 0) 0 0/33.33333% 100%,linear-gradient(transparent calc(100% - 1px),#ffffff80 0) 0 0/100% 33.33333%}
+.safe-frame{inset:6%;border:1px dashed #f2cc92aa}
+.photo .clear-view{position:absolute;right:12px;bottom:12px;background:#05070dd9;color:var(--white);padding:0 14px;min-height:44px;border-radius:8px}
+.photo .framing{padding:12px 0}
+.framing label{display:flex;align-items:center;gap:5px;min-height:44px}
+.photo input{accent-color:var(--gold)}
+.photo input[type=checkbox]{width:18px;height:18px}
+.photo .framing button,.photo .print-bar button{margin-left:auto}
+.print-bar{margin:18px 0;padding:16px 0;border-block:var(--border)}
+.photo aside{border:var(--border);background:var(--surface);border-radius:16px;padding:18px}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 14px}
+.photo .profiles button{border:var(--outline);min-height:44px;border-radius:8px;color:var(--white)}
+.photo .profiles button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#302820}
+.photo .profiles button:hover,.photo .clear-view:hover{color:var(--blue)}
+.dial{display:grid;grid-template-columns:1fr auto;align-items:center;color:var(--white)}
+.dial span.mono{color:var(--blue)}
+.dial input{grid-column:1/-1;margin:0;width:100%;height:26px}
+.photo aside h4:not(:first-child){margin:12px 0;border-top:var(--border);padding-top:14px}
+.photo aside .photo-row{margin-top:10px}
+.photo #gallery{padding-top:22px;border-top:var(--border);margin-top:22px}
+.photo #gallery h3{font-size:2.35rem}
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:18px;margin-top:20px}
+.prints img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;margin-bottom:8px;border-radius:10px}
+.photo dialog{width:min(92vw,820px)}
+.photo dialog img{display:block;width:100%;object-fit:contain;max-height:52vh}
+.photo dialog input{width:100%;margin:10px 0}
+.photo dialog p{margin:10px 0}
+.shell:has(.photo[data-clean=true]) :is(.top,footer,.skip,.photo header,.photo aside,.photo-left>*:not(.matte),.photo>p,#gallery){display:none}
+.photo[data-clean=true] .matte{position:fixed;inset:0;z-index:6;border:none;border-radius:0}
+
+.photo[data-clean=true] .clear-view{opacity:.55}
+.photo[data-clean=true] .matte:hover .clear-view,.photo[data-clean=true] .clear-view:focus{opacity:1}
+@media(max-width:940px){
+ .photo-studio{grid-template-columns:100%}
+ .matte{min-height:240px}
+ .photo select,.photo dialog input{font-size:16px}
+ .photo-row{gap:8px}
+ .photo .framing button{margin-left:0}
+ .photo .print-bar button{margin:0}
+ .photo .clear-view{right:4px;bottom:4px}
+}

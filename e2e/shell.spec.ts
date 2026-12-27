@@ -102,7 +102,7 @@ test('keyboard interaction, preferences, states and focus restoration',async ({p
   await expect(page.locator('.shell')).toHaveAttribute('data-contrast','true')
 })
 
-test('navigate all placeholders with system reduced motion and blocked storage',async ({page})=>{
+test('navigate all experiences with system reduced motion and blocked storage',async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('Denied')}}))
   await page.goto('/')
@@ -125,9 +125,9 @@ test('navigate all placeholders with system reduced motion and blocked storage',
       await audit(page)
       continue
     }
-    await expect(page.getByText(/Placeholder only/)).toBeVisible()
-    await expect(page.locator('.intro')).toHaveCSS('animation-duration','0s')
-    await expect(page.locator('canvas')).toHaveCount(0)
+    await expect(page.getByText('Cosmic photography')).toBeVisible()
+    await expect(page.locator('canvas')).toHaveCount(1)
+    await audit(page)
   }
   await page.goBack()
   await expect(page).toHaveURL(/\/simulate$/)

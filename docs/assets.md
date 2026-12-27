@@ -56,3 +56,7 @@ Original AETHER work, December 26, 2026 · src/workshop/shaders.ts, CSS fallback
 ## Phase 09 · Gravity laboratory
 
 The gravity scene uses local sphere geometry, procedural glow, the engine star field and computed line paths. The screenshots in docs/gravity are local Chrome captures. No new external assets or licenses.
+
+## Phase 10 · Cosmic photography
+
+The Earth, Mars and Saturn photography exports use the Phase 05 Solar System Scope / INOVE maps under CC BY 4.0, modified by lighting, framing, color and procedural effects. Retain the [credit and license](photography.md#sharing-and-attribution) for screenshots and samples as well as PNG downloads. Saturn ring detail, the image processing shader and other photographs are generated locally. No new third-party assets.

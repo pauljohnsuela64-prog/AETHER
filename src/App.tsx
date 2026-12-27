@@ -7,6 +7,7 @@ import './ui/tokens.css'
 import './home/home.css'
 import './ui/shell.css'
 
+const Photography = lazy(()=>import('./photo/Photography'))
 const Gravity = lazy(()=>import('./gravity/Gravity'))
 const Workshop = lazy(()=>import('./workshop/Workshop'))
 const Discover = lazy(()=>import('./discover/Discover'))
@@ -25,7 +26,13 @@ function usePreference(key:string) {
   }] as const
 }
 
-export function App({path='/'}:{path?:string}) {
+export function App({path:initial='/'}:{path?:string}) {
+  const [path,navigate]=useState(initial)
+  useEffect(()=>{
+    const change=()=>navigate(location.pathname)
+    window.addEventListener('popstate',change)
+    return ()=>window.removeEventListener('popstate',change)
+  },[])
   const [preferences,show] = useState(false)
   const [menu,expand] = useState(false)
   const [reduced,reduce] = usePreference('aether.reducedMotion')
@@ -70,7 +77,8 @@ export function App({path='/'}:{path?:string}) {
       </div>
     </header>
     <main id="content" tabIndex={-1}>
-      {home ? <Home reduced={reduced} routes={routes}/> : current==='Simulate' ?
+      {home ? <Home reduced={reduced} routes={routes}/> : current==='Capture' ?
+        <Suspense fallback={<p role="status">Opening camera…</p>}><Photography/></Suspense> : current==='Simulate' ?
         <Suspense fallback={<p role="status">Opening laboratory…</p>}><Gravity reduced={reduced}/></Suspense> : current==='Create' ?
         <Suspense fallback={<p role="status">Opening workshop…</p>}><Workshop reduced={reduced}/></Suspense> : current==='Explore' ?
         <Suspense fallback={<p role="status">Opening solar system…</p>}><Explore reduced={reduced}/></Suspense> : current==='Discover' ?

@@ -1,3 +1,4 @@
+import {Photograph} from '../photo/Photograph'
 import {lazy,Suspense,useEffect,useCallback,useRef,useState} from 'react'
 import {Button,IconButton} from '../ui/components'
 import {planetPath,planets} from './system'
@@ -60,6 +61,7 @@ export default function Detail({index,quiet}:{index:number,quiet:boolean}){
       <aside className="readout" aria-label="Planet profile">
         <p className="mono">{p.kind} · {layer} view</p>
         <h2>{p.name}</h2>
+        <Photograph subject={{name:p.name}}/>
         <p>{summary}</p>
         <dl>
           <dt>Diameter</dt><dd>{p.diameter.toLocaleString('en-US')} km</dd>

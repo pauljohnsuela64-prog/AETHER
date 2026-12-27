@@ -51,7 +51,7 @@ for(const width of [390,1440]){
     await expect(links).toHaveCount(5)
     for(const [i,path] of ['explore','discover','create','simulate','capture'].entries()){
       await expect(links.nth(i)).toHaveAttribute('href','/'+path)
-      await expect(links.nth(i)).toContainText(i<4?'Open now':'Coming soon')
+      await expect(links.nth(i)).toContainText('Open now')
     }
     await expect(page.locator('canvas')).toHaveCount(1)
     const {violations}=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
@@ -94,7 +94,7 @@ test.describe('phone navigation',()=>{
       else if(name==='Discover')await expect(page.locator('.atlas a')).toHaveCount(8)
       else if(name==='Simulate')await expect(page.getByText('Gravity laboratory')).toBeVisible()
       else if(name==='Create')await expect(page.getByText('Planet workshop')).toBeVisible()
-      else await expect(page.getByText(/Placeholder only/)).toBeVisible()
+      else await expect(page.getByText('Cosmic photography')).toBeVisible()
     }
     await page.goto('/')
     await page.getByRole('link',{name:'View Saturn in 3D'}).tap()

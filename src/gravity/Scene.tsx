@@ -10,7 +10,7 @@ type Props={
   command:RefObject<(key:string)=>void>,pick:(b:Body)=>void,refresh:()=>void,lost:()=>void
 }
 
-function Orb({b,active,pick}:{b:Body,active:boolean,pick:Props['pick']}){
+export function Orb({b,active,pick}:{b:Body,active:boolean,pick:Props['pick']}){
   const ref=useRef<Group>(null)
   const glow=useRef<Group>(null)
   const path=useMemo(()=>{
