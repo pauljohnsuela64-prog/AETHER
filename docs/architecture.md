@@ -72,3 +72,7 @@ App lazy-loads Gravity for /simulate. The independent model.ts uses double-preci
 ## Phase 10 · Cosmic photography
 
 The lazy Capture route receives scene snapshots through history state. It composes existing scene components in one demand-driven canvas. The camera renders a graded frame, encodes an on-demand PNG with credit metadata and restores the preview. IndexedDB stores local images separately from the planet library. [Rendering, transfer and storage limits](photography.md).
+
+## Phase 11 · Observatory
+
+The lazy /observatory route adapts the existing solar system, planet profile and Discover catalogs into 16 entries. The local model converts units, matches search text and separates the Earth and Sun distance origins. Shared keyboard tabs retain panel state. CSS and SVG diagrams use the same values as their text alternatives. No graphics engine or network data service is required. The aether.observations.v1 localStorage record maps catalog IDs to notes. Reads validate keys and lengths. Writes reread the list and change only the selected record. Other AETHER storage keys are untouched.

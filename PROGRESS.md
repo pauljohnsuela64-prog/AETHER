@@ -1,18 +1,34 @@
 # AETHER progress
 
+## Phase 11 · Observatory · Owner-accepted
+
+The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Git publication and post-merge CI verification are pending.
+
+December 27, 2026 · feat/aether-phase-11 from 1e4cb56 · ₱0. No new dependencies or external runtime services.
+
+The homepage and navigation open /observatory. The lazy-loaded guide reuses 16 existing objects with category and text search, scientific sources and direct experience links. Compare objects in common units, explore 24 lengths on a logarithmic scale, follow eight cosmic events or search 17 glossary terms. Visitors can reopen, update and remove saved observations across reloads as specified by the roadmap.
+
+ESLint, strict TypeScript, 43/43 unit tests and the production build passed. Targeted Observatory tests passed 4/4. One full Windows Chrome regression with one worker took 2.9 minutes. 53 passed, 8 optional tests skipped and 0 failed, including passes for first Tab focus and gallery persistence. Axe found no violations in the eight sampled views. Checks included reduced motion, keyboard, touch emulation, 320 px layouts and blocked storage.
+
+At 390 × 844 and 1440 × 900, Chrome measured 75,980 B of initial homepage JavaScript (74.20 / 100 KiB) and 147,893 B total homepage transfer (144.43 / 150 KiB). A direct Observatory load transferred 565,249 B at both sizes with local images, no canvas and no 3D renderer. Vite still warns about the deferred 929.79 kB rendering chunk.
+
+The catalog is curated. Planetary measurements are rounded, deep-space distances and event ages are estimates, and images are illustrative. Each object supports one browser-local note of up to 300 characters. Physical phones and manual screen readers remain unverified.
+
+[Owner guide and screenshots](docs/observatory.md)
+
 ## Gallery persistence · December 27, 2026
 
 Push 52078790174 and PR 52078806209 failed after an immediate reload interrupted Rename in the gallery test. Local tracing reproduced pagehide before IndexedDB opened for writing. The existing UI reports success after transaction completion. Only e2e/photography.spec.ts changed in code. It waits for those messages and verifies save, rename and delete across reloads. No application, timeout, retry or keyboard changes.
 
 Local Windows Chrome, one worker · 10/10 independent gallery repetitions, 6/6 photography tests, one full regression with 49 passes, 8 optional skips and zero failures including the first Tab check. ESLint, strict TypeScript, 38/38 unit tests and production build passed. At 390 and 1440 px, initial JS was 75,879 B and homepage transfer was 147,787 B, within 100 and 150 KiB respectively.
 
-Verify the gallery fix in Ubuntu push and PR CI after publication. Phase 10 remains owner-accepted pending merge and post-merge CI.
+Resolved by f1bc625 in PR #11. Main CI 52083366440 passed.
 
 [Reproduction and transaction evidence](docs/testing.md#gallery-persistence--december-27-2026)
 
 ## Phase 10 · Cosmic photography · Owner accepted 16/16
 
-The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Git publication and post-merge CI are pending.
+The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Phase 10 closed via PR #11 at 1e4cb562be8081491bc1c396ff3a72a3ffec3cf0. Main CI 52083366440 passed. Gallery persistence test synchronization is resolved.
 
 All five primary experiences are implemented and owner-accepted — Explore, Discover, Create, Simulate and Capture. The owner approved Cinematic, Natural, Dramatic and Monochrome across the four framing options (16:9, 9:16, 1:1 and 21:9), along with PNG exports, the local gallery and cross-experience capture.
 

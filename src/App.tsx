@@ -7,12 +7,13 @@ import './ui/tokens.css'
 import './home/home.css'
 import './ui/shell.css'
 
+const Observatory = lazy(()=>import('./observatory/Observatory'))
 const Photography = lazy(()=>import('./photo/Photography'))
 const Gravity = lazy(()=>import('./gravity/Gravity'))
 const Workshop = lazy(()=>import('./workshop/Workshop'))
 const Discover = lazy(()=>import('./discover/Discover'))
 const Explore = lazy(()=>import('./solar/Explore'))
-const routes = ['Explore','Discover','Create','Simulate','Capture']
+const routes = ['Explore','Discover','Create','Simulate','Capture','Observatory']
 
 function usePreference(key:string) {
   const [enabled,set] = useState(() => {
@@ -77,7 +78,8 @@ export function App({path:initial='/'}:{path?:string}) {
       </div>
     </header>
     <main id="content" tabIndex={-1}>
-      {home ? <Home reduced={reduced} routes={routes}/> : current==='Capture' ?
+      {home ? <Home reduced={reduced} routes={routes}/> : current==='Observatory' ?
+        <Suspense fallback={<p role="status">Opening observatory…</p>}><Observatory/></Suspense> : current==='Capture' ?
         <Suspense fallback={<p role="status">Opening camera…</p>}><Photography/></Suspense> : current==='Simulate' ?
         <Suspense fallback={<p role="status">Opening laboratory…</p>}><Gravity reduced={reduced}/></Suspense> : current==='Create' ?
         <Suspense fallback={<p role="status">Opening workshop…</p>}><Workshop reduced={reduced}/></Suspense> : current==='Explore' ?

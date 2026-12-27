@@ -60,3 +60,7 @@ The gravity scene uses local sphere geometry, procedural glow, the engine star f
 ## Phase 10 · Cosmic photography
 
 The Earth, Mars and Saturn photography exports use the Phase 05 Solar System Scope / INOVE maps under CC BY 4.0, modified by lighting, framing, color and procedural effects. Retain the [credit and license](photography.md#sharing-and-attribution) for screenshots and samples as well as PNG downloads. Saturn ring detail, the image processing shader and other photographs are generated locally. No new third-party assets.
+
+## Phase 11 · Observatory
+
+The route and [screenshots](observatory.md) reuse the eight local Phase 07 procedural Discover posters. Planet discs, timeline artwork and charts are original CSS and SVG. The scientific links in the reference guide are citations, not remote media. No new third-party assets.

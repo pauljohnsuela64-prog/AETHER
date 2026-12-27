@@ -48,8 +48,8 @@ for(const width of [390,1440]){
     await expect.poll(()=>page.locator('#paths').evaluate(element=>Math.abs(element.getBoundingClientRect().top))).toBeLessThan(2)
     await capture('paths')
     const links=page.locator('#paths a')
-    await expect(links).toHaveCount(5)
-    for(const [i,path] of ['explore','discover','create','simulate','capture'].entries()){
+    await expect(links).toHaveCount(6)
+    for(const [i,path] of ['explore','discover','create','simulate','capture','observatory'].entries()){
       await expect(links.nth(i)).toHaveAttribute('href','/'+path)
       await expect(links.nth(i)).toContainText('Open now')
     }
@@ -86,7 +86,7 @@ for(const mode of ['reduced','unavailable']){
 test.describe('phone navigation',()=>{
   test.use({hasTouch:true,viewport:{width:375,height:812},reducedMotion:'reduce'})
   test('all gateways show availability and the final CTA opens the live engine',async({page})=>{
-    for(const name of ['Explore','Discover','Create','Simulate','Capture']){
+    for(const name of ['Explore','Discover','Create','Simulate','Capture','Observatory']){
       await page.goto('/#paths')
       await page.locator('#paths').getByRole('link',{name:new RegExp(name)}).tap()
       await expect(page.getByRole('heading',{name,exact:true})).toBeVisible()
@@ -94,6 +94,7 @@ test.describe('phone navigation',()=>{
       else if(name==='Discover')await expect(page.locator('.atlas a')).toHaveCount(8)
       else if(name==='Simulate')await expect(page.getByText('Gravity laboratory')).toBeVisible()
       else if(name==='Create')await expect(page.getByText('Planet workshop')).toBeVisible()
+      else if(name==='Observatory')await expect(page.getByRole('tab',{name:'Encyclopedia'})).toBeVisible()
       else await expect(page.getByText('Cosmic photography')).toBeVisible()
     }
     await page.goto('/')
