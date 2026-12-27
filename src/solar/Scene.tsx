@@ -125,6 +125,9 @@ function System(props:Props){
     canvas.dataset.view=flight.current?'flight':follow.current<0?'overview':planets[follow.current].name
     const pose=camera.position.toArray().map(n=>n.toFixed(3)).join(',')
     if(canvas.dataset.pose!==pose)canvas.dataset.pose=pose
+    canvas.dataset.spin=String(spins.current[selected].rotation.y)
+    if(follow.current===selected)canvas.dataset.relative=camera.position.toArray()
+      .map((n,k)=>(n-controls.target.getComponent(k))/planets[selected].radius).join(',')
     // Project into the canvas rectangle. Give the selection first claim on a label.
     const projected=new Vector3()
     const placed:{x:number,y:number}[]=[]

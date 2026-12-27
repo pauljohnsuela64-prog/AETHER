@@ -1,3 +1,4 @@
+import {Photograph} from '../photo/Photograph'
 import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
 import {Button,Icon,IconButton} from '../ui/components'
 import {Boundary} from '../solar/Boundary'
@@ -73,6 +74,7 @@ export default function Workshop({reduced}:{reduced:boolean}){
             <Button variant="secondary" onClick={()=>play(!playing)}>{playing?'Pause':'Rotate'}</Button>
           </div>}
         </div>
+        <Photograph subject={{name:planet.type+' '+planet.seed,planet}}/>
         <p className="caption" id="orbit-guide">{failed?'3D unavailable. You can still edit and save settings.':
           'Drag or use arrow keys to orbit · Pinch, scroll or use + / − to zoom · Home to center'}</p>
       </div>

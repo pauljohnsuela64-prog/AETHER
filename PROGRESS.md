@@ -1,6 +1,24 @@
 # AETHER progress
 
+## Phase 10 · Cosmic photography · Owner accepted 16/16
+
+The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Git publication and post-merge CI are pending.
+
+All five primary experiences are implemented and owner-accepted — Explore, Discover, Create, Simulate and Capture. The owner approved Cinematic, Natural, Dramatic and Monochrome across the four framing options (16:9, 9:16, 1:1 and 21:9), along with PNG exports, the local gallery and cross-experience capture.
+
+December 27, 2026 · feat/aether-phase-10 from d369401 · ₱0. Capture supports eight planets, eight deep-space subjects and frozen scene handoffs from Explore, Discover, Create and Simulate. One demand-driven canvas supports orbit, camera shifts, zoom, field of view, roll, framing guides, four film profiles, five grade controls, four aspect ratios and two PNG sizes. Credits travel in PNG metadata. IndexedDB supports preview, rename, download and deletion. No new dependencies, external runtime services, accounts or Phase 11 work.
+
+ESLint, strict TypeScript, 38/38 unit tests and production build passed. Full Chrome regression with one worker took 3.0 minutes. 49 passed, 8 optional skipped, 0 failed. All 6/6 photography tests and the first Tab check passed. Axe scans covered desktop, gallery preview, phone and static fallback. Two mobile retests passed after synchronizing on export completion. An early mobile export failed without a recorded cause. It did not recur in the final run. All four sample files passed PNG checksum, decompression, dimensions and credit checks. Saturn exports with guides on and off matched byte for byte.
+
+Chrome production preview at 390 × 844 and 1440 × 900 measured 75,879 B encoded initial JavaScript (74.10 / 100 KiB) and 147,787 B homepage transfer (144.32 / 150 KiB). The default Saturn camera transferred 615,056 B at both sizes with one canvas. These are transfer samples. No historical GPU matrices repeated. Vite still warns about the deferred 929.79 kB rendering chunk.
+
+High resolution depends on available GPU resources. Gallery contents are local to one browser origin. A source remount can reset unsaved edits. Static mode provides reference images and gallery access without rendering new photographs. Phase 13 retains physical phones and broader GPU testing. Phase 14 retains manual screen-reader qualification, focus monitoring, intermittent screenshot equality and Node.js 20 follow-ups.
+
+[Owner walkthrough and sample files](docs/photography.md)
+
 ## Keyboard focus · December 27, 2026
+
+Keyboard-focus stabilization closed via PR #10 at d3694018ba6e647fb35e057efe7d32d8e46880be. Main CI 52069130978 passed.
 
 On fix/aether-keyboard-focus from 92685f6, a production preview reproduced Tab reaching BODY before React inserted the skip link. At 6× CPU slowdown, Tab arrived at 603 ms and the link appeared at 1,012 ms. The shell test now waits for the accessible link before sending Tab. Both 6× follow-up probes passed. The real keypress, focus assertions and default timeouts remain. No application change. Historical CI event timing is unknown.
 

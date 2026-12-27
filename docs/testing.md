@@ -98,3 +98,7 @@ The Foundation workflow uses Ubuntu, Playwright Chromium and default worker sche
 After npm run check, set BROWSER_CHANNEL=chrome locally and run `npm run test:e2e -- shell.spec.ts -g "keyboard interaction" --repeat-each=10 --workers=1`, then `npm run test:e2e -- --workers=1`. No benchmark flags are needed.
 
 ESLint, strict TypeScript, 36/36 unit tests and production build passed. Keyboard test 10/10. Full Chrome regression with one worker passed 43 with 8 optional skips and zero failures. Both 390 and 1440 px homepage checks passed at 75,693 B initial JS and 147,601 B transfer (100 KiB and 150 KiB limits).
+
+## Phase 10 · Cosmic photography
+
+Keyboard-focus stabilization closed via PR #10 at d3694018ba6e647fb35e057efe7d32d8e46880be. Main CI 52069130978 passed. The first Tab readiness check is retained. Run npm run check and npm run test:e2e -- --workers=1 with BROWSER_CHANNEL=chrome. Use the photography filter for focused tests and PHOTO_EVIDENCE=1 to refresh local PNGs. Coverage includes frame sizes, matching exports with and without guides, gallery persistence, editable names, deletion, object URL revocation, simulated quota and GPU failures, failed encoding, blocked storage, fallback, touch, scene handoffs and axe scans. No benchmark flags required.

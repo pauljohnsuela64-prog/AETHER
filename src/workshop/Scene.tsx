@@ -11,7 +11,7 @@ type Props={
   planet:Planet,playing:boolean,command:RefObject<(key:string)=>void>,
   lost:()=>void,loaded:()=>void
 }
-function World({planet,playing,command,lost}:Props){
+export function World({planet,playing,command,lost,photoSpin}:Props & {photoSpin?:number}){
   const {gl,camera,size,invalidate}=useThree()
   const world=useRef<Group>(null)
   const body=useRef<ShaderMaterial>(null)
@@ -23,6 +23,7 @@ function World({planet,playing,command,lost}:Props){
     return {body:{...shared,ring:{value:false}},belt:{...shared,ring:{value:true}}}
   },[])
   useLayoutEffect(()=>{
+    if(photoSpin!==undefined)return
     const orbit=new OrbitControls(camera,gl.domElement)
     orbit.enablePan=false
     orbit.minDistance=2.1
@@ -38,6 +39,7 @@ function World({planet,playing,command,lost}:Props){
       if(key==='Home'){
         pose.set(4.15*fit,1.29,0)
         if(world.current)world.current.rotation.y=0
+        gl.domElement.dataset.spin='0'
       }
       if(key==='ArrowLeft')pose.theta-=.22
       if(key==='ArrowRight')pose.theta+=.22
@@ -55,7 +57,7 @@ function World({planet,playing,command,lost}:Props){
       orbit.removeEventListener('change',draw)
       orbit.dispose()
     }
-  },[camera,gl,fit,command,lost,invalidate])
+  },[camera,gl,fit,command,lost,invalidate,photoSpin])
   useLayoutEffect(()=>{
     const u=uniforms.body
     u.origin.value.fromArray(offset(planet.seed))
@@ -76,6 +78,7 @@ function World({planet,playing,command,lost}:Props){
   useFrame((_,dt)=>{
     if(world.current&&playing&&planet.speed){
       world.current.rotation.y+=Math.min(dt,.05)*planet.speed*.003
+      gl.domElement.dataset.spin=String(world.current.rotation.y)
       invalidate()
     }
   })
@@ -83,7 +86,7 @@ function World({planet,playing,command,lost}:Props){
     <color attach="background" args={['#05070d']}/>
     <Stars count={settings.Medium.stars}/>
     <group rotation-z={.28}>
-      <group ref={world}>
+      <group ref={world} rotation-y={photoSpin??0}>
         <mesh>
           <sphereGeometry args={[1,96,64]}/>
           <shaderMaterial ref={body} uniforms={uniforms.body} vertexShader={vertex} fragmentShader={fragment}/>

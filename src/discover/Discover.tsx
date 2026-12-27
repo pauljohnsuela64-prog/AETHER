@@ -1,3 +1,4 @@
+import {Photograph} from '../photo/Photograph'
 import {lazy,Suspense,useCallback,useEffect,useRef,useState} from 'react'
 import {Button,Icon,IconButton} from '../ui/components'
 import {Boundary} from '../solar/Boundary'
@@ -87,6 +88,7 @@ function Observatory({entry,reduced}:{entry:Destination,reduced:boolean}){
         <p>{entry.kind}</p>
         <dl><dt>Distance from Earth</dt><dd>≈ {entry.distance} light-years</dd></dl>
         <p>{entry.fact}</p>
+        <Photograph subject={{name:entry.name,stars,lens}}/>
         <a href={entry.source}>NASA Science ↗</a>
         <div className="field-note">
           <p className="mono">{failed?'Static view':'Viewing guide'}</p>
