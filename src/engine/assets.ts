@@ -24,20 +24,29 @@ export function useMaps(body:Body,surfaceOnly=false) {
     let active=true
     const owned:Texture[]=[]
     const paths=scenes[body].maps
+    function publish(url:string,image:HTMLImageElement){
+      const texture=new Texture(image)
+      // The cloud shader reads only red. Upload an R8 mask instead of RGBA8.
+      if(url.includes('clouds')) texture.format=RedFormat
+      else texture.colorSpace=SRGBColorSpace
+      // Filtering is part of Three's texture cache key. Changing it forces a full upload.
+      texture.anisotropy=4
+      texture.needsUpdate=true
+      owned.push(texture)
+      setMaps([...owned])
+    }
     async function load(){
-      for(const url of paths){
-        const image=await imageFor(url)
-        if(!active) return
-        const texture=new Texture(image)
-        // The cloud shader reads only red. Upload an R8 mask instead of RGBA8.
-        if(url.includes('clouds')) texture.format=RedFormat
-        else texture.colorSpace=SRGBColorSpace
-        // Filtering is part of Three's texture cache key. Changing it forces a full upload.
-        texture.anisotropy=4
-        texture.needsUpdate=true
-        owned.push(texture)
-        setMaps([...owned])
-        if(surfaceOnly)break
+      const surface=await imageFor(paths[0])
+      if(!active)return
+      publish(paths[0],surface)
+      if(surfaceOnly)return
+      // Start details together, but publish in shader slot order even if night wins.
+      const details=paths.slice(1).map(url=>imageFor(url).catch(()=>null))
+      for(const [index,pending] of details.entries()){
+        const image=await pending
+        if(!active)return
+        if(!image)throw Error('Detail map decoding failed')
+        publish(paths[index+1],image)
       }
     }
     load().catch(()=>{if(active) fail(true)})

@@ -148,7 +148,8 @@
  background:radial-gradient(ellipse 64% 330px at 72% 0,#15284199,transparent),linear-gradient(180deg,transparent,var(--void) 320px),url('/sky.svg') center top/auto 320px repeat-x
 }
 .shell main>.opening-scene,.scene-wait{display:flex;align-items:center;justify-content:center;color:var(--gold);gap:14px}
-.shell main>.opening-scene{min-height:64svh}
+/* Keep the footer below the fold until the route has a real height. */
+.shell main>.opening-scene{min-height:calc(100svh - 68px)}
 .opening-scene svg{animation:turn var(--enter) var(--ease) 2}
 .shell .scene-wait{position:absolute;inset:0;pointer-events:none}
 .shell[data-scene] main>.wrap>:is(header,.solar-heading,.work-title,.deep-links,.breadcrumb),

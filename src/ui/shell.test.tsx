@@ -1,9 +1,11 @@
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { App } from '../App'
 
-test('the library retains the studies link', () => {
-  const html = renderToStaticMarkup(<App path="/design-system" />)
+test('the library retains the studies link', async () => {
+  const stream = await renderToReadableStream(<App path="/design-system" />)
+  await stream.allReady
+  const html = await new Response(stream).text()
   expect(html).toContain('Design system')
   expect(html).toContain('href="/experiments/a"')
   expect(html).toContain('role="tablist"')

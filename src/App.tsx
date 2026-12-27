@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Button, Dialog, Icon, IconButton, routes } from './ui/components'
 import { Eclipse } from './ui/Eclipse'
-import { Showcase } from './ui/Showcase'
 import { Home } from './home/Home'
 import './ui/tokens.css'
 import './home/home.css'
 import './ui/shell.css'
 
+const Showcase = lazy(()=>import('./ui/Showcase'))
 const Observatory = lazy(()=>import('./observatory/Observatory'))
 const Photography = lazy(()=>import('./photo/Photography'))
 const Gravity = lazy(()=>import('./gravity/Gravity'))
@@ -106,7 +106,7 @@ export function App({path:initial='/'}:{path?:string}) {
         </div>
       </div>
       <div className="wrap library">
-        {library ? <Showcase preferences={()=>show(true)}/> :
+        {library ? <Suspense fallback={<Opening scene="library"/>}><Showcase preferences={()=>show(true)}/></Suspense> :
           <a className="action secondary" href="/design-system">Return to design system <Icon name="arrow"/></a>}
       </div>
       </>}

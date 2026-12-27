@@ -6,7 +6,7 @@ Phase 11 closed via PR #12 at 03f4a125a8ce87e171aff569e9560c2466cc69eb. Main CI 
 
 ## Owner acceptance
 
-The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Git publication and post-merge CI verification are pending.
+The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Phase 12 closed through PR #13 at 7121048a9077ba7c2d9663389cdcc4e540807193. Main CI 52112002572 passed. The Phase 13 baseline was clean.
 
 All seven experiences were refined while preserving the approved Hybrid identity of 60% Cinematic, 30% Observatory and 10% Navigator. The review includes 17 matched before/after screenshot pairs. No new dependencies. Total expenditure was PHP 0. The ten walkthrough steps below group the review activities.
 

@@ -76,7 +76,7 @@ function Overview({quiet}:{quiet:boolean}){
   return <div className="solar wrap">
     <div className="solar-heading">
       <div><h2 className="mono eyebrow">Explore</h2><h3>Solar system</h3></div>
-      <p className="mono">{failed?'Static view':!ready?'Preparing scene':play?'In motion':'Paused'} · Compressed scale</p>
+      <p className="mono">{failed?'Static view':!ready?'Loading':play?'In motion':'Paused'} · Compressed scale</p>
     </div>
     <div className="observatory">
       <div className="orbit-view" role="group" aria-label="Solar system camera" tabIndex={live?0:-1}
@@ -110,7 +110,7 @@ function Overview({quiet}:{quiet:boolean}){
             <dt>Orbit</dt><dd>{planet.days.toLocaleString('en-US')} days</dd>
           </dl>
         </div>
-        {live && <div className="row">
+        {!failed && <div className="row" style={{visibility:ready?'visible':'hidden'}}>
           <Button onClick={()=>run('focus')}><Icon name="focus"/> Focus</Button>
           <Button variant="secondary" onClick={()=>run('wide')}>Overview</Button>
         </div>}
@@ -124,7 +124,7 @@ function Overview({quiet}:{quiet:boolean}){
         <span style={{backgroundColor:p.color}} aria-hidden="true"/>{p.name}
       </button>)}
     </div>
-    {live && <div className="transport" role="group" aria-label="Simulation controls">
+    {!failed && <div style={{visibility:ready?'visible':'hidden'}} className="transport" role="group" aria-label="Simulation controls">
       <Button variant="secondary" onClick={()=>setPlay(!play)}><span aria-hidden="true">{play?'Ⅱ':'▶'}</span>{play?'Pause':'Play'}</Button>
       <label>Speed<select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>
         {speeds.map(s=><option key={s} value={s}>{s}×</option>)}

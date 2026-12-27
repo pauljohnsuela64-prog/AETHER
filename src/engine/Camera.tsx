@@ -8,14 +8,15 @@ export type Action='left'|'right'|'up'|'down'|'near'|'far'|'focus'
 export type CameraControl=RefObject<(action:Action)=>void>
 
 export function Camera({body,moving,command}:{body:Body,moving:boolean,command:CameraControl}) {
-  const {camera,gl,size}=useThree()
+  const {camera,gl,size,invalidate}=useThree()
   const flight=useRef<{from:Spherical,to:number,progress:number}|null>(null)
   const orbit=useRef<OrbitControls|null>(null)
   // OrbitControls can suppress the last sub-threshold movement of a flight.
   const publish=useCallback(()=>{
     const {x,y,z}=camera.position
     gl.domElement.dataset.pose=[x,y,z].map(n=>n.toFixed(3)).join(',')
-  },[camera,gl])
+    invalidate()
+  },[camera,gl,invalidate])
   const animate=useRef(moving)
   useLayoutEffect(()=>{
     animate.current=moving

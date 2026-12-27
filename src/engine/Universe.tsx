@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Camera, type CameraControl } from './Camera'
 import { Planet, type Lighting } from './Planet'
@@ -17,16 +17,24 @@ type Options={
   status:(value:'lost'|'ready'|'loading')=>void
 }
 
-function Monitor({report,status,tier,adjust}:Pick<Options,'report'|'status'> & {
+function Monitor({report,status,tier,adjust,moving}:Pick<Options,'report'|'status'|'moving'> & {
   tier:Tier,adjust?:(ratio:number)=>void
 }) {
-  const {gl,size}=useThree()
+  const {gl,size,invalidate}=useThree()
   const lost=useRef(false)
   const samples=useRef<number[]>([])
   const elapsed=useRef(0)
   const started=useRef(false)
   const scale=useRef(initialScale(gl.getPixelRatio()))
   const profiling=useRef(new URLSearchParams(location.search).has('profile'))
+  // Paused time must never count as a missed frame in the adaptive controller.
+  const fresh=useRef(true)
+  useLayoutEffect(()=>{
+    samples.current.length=0
+    elapsed.current=0
+    fresh.current=true
+    invalidate()
+  },[moving,invalidate])
   useEffect(()=>{
     const canvas=gl.domElement
     function stop(e:Event){
@@ -40,7 +48,9 @@ function Monitor({report,status,tier,adjust}:Pick<Options,'report'|'status'> & {
       elapsed.current=0
       started.current=false
       scale.current=initialScale(gl.getPixelRatio())
+      fresh.current=true
       status('loading')
+      invalidate()
     }
     canvas.addEventListener('webglcontextlost',stop)
     canvas.addEventListener('webglcontextrestored',recover)
@@ -48,7 +58,7 @@ function Monitor({report,status,tier,adjust}:Pick<Options,'report'|'status'> & {
       canvas.removeEventListener('webglcontextlost',stop)
       canvas.removeEventListener('webglcontextrestored',recover)
     }
-  },[gl,status])
+  },[gl,status,invalidate])
   useFrame(({scene,camera},dt)=>{
     if(lost.current || gl.getContext().isContextLost()) return
     gl.render(scene,camera)
@@ -60,10 +70,16 @@ function Monitor({report,status,tier,adjust}:Pick<Options,'report'|'status'> & {
       started.current=true
       status('ready')
     }
-    elapsed.current+=dt
-    samples.current.push(dt*1000)
-    if(elapsed.current<1) return
-    const {fps,p95}=frameStats(samples.current)
+    if(fresh.current){
+      fresh.current=false
+      if(moving)return
+    }else{
+      if(!moving)return
+      elapsed.current+=dt
+      samples.current.push(dt*1000)
+      if(elapsed.current<1) return
+    }
+    const {fps,p95}=moving?frameStats(samples.current):{fps:0,p95:0}
     const {render,memory,programs}=gl.info
     const metrics={fps,p95,tier,dpr:gl.getPixelRatio(),calls:render.calls,triangles:render.triangles,
       textures:memory.textures,geometries:memory.geometries,programs:programs?.length??0}
@@ -71,7 +87,7 @@ function Monitor({report,status,tier,adjust}:Pick<Options,'report'|'status'> & {
     report(metrics)
     samples.current.length=0
     elapsed.current=0
-    if(adjust && !document.hidden){
+    if(moving && adjust && !document.hidden){
       const cap=Math.min(devicePixelRatio,size.width<760?1.5:2)
       scale.current=govern({...scale.current,dpr:gl.getPixelRatio()},p95,size.width<760?33.3:16.7,cap)
       if(scale.current.dpr!==gl.getPixelRatio()) adjust(scale.current.dpr)
@@ -85,12 +101,12 @@ export function Universe(options:Options){
   const [automatic,adjust]=useState(1)
   const tier=quality==='Adaptive'?'High':quality
   const preset=settings[tier]
-  return <Canvas camera={{position:[2,.6,6],fov:40,near:.05,far:110}}
+  return <Canvas frameloop={moving?'always':'demand'} camera={{position:[2,.6,6],fov:40,near:.05,far:110}}
     gl={{alpha:true,antialias:true}} dpr={Math.min(devicePixelRatio,quality==='Adaptive'?automatic:preset.dpr,innerWidth<760?1.5:2)}>
     <Camera body={body} moving={moving} command={command}/>
     <Stars count={preset.stars}/>
     <Planet key={body} body={body} tier={tier} moving={moving} light={light}/>
-    <Monitor key={body+quality} report={report} status={status} tier={tier}
+    <Monitor moving={moving} key={body+quality} report={report} status={status} tier={tier}
       adjust={quality==='Adaptive'?adjust:undefined}/>
   </Canvas>
 }

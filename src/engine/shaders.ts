@@ -54,8 +54,12 @@ void main(){
     float glint=pow(max(dot(reflect(-sun,n),view),0.),46.);
     col+=power*daylight*sea*glint*vec3(.56,.67,.73);
     if(hasNight){
-      vec3 lights=texture2D(nightMap,tex).rgb;
-      col+=max(lights-vec3(.003),vec3(0.))*(1.-smoothstep(-.32,.01,mu))*vec3(2.8,2.1,1.4);
+      // Take gradients before pixels diverge, preserving mip selection at the terminator.
+      vec2 dx=dFdx(tex), dy=dFdy(tex);
+      if(mu<.01){
+        vec3 lights=textureGrad(nightMap,tex,dx,dy).rgb;
+        col+=max(lights-vec3(.003),vec3(0.))*(1.-smoothstep(-.32,.01,mu))*vec3(2.8,2.1,1.4);
+      }
     }
   }
   float rim=pow(1.-clamp(dot(n,view),0.,1.),3.);

@@ -1,10 +1,9 @@
 import {useMemo} from 'react'
 import {Color, Vector3} from 'three'
-import {settings} from './catalog'
 
 export function Stars({count}:{count:number}) {
   const [positions,colors]=useMemo(()=>{
-    const count=settings.High.stars
+    // Each tier is a prefix of the same seeded field. Allocate only that prefix.
     const point=new Vector3()
     const axis=new Vector3(0,0,1)
     const warm=new Color('#ffdfa8')
@@ -23,9 +22,9 @@ export function Stars({count}:{count:number}) {
         .multiplyScalar(.035+Math.pow(random(),5)*.9).toArray(rgb,i*3)
     }
     return [points,rgb]
-  },[])
+  },[count])
   return <points>
-    <bufferGeometry drawRange-count={count}>
+    <bufferGeometry key={count}>
       <bufferAttribute attach="attributes-position" args={[positions,3]}/>
       <bufferAttribute attach="attributes-color" args={[colors,3]}/>
     </bufferGeometry>

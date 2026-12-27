@@ -19,6 +19,7 @@
 .obs-list button:is(:hover,[aria-pressed=true]){background:var(--surface);border-radius:var(--radius)}
 .obs-list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
 .obs-list small{display:block;color:var(--muted)}
+.obs-list picture,.obs-list img{display:block}
 .obs-list img,.obs-swatch{object-fit:cover;border-radius:50%;width:46px;height:46px}
 .obs-swatch,.obs-world{background-image:radial-gradient(circle at 30% 28%,#fff6,transparent 34%,#0608148c 57%,#03050bed 76%)}
 .observatory select.obs-picker{display:none}

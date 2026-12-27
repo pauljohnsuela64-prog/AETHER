@@ -94,7 +94,7 @@ function States() {
   </div>
 }
 
-export function Showcase({preferences}:{preferences:()=>void}) {
+export default function Showcase({preferences}:{preferences:()=>void}) {
   return <Tabs label="Design system" items={[
     {name:'Components', icon:'grid', content:<Controls preferences={preferences}/>},
     {name:'Foundations', icon:'layers', content:<Foundations/>},
