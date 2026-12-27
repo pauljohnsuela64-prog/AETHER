@@ -29,7 +29,7 @@ Use Node 24 with the existing dependencies. From Git Bash in C:/AETHER run `npm 
 6. In Discover change Background stars, orbit and photograph a destination. For a black hole try Lensing off. The camera freezes the current procedural animation phase.
 7. In Create change the seed, color or rings and photograph the design. In Simulate edit or merge bodies and photograph the result. Check that body positions, trails and the tracking target are frozen without the selection ring.
 8. Enable the guides and choose Take photo. Inspect the downloaded PNG at full size. Confirm the guide lines and interface are absent and the camera still responds. Try High where supported.
-9. Open a gallery card, rename it, reload, download it, then delete it with confirmation. The label changes independently of the image. Try the phone layout, system reduced motion and keyboard navigation.
+9. Open a gallery card, rename it, reload, download it, then delete it with confirmation. Wait for “Photograph renamed.” before reloading and “Photograph deleted.” before leaving after a deletion. These messages follow the IndexedDB commit. Reloading while a write is pending can interrupt it. The label changes independently of the image. Try the phone layout, system reduced motion and keyboard navigation.
 10. With WebGL unavailable verify the static reference and existing gallery. With storage unavailable check that a successful render can still be downloaded.
 
 ## How it works and limits

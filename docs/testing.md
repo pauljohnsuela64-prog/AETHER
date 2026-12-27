@@ -102,3 +102,17 @@ ESLint, strict TypeScript, 36/36 unit tests and production build passed. Keyboar
 ## Phase 10 · Cosmic photography
 
 Keyboard-focus stabilization closed via PR #10 at d3694018ba6e647fb35e057efe7d32d8e46880be. Main CI 52069130978 passed. The first Tab readiness check is retained. Run npm run check and npm run test:e2e -- --workers=1 with BROWSER_CHANNEL=chrome. Use the photography filter for focused tests and PHOTO_EVIDENCE=1 to refresh local PNGs. Coverage includes frame sizes, matching exports with and without guides, gallery persistence, editable names, deletion, object URL revocation, simulated quota and GPU failures, failed encoding, blocked storage, fallback, touch, scene handoffs and axe scans. No benchmark flags required.
+
+## Gallery persistence · December 27, 2026
+
+The Ubuntu [push run](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52078790174) and [pull request run](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52078806209) both saw Andromeda 21×9 instead of Blue spiral after reload at the original e2e/photography.spec.ts line 86. Both ran with two workers.
+
+Playwright finishes a click while the React handler can still be awaiting IndexedDB. In src/photo/model.ts, gallery opens the database, writes the same photo ID and reads the list in one read/write transaction. It resolves on transaction completion and rejects on abort. In src/photo/Photography.tsx, save awaits that promise before updating the list and reporting success. Closing the dialog alone is ambiguous because the failure path also closes it.
+
+A temporary Chrome probe used one fixed ID and the Andromeda sample. It traced database open, write, completion and pagehide across reloads. With immediate reload, one of four attempts retained the old title. At normal speed pagehide followed the open request before open success or put. The three throttled attempts (6×, 12×, 6×) completed before pagehide. This ruled out selecting the wrong card in the reproduction and showed why slowing the CPU alone need not trigger it. With the success signal, both normal and 6× probes recorded put → complete → pagehide and restored the new title. The historical CI logs establish the symptom but contain no IndexedDB event trace.
+
+The regression test waits for each operation's success message. It verifies the saved Andromeda card after reload, Blue spiral before and after the rename reload, and the remaining count and absence of Blue spiral after the delete reload. Each reload clears the previous status. Keep the original post-reload checks. A fixed delay cannot establish that a transaction committed.
+
+With the built preview server stopped, set BROWSER_CHANNEL=chrome on Windows. Run `npm run test:e2e -- photography.spec.ts -g "clean PNGs" --repeat-each=10 --workers=1`, then `npm run test:e2e -- photography.spec.ts --workers=1` and the full suite once. These repetitions are independent runs with no retries.
+
+Local Windows Chrome, one worker · 10/10 independent gallery repetitions, 6/6 photography tests, one full regression with 49 passes, 8 optional skips and zero failures including the first Tab check. ESLint, strict TypeScript, 38/38 unit tests and production build passed. At 390 and 1440 px, initial JS was 75,879 B and homepage transfer was 147,787 B, within 100 and 150 KiB respectively.

@@ -1,5 +1,15 @@
 # AETHER progress
 
+## Gallery persistence · December 27, 2026
+
+Push 52078790174 and PR 52078806209 failed after an immediate reload interrupted Rename in the gallery test. Local tracing reproduced pagehide before IndexedDB opened for writing. The existing UI reports success after transaction completion. Only e2e/photography.spec.ts changed in code. It waits for those messages and verifies save, rename and delete across reloads. No application, timeout, retry or keyboard changes.
+
+Local Windows Chrome, one worker · 10/10 independent gallery repetitions, 6/6 photography tests, one full regression with 49 passes, 8 optional skips and zero failures including the first Tab check. ESLint, strict TypeScript, 38/38 unit tests and production build passed. At 390 and 1440 px, initial JS was 75,879 B and homepage transfer was 147,787 B, within 100 and 150 KiB respectively.
+
+Verify the gallery fix in Ubuntu push and PR CI after publication. Phase 10 remains owner-accepted pending merge and post-merge CI.
+
+[Reproduction and transaction evidence](docs/testing.md#gallery-persistence--december-27-2026)
+
 ## Phase 10 · Cosmic photography · Owner accepted 16/16
 
 The owner accepted Phase 10 on December 27, 2026 (16/16 checks). Git publication and post-merge CI are pending.
