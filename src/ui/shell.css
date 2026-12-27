@@ -22,7 +22,11 @@
 .shell nav{grid-column:2;grid-row:1;gap:clamp(20px,3.2vw,54px)}
 .shell nav a,.shell footer a{display:flex;min-height:44px;align-items:center;color:var(--muted);font-size:var(--small)}
 .shell nav a:hover,.shell footer a:hover,.shell nav a[aria-current]{color:var(--gold)}
-.shell nav a[aria-current]{box-shadow:inset 0 -2px}
+.shell nav a{position:relative}
+.shell nav a svg{display:none}
+.shell nav a:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transition:transform var(--fast) var(--ease)}
+.shell nav a:is([aria-current],:hover,:focus-visible):after{transform:scaleX(1)}
+.shell nav [aria-current]:after{box-shadow:0 0 14px #c9a77c80}
 .shell .mobile{display:none}
 .shell .utilities{grid-column:3;justify-self:end;gap:var(--xs)}
 .shell .action,.shell .icon-control,.shell .tabs button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sm);min-height:46px;min-width:46px;border-radius:var(--radius);font-size:var(--small)}
@@ -42,6 +46,8 @@
 .shell .banner .wrap{position:relative}
 .shell .eclipse{position:absolute;height:100%;top:0;right:-11%;mask-image:linear-gradient(to right,transparent,#000 25%,#000 88%,transparent)}
 .shell .intro{position:relative;padding-block:clamp(48px,5vw,84px);animation:arrive var(--enter) var(--ease)}
+/* Keep text and newly focused controls at full contrast during entry. */
+@keyframes settle{from{transform:translateY(8px)}}
 @keyframes arrive{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 .shell .eyebrow{display:flex;align-items:center;gap:var(--md);text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}
 .shell .eyebrow:before{content:'';width:36px;height:1px;background:currentColor}
@@ -64,6 +70,8 @@
 .shell dd,.shell .slider span{color:var(--blue);font-size:var(--small)}
 .shell .slider input{display:block;width:100%;height:44px;margin:0;accent-color:var(--blue)}
 .shell .ends,.shell footer{color:var(--muted)}
+.shell footer .continuation{display:flex;width:100%;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:var(--border);flex-wrap:wrap}
+.shell .continuation a:last-child{color:var(--gold);font-size:clamp(1rem,2.3vw,1.6rem)}
 .shell footer{border-top:var(--border);margin-top:48px;padding-block:var(--lg);flex-wrap:wrap}
 .shell .tip{position:relative;display:inline-flex}
 .shell [role=tooltip]{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--white);color:var(--void);box-shadow:var(--lift);font-size:var(--small);border-radius:var(--radius);padding:var(--sm) var(--md);width:max-content;max-width:150px;z-index:2}
@@ -99,7 +107,12 @@
  .shell .top .wrap{grid-template-columns:1fr auto;min-height:68px;gap:0}
  .shell .utilities{grid-column:2}
  .shell nav{grid-column:1/-1;grid-row:2;display:none;padding-bottom:var(--lg)}
- .shell nav[data-open=true]{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sm)}
+ .shell nav[data-open=true]{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sm);animation:settle var(--fast) var(--ease)}
+ .shell nav a{border:var(--border);background:var(--surface);border-radius:var(--radius);min-height:52px;padding:0 10px;gap:9px;color:var(--white)}
+ .shell nav a svg{display:block;color:var(--gold);width:18px}
+ .shell nav a:after{display:none}
+ .shell nav a[aria-current]{border-color:var(--gold);background:#29221b}
+ .shell nav a:focus-visible{outline-offset:0}
  .shell .cards{grid-template-columns:minmax(0,1fr)}
  .shell .eclipse{right:-26%}
  .shell .intro p:last-child{max-width:50%}
@@ -128,4 +141,32 @@
  .shell .eclipse{right:-202px}
  .shell .eyebrow{font-size:.625rem}
  .shell .row:not(.utilities) .action{width:100%}
+}
+
+/* Keep motion on content, leaving fixed controls and the keyboard target in place. */
+.shell[data-scene][data-contrast=false] main{
+ background:radial-gradient(ellipse 64% 330px at 72% 0,#15284199,transparent),linear-gradient(180deg,transparent,var(--void) 320px),url('/sky.svg') center top/auto 320px repeat-x
+}
+.shell main>.opening-scene,.scene-wait{display:flex;align-items:center;justify-content:center;color:var(--gold);gap:14px}
+.shell main>.opening-scene{min-height:64svh}
+.opening-scene svg{animation:turn var(--enter) var(--ease) 2}
+.shell .scene-wait{position:absolute;inset:0;pointer-events:none}
+.shell[data-scene] main>.wrap>:is(header,.solar-heading,.work-title,.deep-links,.breadcrumb),
+.shell [role=tabpanel]:not([hidden]),.shell dialog[open]{animation:settle var(--enter) var(--ease)}
+.shell[data-scene] main canvas{animation:develop var(--enter) var(--ease)}
+@keyframes develop{from{opacity:.35}}
+.shell :is(button,a,summary,select){touch-action:manipulation}
+.shell :is(.action,.icon-control,nav a):not(:disabled):active{box-shadow:inset 0 0 0 2px currentColor}
+.shell :is(.orbit-view,.view,.scope,.lab-view,.negative):focus-visible{outline-offset:-4px}
+.shell :is(.work-title,.solar-heading,.gravity header,.photo header) h3{letter-spacing:-.035em;margin:6px 0 0;line-height:1.03}
+.shell[data-contrast=false] :is(.photo aside,.gravity aside,.workshop .controls){background:linear-gradient(145deg,#162339,transparent 24rem),var(--surface)}
+.shell :is(.presets,.profiles) button[aria-pressed=true]{box-shadow:inset 0 -3px var(--gold);background:#29221b;color:#f4d5ac}
+.shell :is(.presets,.profiles) button:focus-visible{outline-offset:0}
+.shell [role=tabpanel]:focus-visible{outline-offset:2px}
+.shell .tabs button[aria-selected=true]{background:linear-gradient(transparent 50%,#c9a77c14)}
+@media(max-width:640px){
+ .shell .continuation a{gap:6px;font-size:.8rem}
+ .shell .continuation a:last-child{font-size:.9rem}
+ .shell .continuation svg{width:16px}
+ .shell .top nav a{padding-inline:8px;font-size:.82rem;gap:6px}
 }

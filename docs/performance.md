@@ -98,3 +98,7 @@ Chrome production preview at 390 × 844 and 1440 × 900 measured 75,879 B encode
 ## Phase 11 · Observatory
 
 At 390 × 844 and 1440 × 900, Chrome measured 75,980 B of initial homepage JavaScript (74.20 / 100 KiB) and 147,893 B total homepage transfer (144.43 / 150 KiB). A direct Observatory load transferred 565,249 B at both sizes with local images, no canvas and no 3D renderer. Vite still warns about the deferred 929.79 kB rendering chunk. These are cold production preview samples. Phase 13 retains physical device and GPU qualification.
+
+## Phase 12 · Immersive polish
+
+Final production Chrome at 390 × 844 and 1440 × 900 measured 76,551 B encoded initial JavaScript (74.76 / 100 KiB) and 149,623 B homepage transfer (146.12 / 150 KiB). The homepage has 3,977 B of transfer headroom. Vite still warns about the deferred 929.79 kB rendering chunk. The cold page still defers the renderer and galaxy artwork. No historical GPU benchmark matrices were repeated.

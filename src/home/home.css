@@ -8,8 +8,14 @@
 .saturn{mix-blend-mode:screen;position:absolute;left:75%;top:50%;width:min(98vw,155svh,1550px);aspect-ratio:25/16;transform:translate(-50%,-50%)}
 .saturn img,.saturn>div{position:absolute!important;inset:0;width:100%;height:100%}
 .saturn img{mask-image:radial-gradient(ellipse 50% 50%,black 73%,transparent 100%);mix-blend-mode:screen}
-.saturn:has(canvas[data-stage=ready]) img{visibility:hidden}
-.saturn>div:not(:has(canvas[data-stage=ready])){visibility:hidden}
+.saturn img,.saturn>div{transition:opacity var(--enter) var(--ease)}
+.saturn:has(canvas[data-stage=ready]) img,.saturn>div:not(:has(canvas[data-stage=ready])){opacity:0}
+.saturn:before{content:'';position:absolute;inset:7% 22%;border:1px solid #c9a77c45;border-radius:50%;mask-image:linear-gradient(125deg,#000,transparent 45%,#000);box-shadow:0 0 0 12px #7dbce80a}
+.saturn:after{content:'';position:absolute;top:22.7%;left:28.2%;width:5px;aspect-ratio:1;background:#ffe4bf;border-radius:50%;box-shadow:0 0 10px 2px #e6a864a6}
+.shell .lead{animation:settle var(--enter) var(--ease)}
+.galaxy img{animation:arrive var(--enter) var(--ease)}
+.shell .visit{display:flex;align-items:center;gap:12px;min-height:46px;width:fit-content;color:var(--blue)}
+.shell .visit:is(:hover,:focus-visible) svg{transform:translateX(5px)}
 .shell .opening,.shell .chapter{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:126px}
 .shell .opening{margin-top:calc(-1 * var(--stage));min-height:var(--stage)}
 .shell .lead{padding-bottom:1vh}
@@ -34,24 +40,35 @@
 .deep:before{inset:0 -15%}
 .galaxy{position:absolute;right:37%;width:78%;aspect-ratio:14/9;mix-blend-mode:screen;pointer-events:none}
 .galaxy img{width:100%}
-.paths,.launch{padding-block:12svh}
-.shell .paths h2{margin-bottom:60px}
-.shell .paths a{border-top:var(--border);display:grid;grid-template-columns:5% 30% 1fr auto auto;align-items:center;gap:20px;min-height:112px;color:var(--muted)}
+.launch{padding-block:12svh}
+.paths{padding-block:clamp(40px,7svh,90px)}
+.shell .paths h2{margin:16px 0 32px;font-size:clamp(3rem,6vw,6rem)}
+.paths .portal{display:grid;place-items:center;width:48px;aspect-ratio:1;border:var(--border);border-radius:50%;background:radial-gradient(#192839,#0a101b);transition:border-color var(--fast)}
+.paths .portal svg{width:24px;height:24px}
+.paths a:is(:hover,:focus-visible) .portal{border-color:var(--gold)}
+.shell .paths a:is(:hover,:focus-visible){background:linear-gradient(90deg,#c9a77c12,transparent),#101a2988}
+.paths a:is(:hover,:focus-visible) small{color:var(--white)}
+.shell .paths a{border-top:var(--border);display:grid;grid-template-columns:auto 30% 1fr auto auto;align-items:center;gap:20px;min-height:clamp(84px,10.8svh,112px);padding:10px 16px;color:var(--muted)}
 .paths a:last-child{border-bottom:var(--border)}
-.paths strong{font:500 clamp(2.2rem,4vw,4rem)/1 var(--editorial);color:var(--white)}
-.paths svg{transform:rotate(-35deg)}
-.paths a:hover svg{transform:translateX(4px)}
+.paths strong{font:500 clamp(2rem,3.7vw,4rem)/1 var(--editorial);color:var(--white)}
+.paths a>svg{transform:rotate(-35deg)}
+.paths a:is(:hover,:focus-visible)>svg{transform:translateX(4px)}
 .paths a:is(:hover,:focus-visible) strong{color:var(--gold)}
 .shell .launch{text-align:center;background:radial-gradient(ellipse closest-side,#102139,transparent)}
 .shell .launch p{margin-inline:auto;max-width:45ch}
 @media(prefers-reduced-motion:no-preference){
  html:has(.shell[data-home=true][data-reduced=false]){scroll-behavior:smooth}
+ @supports (animation-timeline:view()){
+  .shell[data-reduced=false] :is(.chapter>div:last-child,.launch h2,.paths h2){
+    animation:settle linear backwards;animation-timeline:view();animation-range:entry 0% entry 75%
+  }
+ }
 }
 @media(max-width:920px){
  .journey{margin-top:-68px}
  .shell .lead h2{font-size:8.5vw}
  .lead p:not(.mono),.chapter p:not(.mono){max-width:37vw}
- .shell .paths a{gap:12px}
+ .shell .paths a{gap:12px;padding-inline:6px}
 }
 @media(max-width:720px){
  .shell .opening{align-items:flex-start;padding:100px 0 max(45svh,300px)}
@@ -62,12 +79,18 @@
  .shell .horizon .mono{font-size:.6rem;letter-spacing:.08em;gap:6px}
  .horizon{bottom:1.5svh}
  .journey .chapter>div{background:linear-gradient(var(--void),#05070de8);box-shadow:0 0 40px 25px var(--void)}
- .shell .chapter{min-height:100svh;align-items:flex-start;padding:70px 0 max(45svh,280px)}
+ .shell .chapter{min-height:100svh;align-items:flex-start;padding:42px 0 max(45svh,280px)}
  .shell .chapter h2,.shell .paths h2,.shell .launch h2{font-size:clamp(2.7rem,12vw,5rem)}
  .galaxy{width:min(125%,66svh);right:50%;transform:translateX(50%);bottom:3%}
- .shell .paths a{grid-template-columns:auto 1fr auto auto;gap:6px 10px;padding:18px 0}
+ .shell .paths h2{margin:12px 0 24px}
+ .shell .paths a{grid-template-columns:auto 1fr auto auto;gap:4px 9px;padding:14px 0}
+ .paths .portal{grid-row:span 2;width:38px}
+ .paths .portal svg{width:20px}
+ .paths strong{font-size:clamp(1.55rem,7.6vw,2.4rem)}
+ .paths a>svg{width:16px}
+ .shell .paths a:focus-visible{outline-offset:1px}
  .paths a span:nth-child(3){grid-row:2;grid-column:2/-1;font-size:.85rem}
- .shell .paths a .mono{font-size:.65rem}
+ .shell .paths a .mono{font-size:.65rem;white-space:nowrap}
 }
 @media(max-width:720px) and (max-height:790px){
  .journey{--stage:clamp(680px,100svh,790px)}
@@ -77,3 +100,11 @@
 
 .shell .credits{font-size:.75rem;color:var(--muted);padding-bottom:24px}
 .credits a{text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:365px){
+ .shell .paths a{gap:4px 6px}
+ .paths .portal{width:30px}
+ .paths a span:nth-child(3){font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){.shell .paths a>svg{transform:none}}
+.shell[data-reduced=true] .paths a>svg{transform:none}

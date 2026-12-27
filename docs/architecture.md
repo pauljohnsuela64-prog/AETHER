@@ -76,3 +76,7 @@ The lazy Capture route receives scene snapshots through history state. It compos
 ## Phase 11 · Observatory
 
 The lazy /observatory route adapts the existing solar system, planet profile and Discover catalogs into 16 entries. The local model converts units, matches search text and separates the Earth and Sun distance origins. Shared keyboard tabs retain panel state. CSS and SVG diagrams use the same values as their text alternatives. No graphics engine or network data service is required. The aether.observations.v1 localStorage record maps catalog IDs to notes. Reads validate keys and lengths. Writes reread the list and change only the selected record. Other AETHER storage keys are untouched.
+
+## Phase 12 · Immersive polish
+
+The existing shell keeps native document links and lazy scene imports. The Photograph handoff and history traversal focus main when the pathname changes. First load and same-page fragments retain their own focus behavior. Home resolves its three story fragments after mount if the browser missed the target. Saved preferences and operating system settings control CSS timing and scene motion. Each camera keeps its existing demand-driven renderer. Planetary detail and Discover share src/engine/flight.ts for short orbital turns and distance-sensitive timing. The solar overview interpolates the moving target separately. No data format, storage migration or additional render pass.

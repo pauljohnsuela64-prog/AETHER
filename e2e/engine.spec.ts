@@ -11,7 +11,11 @@ async function counters(page:Page){
 
 const pose=(page:Page)=>page.locator('canvas').getAttribute('data-pose')
 
-test('local shaders, directional lighting, keyboard and reduced motion',async ({page})=>{
+// Identical paused draws on hardware can vary by a color level before any input.
+// Pin just the byte-exact comparison to software WebGL, keeping the real shaders.
+const visualTest=test.extend({launchOptions:{args:['--use-angle=swiftshader']}})
+
+visualTest('local shaders, directional lighting, keyboard and reduced motion',async ({page})=>{
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error') errors.push(m.text())})

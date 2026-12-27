@@ -1,8 +1,36 @@
 # AETHER progress
 
+## Phase 12 · Immersive polish · Owner-accepted
+
+The owner accepted Phase 12 on December 27, 2026. All 16/16 acceptance checks passed. Git publication and post-merge CI verification are pending.
+
+All seven experiences were refined while preserving the approved Hybrid identity of 60% Cinematic, 30% Observatory and 10% Navigator. The review includes 17 matched before/after screenshot pairs. No new dependencies. Total expenditure was PHP 0. The final run passed 57 browser tests with 8 optional skips and zero failures. The targeted engine test passed 5/5, related camera and dialog tests passed 4/4, and unit tests passed 46/46. Initial JavaScript measured 74.76 / 100 KiB and homepage transfer measured 146.12 / 150 KiB.
+
+December 27, 2026 · feat/aether-phase-12 from 03f4a12 · ₱0. No new dependencies, render loops, contexts or external services.
+
+Audited Home, Explore, Discover, Create, Simulate, Capture and Observatory. Shared scene entrances, responsive navigation, local sky treatment, clearer selections, direct story links and shorter camera turns retain the 60/30/10 Hybrid design. Fixed cold chapter navigation, keyboard focus during camera handoff, slider style leakage on Back and Space activating playback from zoom controls. Data models, gallery transactions and scientific content are unchanged.
+
+Initial validation passed ESLint, strict TypeScript, 46/46 unit tests and production build. The first Windows Chrome regression with one worker took 3.6 minutes. 55 passed, 8 optional skipped and 2 failed. The Discover reset recomputed a zero angle as a tiny negative number, yielding -0.000. Axe caught low contrast during dialog entry. The camera now wraps only turns longer than half a revolution, and the new text transitions retain full opacity. Both unchanged failures passed in the final 9/9 targeted run, which included all four Phase 12 tests, both homepage widths, keyboard focus, camera journeys and accessibility. Gallery persistence passed in the full run. See the final engine verification below. No historical GPU matrix was repeated.
+
+Final production Chrome at 390 × 844 and 1440 × 900 measured 76,551 B encoded initial JavaScript (74.76 / 100 KiB) and 149,623 B homepage transfer (146.12 / 150 KiB). The homepage has 3,977 B of transfer headroom. Vite still warns about the deferred 929.79 kB rendering chunk.
+
+The 34 screenshots cover 17 matched desktop and emulated phone views. All seven routes fit at 320 px in a separate layout check. Scroll-linked reveals depend on browser support. Unsaved source edits can still reset on scene changes. Phase 13 retains physical phones, wider GPU testing and the deferred renderer warning. Phase 14 retains manual accessibility, browser coverage, focus monitoring, early mobile export, screenshot equality and Node 20 investigations.
+
+[Owner preview, audit and screenshot pairs](docs/polish.md)
+
+### Engine screenshot verification · December 27, 2026
+
+The equality failure was caused by treating hardware WebGL output as byte-stable. It reproduced with no camera input. On this Windows Chrome host, ANGLE used Direct3D 11 on an NVIDIA RTX 4060 Laptop GPU. The paused Earth crop sometimes changed by a single blue level even with identical shader inputs. A longer wait for camera focus or another screenshot timeout would not establish equality.
+
+Only the exact screenshot test in e2e/engine.spec.ts now uses SwiftShader. All assertions are unchanged. The application and other browser tests keep their normal renderers. Hardware-specific rounding remains possible. Software rendering cannot establish hardware fidelity.
+
+Final local verification on December 27, 2026 passed ESLint, strict TypeScript, 46/46 unit tests and the production build. The exact engine test passed 5/5 independent repetitions in 56.7 seconds. Related Discover, Earth, solar camera and keyboard/dialog contrast tests passed 4/4 in 28.6 seconds. One complete Chrome regression with one worker and zero retries recorded 57 passed, 8 optional skips and 0 failures in 3.6 minutes, including the first Tab and gallery persistence checks.
+
+[Pixel evidence and test scope](docs/testing.md#phase-12--engine-screenshot-equality)
+
 ## Phase 11 · Observatory · Owner-accepted
 
-The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Git publication and post-merge CI verification are pending.
+The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Phase 11 closed via PR #12 at 03f4a125a8ce87e171aff569e9560c2466cc69eb. Main CI 52088706791 passed.
 
 December 27, 2026 · feat/aether-phase-11 from 1e4cb56 · ₱0. No new dependencies or external runtime services.
 

@@ -1,6 +1,6 @@
-import {useEffect,useLayoutEffect,useMemo,useRef,type RefObject} from 'react'
+import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,type RefObject} from 'react'
 import {Canvas,useFrame,useThree} from '@react-three/fiber'
-import {Group,Spherical,Vector3} from 'three'
+import {Group,MathUtils,Spherical,Vector3} from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {Stars} from '../engine/Stars'
 import {settings,type Tier} from '../engine/catalog'
@@ -12,7 +12,7 @@ type Props={
   pick:(index:number)=>void,ready:()=>void,lost:()=>void
   names:RefObject<HTMLDivElement|null>,command:RefObject<(action:Action,index:number)=>void>
 }
-type Flight={from:Vector3,origin:Vector3,offset:Vector3,time:number}
+type Flight={from:Vector3,origin:Vector3,offset:Vector3,time:number,lift:number}
 
 function Track({radius,selected}:{radius:number,selected:boolean}){
   const points=useMemo(()=>{
@@ -39,6 +39,11 @@ function System(props:Props){
   const flight=useRef<Flight|null>(null)
   const follow=useRef(-1)
   const days=useRef(0)
+  // Keep the current pivot if a gesture interrupts the approach.
+  const stop=useCallback(()=>{
+    if(flight.current)follow.current=-1
+    flight.current=null
+  },[])
   const {stars,segments}=settings[tier]
   const distance=Math.max(25.5,36*size.height/size.width)
   useLayoutEffect(()=>{
@@ -47,7 +52,6 @@ function System(props:Props){
     controls.enablePan=false
     controls.maxDistance=Math.max(65,distance*1.6)
     const redraw=()=>invalidate()
-    const stop=()=>{flight.current=null}
     controls.addEventListener('change',redraw)
     controls.addEventListener('start',stop)
     const lost=props.lost
@@ -58,7 +62,7 @@ function System(props:Props){
       gl.domElement.removeEventListener('webglcontextlost',lost)
       controls.dispose()
     }
-  },[gl,camera,invalidate,distance,props.lost])
+  },[gl,camera,invalidate,distance,props.lost,stop])
 
   useLayoutEffect(()=>{
     const controls=orbit.current!
@@ -70,13 +74,17 @@ function System(props:Props){
         controls.minDistance=close?p.radius*2.2:2.6
         if(action==='reset')days.current=0
         const radius=close?p.radius*(index===5?10:6)*Math.max(1,size.height/size.width):distance
+        const offset=new Vector3().setFromSphericalCoords(radius,close?1.19:distance>28?.97:1.12,0)
+        const end=offset.clone()
+        if(close)end.add(groups.current[index].position)
+        const travel=camera.position.distanceTo(end)
         flight.current={
-          from:camera.position.clone(),origin:controls.target.clone(),
-          offset:new Vector3().setFromSphericalCoords(radius,close?1.19:distance>28?.97:1.12,0),
-          time:quiet||action==='reset'?1:0,
+          from:camera.position.clone(),origin:controls.target.clone(),offset,
+          lift:Math.min(1.5,travel*.07),
+          time:quiet||action==='reset'||travel<.001?1:0,
         }
       }else{
-        flight.current=null
+        stop()
         const polar=new Spherical().setFromVector3(camera.position.clone().sub(controls.target))
         if(action==='left')polar.theta-=.16
         if(action==='right')polar.theta+=.16
@@ -89,7 +97,7 @@ function System(props:Props){
       }
       invalidate()
     }
-  },[command,camera,quiet,distance,size.height,size.width,invalidate,props.lost])
+  },[command,camera,quiet,distance,size.height,size.width,invalidate,props.lost,stop])
   useEffect(()=>{
     command.current('wide',0)
     if(flight.current)flight.current.time=1
@@ -110,10 +118,10 @@ function System(props:Props){
     const f=flight.current
     if(f){
       f.time=quiet?1:Math.min(1,f.time+delta/1.15)
-      const t=f.time*f.time*(3-2*f.time)
+      const t=MathUtils.smootherstep(f.time,0,1)
       controls.target.lerpVectors(f.origin,target,t)
       camera.position.lerpVectors(f.from,f.offset.clone().add(target),t)
-      camera.position.y+=Math.sin(Math.PI*t)*1.5
+      camera.position.y+=Math.sin(Math.PI*t)*f.lift
       if(t===1)flight.current=null
     }else if(follow.current>=0){
       camera.position.add(target).sub(controls.target)

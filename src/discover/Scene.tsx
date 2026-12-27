@@ -1,7 +1,8 @@
 import {useLayoutEffect,useMemo,useRef,type RefObject} from 'react'
 import {Canvas,useFrame,useThree} from '@react-three/fiber'
-import {Group,MathUtils,ShaderMaterial,Spherical} from 'three'
+import {Group,ShaderMaterial,Spherical} from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {startFlight,advanceFlight,type Flight} from '../engine/flight'
 import {Stars} from '../engine/Stars'
 import {settings} from '../engine/catalog'
 import type {Destination} from './catalog'
@@ -12,7 +13,6 @@ type Props={
   entry:Destination,quiet:boolean,playing:boolean,stars:boolean,lens:boolean
   command:RefObject<(action:string)=>void>,lost:()=>void,loaded:()=>void
 }
-type Flight={from:Spherical,to:Spherical,t:number}
 
 function Telescope({entry,playing,quiet,stars,lens,command,lost}:Props){
   const {camera,gl,size,invalidate}=useThree()
@@ -46,7 +46,7 @@ function Telescope({entry,playing,quiet,stars,lens,command,lost}:Props){
       hole?(entry.slug==='m87'?1.22:1.41):Math.PI/2
     const home=new Spherical((hole?5.15:5.7)*fit,angle,0)
     function fly(to:Spherical){
-      flight.current={from:new Spherical().setFromVector3(camera.position),to,t:0}
+      flight.current=startFlight(camera.position,to)
       invalidate()
     }
     camera.position.setFromSphericalCoords(home.radius*1.6,angle+.12,-.75)
@@ -82,13 +82,8 @@ function Telescope({entry,playing,quiet,stars,lens,command,lost}:Props){
     const step=Math.min(.08,dt)
     const move=flight.current
     if(move){
-      move.t=quiet?1:Math.min(1,move.t+step/1.6)
-      const k=MathUtils.smootherstep(move.t,0,1)
-      const {from,to}=move
-      camera.position.setFromSphericalCoords(MathUtils.lerp(from.radius,to.radius,k),
-        MathUtils.lerp(from.phi,to.phi,k),MathUtils.lerp(from.theta,to.theta,k))
+      if(advanceFlight(move,camera.position,dt,quiet))flight.current=null
       controls.current!.update()
-      if(move.t===1)flight.current=null
     }
     if(material.current){
       const active=material.current.uniforms

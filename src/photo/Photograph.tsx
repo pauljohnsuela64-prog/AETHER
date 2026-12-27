@@ -1,5 +1,5 @@
 import type {Subject} from './model'
-import {Button} from '../ui/components'
+import {Button,Icon} from '../ui/components'
 
 export function Photograph({subject}:{subject:Subject}){
   return <Button variant="secondary" onClick={()=>{
@@ -10,5 +10,5 @@ export function Photograph({subject}:{subject:Subject}){
     history.pushState({shot},'', '/capture')
     window.dispatchEvent(new PopStateEvent('popstate'))
     window.scrollTo(0,0)
-  }}>Photograph</Button>
+  }}><Icon name="Capture"/>Photograph</Button>
 }

@@ -2,7 +2,7 @@
 
 Phase 11 · Owner-accepted · December 27, 2026 · feat/aether-phase-11 · ₱0
 
-The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Git publication and post-merge CI verification are pending.
+The owner accepted Phase 11 on December 27, 2026. All 16/16 original checks passed, plus a separate check confirming that browser-local saved observations persist across reloads. Phase 11 closed via PR #12 at 03f4a125a8ce87e171aff569e9560c2466cc69eb. Main CI 52088706791 passed.
 
 Observatory includes 16 celestial objects, 24 logarithmic scale reference lengths, 8 cosmic timeline milestones and 17 glossary terms.
 

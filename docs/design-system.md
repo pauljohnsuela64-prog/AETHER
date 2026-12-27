@@ -87,3 +87,7 @@ Vite reports decimal kB. Initial JS grew by 4.39 kB and stays below 100 KiB. The
 ## Verification limits
 
 Ten unit checks and thirteen default browser checks passed. Five study round trips passed separately. The long Phase 01 profiling job was deliberately excluded to preserve its matched captures. Seven axe scans covered two screen sizes for Components, Foundations, States, the sample dialog, the preferences dialog and an experience placeholder. No violations were reported by the selected WCAG A and AA rules through 2.2. Automated checks do not establish full WCAG conformance. Screen reader use, real phone input, browser zoom and other browsers still require review. Physical smartphone performance, manual accessibility testing and cross-browser verification remain open. Phase 02 was merged through PR #2 at b794562. Post-merge CI run 51578875316 passed.
+
+## Phase 12 · Motion and controls
+
+Keep the approved 60% Cinematic, 30% Observatory, 10% Navigator balance. Use the existing 160 ms token for control feedback and 420 ms for a single entrance. The local sky, fine orbital line and gradient washes sit behind content. Preserve readable labels, visible outlines and pressed states without requiring movement. Scene headers and tab panels settle over 8 px. The homepage supports scroll-linked chapter reveals where available. Reduced motion sets the timing tokens to zero and bypasses scroll-driven movement. High contrast omits the new scene background wash. See [owner walkthrough](polish.md).

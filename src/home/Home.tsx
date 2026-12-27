@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Icon } from '../ui/components'
+import { Icon, routes } from '../ui/components'
 
 const Orbit=lazy(()=>import('./Orbit'))
 class StaticFallback extends Component<{children:ReactNode},{failed:boolean}> {
@@ -21,9 +21,10 @@ function Saturn({reduced}:{reduced:boolean}){
   const [active,activate]=useState(false)
   useEffect(()=>{
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
-    const update=()=>activate(!reduced && !motion.matches && window.scrollY>0)
+    const inJourney=()=>window.scrollY>0 && window.scrollY<2*Math.max(innerHeight,680)
+    const update=()=>activate(!reduced && !motion.matches && inJourney())
     update()
-    const start=()=>{if(window.scrollY>0 && !motion.matches && !reduced) activate(true)}
+    const start=()=>{if(inJourney() && !motion.matches && !reduced) activate(true)}
     motion.addEventListener('change',update)
     window.addEventListener('scroll',start)
     return ()=>{
@@ -57,7 +58,14 @@ function Galaxy(){
   </div>
 }
 
-export function Home({reduced,routes}:{reduced:boolean,routes:string[]}){
+export function Home({reduced}:{reduced:boolean}){
+  useEffect(()=>{
+    // A cold document can resolve its fragment before the React sections exist.
+    if(!['#paths','#solar','#deep'].includes(location.hash)||scrollY||document.activeElement!==document.body)return
+    const section=document.getElementById(location.hash.slice(1))
+    section?.scrollIntoView({behavior:'instant'})
+    section?.focus({preventScroll:true})
+  },[])
   return <>
     <div className="journey">
       <Saturn reduced={reduced}/>
@@ -79,6 +87,7 @@ export function Home({reduced,routes}:{reduced:boolean,routes:string[]}){
           <h2>Saturn</h2>
           <p>From here, the rings look solid. Get closer and they break into billions of pieces of ice and rock.</p>
           <dl><dt>Order from the Sun</dt><dd>6th planet</dd><dt>One orbit</dt><dd>≈ 29.4 Earth years</dd></dl>
+          <a className="visit" href="/explore/saturn">Visit Saturn <Icon name="arrow"/></a>
           <a className="onward" href="#deep">Beyond the Milky Way <Icon name="arrow"/></a>
         </div>
       </section>
@@ -90,6 +99,7 @@ export function Home({reduced,routes}:{reduced:boolean,routes:string[]}){
         <h2>Andromeda</h2>
         <p>The light reaching us from this spiral galaxy began its journey about 2.5 million years ago.</p>
         <dl><dt>Catalogue</dt><dd>Messier 31</dd><dt>Distance</dt><dd>≈ 2.5 million light-years</dd></dl>
+        <a className="visit" href="/discover/andromeda">Visit Andromeda <Icon name="arrow"/></a>
         <a className="onward" href="#paths">Find your path <Icon name="arrow"/></a>
       </div>
     </section>
@@ -97,7 +107,7 @@ export function Home({reduced,routes}:{reduced:boolean,routes:string[]}){
       <p className="mono eyebrow">03 &nbsp; Experiences</p>
       <h2>Choose your path.</h2>
       {routes.map((name,i)=><a key={name} href={'/'+name.toLowerCase()}>
-        <span className="mono">0{i+1}</span><strong>{name}</strong><span>{descriptions[i]}</span>
+        <span className="portal"><Icon name={name}/></span><strong>{name}</strong><span>{descriptions[i]}</span>
         <small className="mono">Open now</small><Icon name="arrow"/>
       </a>)}
     </section>

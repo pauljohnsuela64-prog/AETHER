@@ -2,7 +2,6 @@
 .shell .solar h3{margin:0}
 .solar-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:24px 0 18px}
 .solar-heading h3,.readout h3{font:500 clamp(2.6rem,4.1vw,4.7rem)/1 var(--editorial);letter-spacing:-.04em}
-.solar-heading h3{padding-top:7px}
 .solar-heading p{padding-bottom:5px;color:var(--muted)}
 .solar-heading p:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:10px}
 .observatory{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,23vw,340px);align-items:center;background:radial-gradient(ellipse 52% 100% at 38% 50%,#0f1d31,transparent),#060a12;border:var(--rim);border-radius:16px 16px 0 0}
@@ -78,4 +77,16 @@
  .transport label{justify-content:center}
  .transport label:last-child{grid-column:1/-1}
  .transport select{padding:0 6px}
+}
+
+.readout h3{animation:settle var(--enter) var(--ease)}
+.planet-strip button[aria-pressed=true] span{outline:1px solid var(--gold);outline-offset:4px}
+.solar:not(.detail) .readout>button.action{width:100%;margin-top:8px}
+@media(max-width:850px){
+ .solar:not(.detail) .readout>:is(a,button).action{flex:1 1 42%;margin:0;white-space:nowrap}
+ .solar:not(.detail) .readout>div:first-child{flex-basis:52%}
+}
+@media(max-width:390px){
+ .solar:not(.detail) .readout>a.action svg{display:none}
+ .solar:not(.detail) .readout>.action{font-size:.8rem}
 }

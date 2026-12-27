@@ -45,7 +45,7 @@ export default function Workshop({reduced}:{reduced:boolean}){
   }
   return <div className="wrap workshop">
     <div className="line work-title">
-      <div><h2 className="mono">Create</h2><h3>Planet workshop</h3></div>
+      <div><h2 className="mono eyebrow">Create</h2><h3>Planet workshop</h3></div>
       <Button onClick={()=>open(true)}><Icon name="bookmark"/>Save & library</Button>
     </div>
     <div className="work-grid">
@@ -66,7 +66,7 @@ export default function Workshop({reduced}:{reduced:boolean}){
               style={{backgroundColor:planet.color,boxShadow:'0 0 46px '+planet.color+'55',
                 backgroundImage:gas?'radial-gradient(circle at 30% 30%,transparent 15%,#020411 77%),repeating-linear-gradient(#fff5,transparent 9%,#35192788 14%)':undefined}}/>}
           </div>
-          <div className="scope mono">{failed?'Static illustration':live?planet.type+' / '+planet.seed:'Preparing 3D…'}</div>
+          <div className="scope mono" role="status">{failed?'Static illustration':live?planet.type+' / '+planet.seed:'Preparing 3D…'}</div>
           {live&&<div className="row tools">
             <IconButton label="Zoom out" icon="minus" onClick={()=>command.current('-')}/>
             <IconButton label="Zoom in" icon="plus" onClick={()=>command.current('+')}/>
