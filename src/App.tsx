@@ -7,6 +7,7 @@ import './ui/tokens.css'
 import './home/home.css'
 import './ui/shell.css'
 
+const Gravity = lazy(()=>import('./gravity/Gravity'))
 const Workshop = lazy(()=>import('./workshop/Workshop'))
 const Discover = lazy(()=>import('./discover/Discover'))
 const Explore = lazy(()=>import('./solar/Explore'))
@@ -69,7 +70,8 @@ export function App({path='/'}:{path?:string}) {
       </div>
     </header>
     <main id="content" tabIndex={-1}>
-      {home ? <Home reduced={reduced} routes={routes}/> : current==='Create' ?
+      {home ? <Home reduced={reduced} routes={routes}/> : current==='Simulate' ?
+        <Suspense fallback={<p role="status">Opening laboratory…</p>}><Gravity reduced={reduced}/></Suspense> : current==='Create' ?
         <Suspense fallback={<p role="status">Opening workshop…</p>}><Workshop reduced={reduced}/></Suspense> : current==='Explore' ?
         <Suspense fallback={<p role="status">Opening solar system…</p>}><Explore reduced={reduced}/></Suspense> : current==='Discover' ?
         <Suspense fallback={<p role="status">Opening deep space…</p>}><Discover path={path} reduced={reduced}/></Suspense> : <>

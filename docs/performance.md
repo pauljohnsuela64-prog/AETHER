@@ -86,3 +86,7 @@ Cold local Chrome preview at 390 × 844 and 1440 × 900 measured 75,559 bytes of
 ## Phase 08 · Planet workshop
 
 Cold Chrome at 390 × 844 and 1440 × 900 measured 75,633 B initial homepage JavaScript and 147,541 B total transfer, within the 100 KiB and 150 KiB limits. Create transferred 394,425 B at each size with one canvas and a 1.35 pixel ratio cap. No historical GPU matrices repeated. Phase 13 retains physical device and GPU qualification and the deferred 929.69 kB renderer warning.
+
+## Phase 09 · Gravity laboratory
+
+Cold local Chrome at 390 × 844 and 1440 × 900 measured 75,693 B encoded initial homepage JavaScript and 147,601 B total transfer, within 100 KiB and 150 KiB. Simulate transferred 394,365 B at both widths with one canvas. These are sampled transfer checks. No GPU matrix was repeated. The deferred 929.73 kB renderer still triggers a Vite warning. Physical phones and broader GPU qualification remain Phase 13 work.

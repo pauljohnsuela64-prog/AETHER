@@ -72,3 +72,7 @@ Phase 14 follow-up · The owner reported a GitHub Actions Node.js 20 deprecation
 Run npm run check, then npm run test:e2e -- --workers=1 with BROWSER_CHANNEL=chrome. For focused evidence set WORKSHOP_EVIDENCE=1 and pass workshop as a test filter after the double dash. The suite checks a single canvas, paused edits and reset, rotation, rings, keyboard orbit, touch zoom, persistence, file round trips, blocked storage, no WebGL, transfer size and axe. No historical benchmark flags required.
 
 Phase 14 follow-up · The owner reported another intermittent keyboard-focus failure in Phase 07 CI. The unchanged rerun passed. The cause remains open. Capture the active element, navigation timing and focus sequence on recurrence. Retain the existing screenshot-equality and GitHub Actions Node.js 20 follow-ups.
+
+## Phase 09 · Gravity laboratory
+
+Use Node 24 and run `npm run check`. With BROWSER_CHANNEL=chrome run `npm run test:e2e -- --workers=1`. Set GRAVITY_EVIDENCE=1 to refresh the six desktop and two phone captures. To isolate the laboratory, pass gravity as the Playwright filter. The unit suite compares 30 and 60 Hz schedules, binary radius and energy, momentum, impact mass and invalid edits. [Numerical tolerances and owner checks](gravity.md) apply to the named presets only.

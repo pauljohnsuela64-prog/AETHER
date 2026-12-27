@@ -52,3 +52,7 @@ All eight public/discover JPEGs are original 840 × 560 Chrome captures of the p
 ## Phase 08 · Create
 
 Original AETHER work, December 26, 2026 · src/workshop/shaders.ts, CSS fallback and docs/workshop screenshots. The procedural color, noise, atmosphere and ring patterns use local math and the existing star field. No external texture, source URL, third-party shader or additional credit. Existing shell font terms remain in force. The owner accepted Phase 08 on December 26, 2026.
+
+## Phase 09 · Gravity laboratory
+
+The gravity scene uses local sphere geometry, procedural glow, the engine star field and computed line paths. The screenshots in docs/gravity are local Chrome captures. No new external assets or licenses.

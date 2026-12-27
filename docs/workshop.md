@@ -1,6 +1,6 @@
 # AETHER · Planet workshop
 
-The owner accepted Phase 08 on December 26, 2026 (15/15 original checks). Git publication and post-merge CI are pending. Branch feat/aether-phase-08 · ₱0 · No new dependencies.
+The owner accepted Phase 08 on December 26, 2026 (15/15 original checks). Phase 08 closed via PR #8 at bcfd0c5d4b7c4d898eee8c03f0557a2a70d4563c. Main CI 51944154596 passed per owner. Branch feat/aether-phase-08 · ₱0 · No new dependencies.
 
 Create supports six deterministic procedural presets, live customization, gas giant band controls without a solid surface, a local planet library and validated JSON import/export. The responsive editor supports keyboard, touch, reduced motion and a static fallback.
 

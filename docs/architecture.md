@@ -64,3 +64,7 @@ Field creates typed arrays once per galaxy or cluster. The GPU reuses the same p
 App loads the editor only on /create. A second lazy import opens one demand-driven canvas with the engine star field, OrbitControls and the existing error boundary. When idle, input requests the next frame. An integer seed selects a repeatable offset in a three-dimensional noise field. Sampling the sphere in object coordinates keeps features attached as the planet turns. The slider values are uniforms, small shader inputs that change without rebuilding meshes, textures or programs. Gas giants use latitude bands.
 
 Small versioned JSON snapshots fit localStorage without storing pixels. Only explicit library operations write the list. Malformed records block overwrites. The editor and file export remain usable if storage is denied. No new packages, workers or services.
+
+## Phase 09 · Gravity laboratory
+
+App lazy-loads Gravity for /simulate. The independent model.ts uses double-precision numbers for the solver. At 16 bodies a force pass has at most 120 pairs, so it runs locally without a worker. Scene drives fixed steps from elapsed time, updates meshes and uses the engine Stars, OrbitControls and one demand-driven Fiber canvas capped at DPR 1.35. The solar error boundary switches to a manual projection. No persistence. See [equations and limits](gravity.md).
