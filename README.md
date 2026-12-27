@@ -1,6 +1,6 @@
 # AETHER
 
-An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Choose Visit on any planet to open its [planetary view](docs/planets.md). [Discover](docs/discover.md) opens eight deep-space destinations at /discover. [Create](docs/workshop.md) opens the planet workshop at /create. Simulate and Capture are planned in [the roadmap](ROADMAP.md).
+An interactive universe for curious visitors, learners and creators. The [cinematic homepage](docs/home.md) opens at /. [Explore](docs/solar.md) opens the interactive solar system at /explore. Choose Visit on any planet to open its [planetary view](docs/planets.md). [Discover](docs/discover.md) opens eight deep-space destinations at /discover. [Create](docs/workshop.md) opens the planet workshop at /create. [Simulate](docs/gravity.md) opens the gravity laboratory at /simulate. Capture is planned in [the roadmap](ROADMAP.md).
 
 ## Local development
 
@@ -22,7 +22,7 @@ Use the comparison link at / or visit /experiments/a, /experiments/b or /experim
 
 ## Phase 02 · Design system and application shell
 
-Open /design-system to try the interactive library. Explore opens the solar system. The other four experiences remain labeled placeholders. The archive opens the three original studies. See [design tokens, components, screenshots and measurements](docs/design-system.md) and [owner checks](docs/acceptance.md).
+Open /design-system to try the interactive library. Explore opens the solar system. Discover, Create and Simulate are available. Capture remains a placeholder. The archive opens the three original studies. See [design tokens, components, screenshots and measurements](docs/design-system.md) and [owner checks](docs/acceptance.md).
 
 ## Phase 03 · Universe rendering engine
 

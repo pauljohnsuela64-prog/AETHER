@@ -106,6 +106,11 @@ test('navigate all placeholders with system reduced motion and blocked storage',
   for (const name of ['Discover','Create','Simulate','Capture']) {
     await page.getByRole('link',{name,exact:true}).click()
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible()
+    if(name==='Simulate'){
+      await expect(page.getByText('Gravity laboratory')).toBeVisible()
+      await audit(page)
+      continue
+    }
     if(name==='Create'){
       await expect(page.getByText('Planet workshop')).toBeVisible()
       await audit(page)

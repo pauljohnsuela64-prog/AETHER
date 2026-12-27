@@ -1,5 +1,21 @@
 # AETHER progress
 
+## Phase 09 · Gravity laboratory · Owner accepted 16/16
+
+The owner accepted Phase 09 on December 27, 2026 (16/16 original checks). Git publication and post-merge CI are pending.
+
+feat/aether-phase-09 from bcfd0c5. Six interactive presets use softened Newtonian N-body gravity and fixed-step velocity Verlet integration (1/512 T). The laboratory supports celestial body editing, collision merging, orbital trails, scientific telemetry, camera tracking, playback controls, responsive layouts, keyboard and touch access, reduced motion and a static fallback. No new dependencies. Total expenditure was ₱0.
+
+The educational model caps systems at 16 bodies. Softening weakens close-range gravity. Extreme velocities can skip collisions between steps. Mergers conserve mass and linear momentum but change mechanical energy.
+
+ESLint, strict TypeScript, 36/36 unit tests and production build passed. Full Chrome regression with one worker took 2.4 minutes. 43 passed, 8 opt-in skipped, 0 failed. All three gravity tests passed including axe scans for desktop, mobile and WebGL fallback. A subsequent focused phone test also verified drag and pinch. Maximum sampled relative binary energy drift was reported as 3.63 × 10⁻¹² over 128 T, below the 10⁻⁷ tolerance. The first binary radius test caught an initial speed that ignored softening. Correcting that speed passed the original tolerance.
+
+Cold local Chrome at 390 × 844 and 1440 × 900 measured 75,693 B initial JavaScript (73.92 / 100 KiB) and 147,601 B homepage transfer (144.14 / 150 KiB). Simulate transferred 394,365 B at both widths with one canvas. These are sampled transfer checks. No GPU matrix was repeated. The deferred 929.73 kB renderer still triggers a Vite warning. Physical phones and broader GPU qualification remain Phase 13 work.
+
+Manual screen-reader testing and physical phones remain unverified. Keep Phase 03 performance policy and evidence. Phase 14 retains intermittent keyboard focus, screenshot equality and GitHub Actions Node.js 20 follow-ups. On focus failure capture the active element, navigation timing and focus sequence.
+
+[Owner preview and screenshots](docs/gravity.md) · Git publication and post-merge CI pending.
+
 ## Phase 08 · Planet workshop · Owner accepted 15/15 · December 26, 2026
 
 feat/aether-phase-08 from 8684fb5 · ₱0 · Local changes only. Create supports six deterministic procedural presets, live customization, gas giant band controls without a solid surface, a local planet library and validated JSON import/export. The responsive editor supports keyboard, touch, reduced motion and a static fallback. One lazy canvas supports orbit, zoom, lighting and spin. Rendering is artistic, saves are browser-local and the static fallback is simplified. No new dependencies, simulation or photography.
@@ -10,7 +26,7 @@ Cold Chrome at 390 × 844 and 1440 × 900 measured 75,633 B initial homepage Jav
 
 Phase 14 follow-up · The owner reported another intermittent keyboard-focus failure in Phase 07 CI. The unchanged rerun passed. The cause remains open. Capture the active element, navigation timing and focus sequence on recurrence. Retain the existing screenshot-equality and GitHub Actions Node.js 20 follow-ups.
 
-Git publication and post-merge CI are pending. Record the merge and CI result when confirmed. Phase 09 remains out of scope.
+Phase 08 closed via PR #8 at bcfd0c5d4b7c4d898eee8c03f0557a2a70d4563c. Main CI 51944154596 passed per owner.
 
 ## Phase 07 · Deep space · Owner accepted · December 26, 2026
 
