@@ -1,8 +1,20 @@
 # AETHER progress
 
+## Phase 14 · Quality assurance · Owner-accepted
+
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Git publication, a successful hosted CI run and confirmation that the Node.js 20 deprecation warning is gone remain pending.
+
+Phase 14 on feat/aether-phase-14 from e734866 corrected SEO metadata and production license notices. GitHub Actions checkout and setup-node moved to Node.js 24-compatible v6. QA found no confirmed release-blocking application defects. Zero new dependencies. Total expenditure was PHP 0.
+
+ESLint, strict TypeScript, 46/46 unit tests and the production build passed. The dependency audit found zero known vulnerabilities. Chromium passed 62 tests in 3.4 minutes with 8 optional skips, zero failures and zero retries. Firefox and WebKit smoke tests covered all seven experiences. Sixteen automated accessibility scans reported zero violations. Initial JavaScript measured 63.26 KiB (64,778 B) and homepage transfer measured 134.79 KiB (138,030 B).
+
+WebKit skipped links on first Tab even on a control page. Three rapid emulated exports persisted, but the historical intermittent mobile export failure remains unexplained. Physical smartphone qualification, actual Safari behavior, manual screen-reader testing and field Core Web Vitals remain unverified. No full WCAG conformance or additional hardware qualification is claimed. Retain Phase 13 performance trade-offs and Phase 15 production delivery checks.
+
+[QA report, browser matrix and defect register](docs/qa.md)
+
 ## Phase 13 · Optimization · Owner-accepted
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. Git publication and post-merge CI verification are pending.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. PR #14 merged at e734866. Main CI 52144648627 passed.
 
 Implementation on December 27, 2026 · `feat/aether-phase-13` from `7121048`. No new dependencies. Total expenditure was PHP 0.
 
