@@ -1,0 +1,18 @@
+AETHER · production credits
+
+Earth, Mars and Saturn maps by Solar System Scope / INOVE
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Maps are projected, lit and composited with atmospheric effects. The Saturn
+poster and social image adapt the Saturn texture with rings and framing.
+Retain the credit and links when sharing derivative imagery.
+
+Local fonts under SIL Open Font License 1.1
+/fonts/manrope/LICENSE.txt
+/fonts/cormorant-garamond/LICENSE.txt
+/fonts/ibm-plex-mono/LICENSE.txt
+
+Software notices
+/THIRD-PARTY-LICENSES.md
+/FIBER-LICENSE.txt

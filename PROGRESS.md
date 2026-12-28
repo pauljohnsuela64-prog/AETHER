@@ -1,8 +1,26 @@
 # AETHER progress
 
+## Phase 15 · v1.0.0 hosted candidate · Owner-accepted
+
+December 28, 2026 · feat/aether-phase-15 from ae6647d. Prepared Vite static entries, Vercel configuration, security headers, 23 canonical routes, production-only sitemap, social card and distribution notices. No dependencies added. PHP 0 spent.
+
+Lint, strict TypeScript, 48/48 unit tests, production build and npm audit passed. One Chrome run passed 62 tests in 3.4 minutes with 8 optional skips and no failures or retries. Local cold loads measured 64,778 B JS and 137,926 B total. Gzip measured 75,337 B JS and 148,485 B calculated total. Prior QA and performance limitations remain.
+
+The owner approved all eight candidate and hosting checks on December 28, 2026, including personal non-commercial use and asset rights. Vercel requires production for the first deployment. The owner separately authorized that initial deployment with indexing disabled. The owner accepted the controlled candidate at [aether-three-flame.vercel.app](https://aether-three-flame.vercel.app). Deployment dpl_D8DN3De3VfBnPEhV6bLQ39mRJZeW is READY on Hobby. Cost PHP 0. No official release, Git publication or tag.
+
+Direct loads, refreshes, Workshop, gallery, observations, WebGL and static fallback passed. The live candidate remains noindex until replaced. First-deployment recovery requires authorization to pause the project or deploy a correction. No prior deployment is available for rollback.
+
+On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Git publication, final production deployment and official v1.0.0 release remain pending.
+
+All seven experiences and 23/23 canonical routes passed. Nine hosted accessibility scans reported zero violations. PNG export measured 1080 × 1920. All 109 recorded source input hashes matched the verified candidate based on ae6647d plus working-tree changes. The manifest predates the indexing edits. Hosted initial JS and homepage sizes were 75.36 and 147.39 KiB with Brotli, and 74.27 and 145.80 KiB with gzip (homepage calculated). Mandatory budgets passed with just 2,677 B of homepage headroom under Brotli. PHP 0 spent. Zero new dependencies.
+
+Local final configuration passed npm run check (lint, strict types, 50/50 tests and build), 4/4 targeted SEO tests and a production build for https://aether-three-flame.vercel.app/. All 23 public pages matched the sitemap, canonical and social URLs. The default build kept 29 pages noindex and omitted the sitemap. Chrome at 390 and 1440 px measured 64,778 B initial JS and 137,953 B total with Brotli. Gzip measured 75,337 B JS and 148,512 B calculated total. Both mandatory budgets and git diff --check passed. The deferred renderer still triggers the chunk-size advisory.
+
+[Hosted evidence and rollback](docs/hosted.md) · [Candidate evidence and checklist](docs/release.md) · [Deployment and maintenance](docs/deployment.md)
+
 ## Phase 14 · Quality assurance · Owner-accepted
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Git publication, a successful hosted CI run and confirmation that the Node.js 20 deprecation warning is gone remain pending.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Phase 14 closed via PR #15 at ae6647db29d35abb514edee3572f9b48b8dfa18a. Main CI 52217336417 passed. The Node.js 20 Actions warning was resolved in the reported run.
 
 Phase 14 on feat/aether-phase-14 from e734866 corrected SEO metadata and production license notices. GitHub Actions checkout and setup-node moved to Node.js 24-compatible v6. QA found no confirmed release-blocking application defects. Zero new dependencies. Total expenditure was PHP 0.
 

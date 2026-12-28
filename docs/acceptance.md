@@ -207,7 +207,7 @@ The owner accepted lower mean moving FPS and higher laboratory homepage paint an
 
 ## Phase 14 · Quality assurance · Owner-accepted
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Git publication, a successful hosted CI run and confirmation that the Node.js 20 deprecation warning is gone remain pending.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Phase 14 closed via PR #15 at ae6647db29d35abb514edee3572f9b48b8dfa18a. Main CI 52217336417 passed. The Node.js 20 Actions warning was resolved in the reported run.
 
 Phase 14 on feat/aether-phase-14 from e734866 corrected SEO metadata and production license notices. GitHub Actions checkout and setup-node moved to Node.js 24-compatible v6. QA found no confirmed release-blocking application defects. Zero new dependencies. Total expenditure was PHP 0.
 
@@ -216,3 +216,9 @@ ESLint, strict TypeScript, 46/46 unit tests and the production build passed. The
 WebKit skipped links on first Tab even on a control page. Three rapid emulated exports persisted, but the historical intermittent mobile export failure remains unexplained. Physical smartphone qualification, actual Safari behavior, manual screen-reader testing and field Core Web Vitals remain unverified. No full WCAG conformance or additional hardware qualification is claimed. Retain Phase 13 performance trade-offs and Phase 15 production delivery checks.
 
 [Owner preview and outstanding checks](qa.md#owner-preview)
+
+## Phase 15 · Hosted candidate owner-accepted
+
+[Owner checklist and local evidence](release.md#owner-checklist). The owner approved all eight candidate and hosting checks on December 28, 2026, including personal non-commercial use and redistribution rights. Separately authorized first production deployment completed with indexing blocked. [Hosted results](hosted.md). On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Git publication, final production deployment and official v1.0.0 release remain pending.
+
+All seven experiences and 23/23 canonical routes passed. Nine hosted accessibility scans reported zero violations. PNG export measured 1080 × 1920. All 109 recorded source input hashes matched the verified candidate based on ae6647d plus working-tree changes. The manifest predates the indexing edits. Hosted initial JS and homepage sizes were 75.36 and 147.39 KiB with Brotli, and 74.27 and 145.80 KiB with gzip (homepage calculated). Mandatory budgets passed with just 2,677 B of homepage headroom under Brotli. PHP 0 spent. Zero new dependencies. Keep the Phase 14 limitations above.

@@ -72,3 +72,9 @@ Original interface line icons in src/ui/components.tsx and CSS geometry reuse AE
 ## Phase 14 · Runtime notices
 
 Keep THIRD-PARTY-LICENSES.md from the Vite build alongside the font notices and public/FIBER-LICENSE.txt. The installed Fiber package lacks a license file, so its text comes from [upstream 9.8.2](https://github.com/pmndrs/react-three-fiber/blob/v9.8.2/LICENSE). Recheck on version changes. [QA review](qa.md).
+
+## Phase 15 · Public release inventory
+
+Reviewed December 28, 2026. The 1200 × 630 public/social.jpg is a local Chrome capture of the AETHER homepage with a visible credit. It adapts the Saturn poster above through framing, typography, rings and lighting. Preserve the [Solar System Scope / INOVE](https://www.solarsystemscope.com/textures/) source, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution and change notice on redistribution. The [portfolio](portfolio.md) reuses documented local captures.
+
+The three unmodified font files retain their adjacent notices under [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/). The build emits the runtime notices listed above. [Production credits](../public/CREDITS.txt) link the map terms and list all notice paths. Keep visible in-app and exported-image credits. Scientific links provide attribution and do not permit copying third-party imagery or branding.

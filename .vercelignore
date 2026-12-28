@@ -1,0 +1,13 @@
+.env*
+*.log
+coverage/
+dist/
+test-results/
+playwright-report/
+docs/
+e2e/
+.github/
+node_modules/
+*.local
+*.pem
+*.key
