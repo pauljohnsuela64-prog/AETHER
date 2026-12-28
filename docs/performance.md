@@ -105,7 +105,7 @@ Final production Chrome at 390 × 844 and 1440 × 900 measured 76,551 B encoded 
 
 ## Phase 13 · Optimization
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. Git publication and post-merge CI verification are pending.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. PR #14 merged at e734866. Main CI 52144648627 passed.
 
 Initial JavaScript measured 64,778 B with Brotli and 75,337 B with gzip. Chrome measured 137,857 B for the homepage with Brotli. The calculated gzip total is 148,416 B. The minified deferred renderer shrank from 929.80 to 733.40 kB. The gzip estimate replaces the Brotli entry body while keeping the other 73,079 B constant. Both encodings fit 100 KiB JS and 150 KiB total. Brotli meets the preferred 135 KiB page budget with 383 B to spare. Verify actual content negotiation and transfer on the production host in Phase 15.
 

@@ -1,6 +1,6 @@
 # Phase 13 · Optimization
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. Git publication and post-merge CI verification are pending.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. PR #14 merged at e734866. Main CI 52144648627 passed.
 
 Implementation on December 27, 2026 · `feat/aether-phase-13` · PHP 0 expenditure.
 

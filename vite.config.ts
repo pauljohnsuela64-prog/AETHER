@@ -50,5 +50,6 @@ const compressed:Plugin={
 
 export default defineConfig({
   plugins: [react(), catalogue, compressed],
+  build: { license: { fileName: 'THIRD-PARTY-LICENSES.md' } },
   test: { include: ['src/**/*.test.{ts,tsx}'] },
 })

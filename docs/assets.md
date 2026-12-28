@@ -68,3 +68,7 @@ The route and [screenshots](observatory.md) reuse the eight local Phase 07 proce
 ## Phase 12 · Immersive polish
 
 Original interface line icons in src/ui/components.tsx and CSS geometry reuse AETHER's visual language and existing local sky.svg. The evidence in docs/polish consists of local Chrome screenshots of the application at the Phase 11 merge and the Phase 12 working tree. Existing scene and texture credits remain applicable. No additional third-party assets, licenses or remote requests.
+
+## Phase 14 · Runtime notices
+
+Keep THIRD-PARTY-LICENSES.md from the Vite build alongside the font notices and public/FIBER-LICENSE.txt. The installed Fiber package lacks a license file, so its text comes from [upstream 9.8.2](https://github.com/pmndrs/react-three-fiber/blob/v9.8.2/LICENSE). Recheck on version changes. [QA review](qa.md).

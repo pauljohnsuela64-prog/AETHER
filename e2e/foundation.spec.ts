@@ -13,3 +13,18 @@ for (const width of [360, 1280]) {
     expect(errors).toEqual([])
   })
 }
+
+test('production entry describes AETHER and distributes runtime license notices', async ({page,request})=>{
+  await page.goto('/')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',/AETHER/)
+  const notices=await request.get('/THIRD-PARTY-LICENSES.md')
+  expect(notices.ok()).toBe(true)
+  const text=await notices.text()
+  for(const name of ['react','react-dom','three','@react-three/fiber']){
+    expect(text).toContain('## '+name+' - ')
+  }
+  expect(text).toContain('Permission is hereby granted')
+  const fiber=await request.get('/FIBER-LICENSE.txt')
+  expect(fiber.ok()).toBe(true)
+  expect(await fiber.text()).toContain('Copyright (c) 2019-2025 Poimandres')
+})

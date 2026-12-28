@@ -195,7 +195,7 @@ The exact GPU driver rounding behavior remains unidentified. Software rendering 
 
 ## Phase 13 · Optimization · Owner-accepted
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. Git publication and post-merge CI verification are pending. No new dependencies. Total expenditure was PHP 0.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted provisional mobile qualification and the documented performance trade-offs. PR #14 merged at e734866. Main CI 52144648627 passed. No new dependencies. Total expenditure was PHP 0.
 
 Initial JavaScript measured 64,778 B with Brotli and 75,337 B with gzip. Chrome measured 137,857 B for the homepage with Brotli. The calculated gzip total is 148,416 B. The minified deferred renderer shrank from 929.80 to 733.40 kB. On Adaptive Earth at 1920 × 1080, worst P95 was 14.5 ms on the RTX 4060 Laptop and 18.2 ms on Intel UHD. Both recorded zero unnecessary frames during three seconds paused. Each of five round trips returned to 3 textures, 4 geometries and 4 shader programs. WebGL recovered while paused and during playback.
 
@@ -204,3 +204,15 @@ ESLint, strict TypeScript, the production build, 46/46 unit tests and 11/11 perf
 The owner accepted lower mean moving FPS and higher laboratory homepage paint and interaction timings. Mobile results came from touch emulation on the laptop. Physical smartphone qualification remains unverified. Laboratory measurements do not establish field Core Web Vitals. Phase 14 retains the QA backlog. Phase 15 must verify Brotli and gzip delivery on the production host.
 
 [Measurement methods, trade-offs and hardware coverage](phase13.md) · [Regression history](testing.md)
+
+## Phase 14 · Quality assurance · Owner-accepted
+
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Git publication, a successful hosted CI run and confirmation that the Node.js 20 deprecation warning is gone remain pending.
+
+Phase 14 on feat/aether-phase-14 from e734866 corrected SEO metadata and production license notices. GitHub Actions checkout and setup-node moved to Node.js 24-compatible v6. QA found no confirmed release-blocking application defects. Zero new dependencies. Total expenditure was PHP 0.
+
+ESLint, strict TypeScript, 46/46 unit tests and the production build passed. The dependency audit found zero known vulnerabilities. Chromium passed 62 tests in 3.4 minutes with 8 optional skips, zero failures and zero retries. Firefox and WebKit smoke tests covered all seven experiences. Sixteen automated accessibility scans reported zero violations. Initial JavaScript measured 63.26 KiB (64,778 B) and homepage transfer measured 134.79 KiB (138,030 B).
+
+WebKit skipped links on first Tab even on a control page. Three rapid emulated exports persisted, but the historical intermittent mobile export failure remains unexplained. Physical smartphone qualification, actual Safari behavior, manual screen-reader testing and field Core Web Vitals remain unverified. No full WCAG conformance or additional hardware qualification is claimed. Retain Phase 13 performance trade-offs and Phase 15 production delivery checks.
+
+[Owner preview and outstanding checks](qa.md#owner-preview)
