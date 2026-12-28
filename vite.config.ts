@@ -1,3 +1,4 @@
+import { releasePages } from './release.config.ts'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { promisify } from 'node:util'
@@ -49,7 +50,7 @@ const compressed:Plugin={
 }
 
 export default defineConfig({
-  plugins: [react(), catalogue, compressed],
+  plugins: [react(), catalogue, compressed, releasePages],
   build: { license: { fileName: 'THIRD-PARTY-LICENSES.md' } },
   test: { include: ['src/**/*.test.{ts,tsx}'] },
 })

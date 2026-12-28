@@ -2,7 +2,7 @@
 
 December 28, 2026 · feat/aether-phase-14 · baseline e73486640eb4a4c60ee731225169dbadf8e4de0d. Phase 13 closed through PR #14 with passing main run 52144648627.
 
-**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Git publication, a successful hosted CI run and confirmation that the Node.js 20 deprecation warning is gone remain pending.
+**Owner-accepted on December 28, 2026.** All 16/16 acceptance checks passed. The owner explicitly accepted the documented limitations subject to hosted CI verification. Phase 14 closed via PR #15 at ae6647db29d35abb514edee3572f9b48b8dfa18a. Main CI 52217336417 passed. The Node.js 20 Actions warning was resolved in the reported run.
 
 Phase 14 on feat/aether-phase-14 from e734866 corrected SEO metadata and production license notices. GitHub Actions checkout and setup-node moved to Node.js 24-compatible v6. QA found no confirmed release-blocking application defects. Zero new dependencies. Total expenditure was PHP 0.
 
@@ -22,7 +22,7 @@ Chrome also loaded /explore/earth, /discover/orion, /engine, /design-system, /ex
 
 | Finding | Impact | Disposition |
 | --- | --- | --- |
-| Hosted job 161241302217 warned about checkout and setup-node v4 running on forced Node 24 | CI compatibility | Updated both to v6. [Checkout](https://raw.githubusercontent.com/actions/checkout/v6/action.yml) and [setup-node](https://raw.githubusercontent.com/actions/setup-node/v6/action.yml) declare node24. Observed runner 2.338.2 exceeds 2.327.1. Verify warning removal on the next hosted run. |
+| Hosted job 161241302217 warned about checkout and setup-node v4 running on forced Node 24 | CI compatibility | Updated both to v6. [Checkout](https://raw.githubusercontent.com/actions/checkout/v6/action.yml) and [setup-node](https://raw.githubusercontent.com/actions/setup-node/v6/action.yml) declare node24. Observed runner 2.338.2 exceeds 2.327.1. Main CI 52217336417 passed without the warning per the owner. |
 | Built site lacked bundled JS notices | Distribution licensing | Vite now emits THIRD-PARTY-LICENSES.md with ten entries. Nine include license text. FIBER-LICENSE.txt supplies the missing upstream notice for Fiber 9.8.2. Ship both. |
 | Entry document lacked a description | Search snippets | Added a static description. New production test checks metadata and runtime notices. |
 | WebKit first Tab skips link | Keyboard discoverability | First stop was Display preferences. A plain link/button page reproduced link skipping. Verify full keyboard access on Safari. No forced focus or changes to first-Tab assertions. |
@@ -53,4 +53,4 @@ WebKit keyboard behavior and the historical mobile export failure remain open as
 1. From C:\AETHER run `npm run build` then `npm run preview`. Open the printed local URL. Tab and activate Skip to content. Check the preferences dialog, Escape and reduced motion.
 2. Try all gateways and reload a deep link. Save a temporary planet, photo and observation in a separate browser profile. Rename the photo, reload, delete the test items and reload again.
 3. On an available phone try the rapid portrait sequence above. With a screen reader check headings, skip navigation, dialog entry and return, gallery save announcements and accessible science tables. Check actual 200% and 400% zoom. Record device and browser versions.
-4. Before release verify hosted CI, deployment rewrites and HTTP status for unknown paths, site origin and canonical/social metadata, indexing policy, sitemap and production compression. No release action authorized here.
+4. Before release verify candidate CI, deployment routing and HTTP status for unknown paths, site origin and canonical/social metadata, indexing policy, sitemap and production compression. No release action authorized here.
