@@ -1,16 +1,26 @@
 # AETHER progress
 
-## Phase 15 · v1.0.0 hosted candidate · Owner-accepted
+## Phase 15 · Released and closed
+
+[AETHER v1.0.0](https://github.com/pauljohnsuela64-prog/AETHER/releases/tag/v1.0.0) was published on December 28, 2026. All 16 phases (00–15) are complete. Total expenditure was PHP 0.
+
+[PR #16](https://github.com/pauljohnsuela64-prog/AETHER/pull/16) merged at [a6e98e56516400b9a77e16c427c1c37f9fe2f8f0](https://github.com/pauljohnsuela64-prog/AETHER/commit/a6e98e56516400b9a77e16c427c1c37f9fe2f8f0). [Main CI 52227228871](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52227228871) and [tag CI 52245460764](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52245460764) passed. The annotated tag v1.0.0 resolves to that commit. The public release is neither a draft nor a prerelease.
+
+[Production](https://aether-three-flame.vercel.app/) runs dpl_ETZWEiAw8tP6dbDd6v3Ev93WboyK on Vercel Hobby. All 109 deployment input hashes matched the published build inputs. The 23 public URLs returned HTTP 200 with matching canonical tags and indexing enabled. [robots.txt](https://aether-three-flame.vercel.app/robots.txt) allows crawling and names the [sitemap](https://aether-three-flame.vercel.app/sitemap.xml). Preview protection remains in place.
+
+[Final verification and rollback](docs/hosted.md) · [Accepted limitations](docs/release-notes.md). Closure documentation follows the release commit separately.
+
+## Phase 15 · Historical candidate verification
 
 December 28, 2026 · feat/aether-phase-15 from ae6647d. Prepared Vite static entries, Vercel configuration, security headers, 23 canonical routes, production-only sitemap, social card and distribution notices. No dependencies added. PHP 0 spent.
 
 Lint, strict TypeScript, 48/48 unit tests, production build and npm audit passed. One Chrome run passed 62 tests in 3.4 minutes with 8 optional skips and no failures or retries. Local cold loads measured 64,778 B JS and 137,926 B total. Gzip measured 75,337 B JS and 148,485 B calculated total. Prior QA and performance limitations remain.
 
-The owner approved all eight candidate and hosting checks on December 28, 2026, including personal non-commercial use and asset rights. Vercel requires production for the first deployment. The owner separately authorized that initial deployment with indexing disabled. The owner accepted the controlled candidate at [aether-three-flame.vercel.app](https://aether-three-flame.vercel.app). Deployment dpl_D8DN3De3VfBnPEhV6bLQ39mRJZeW is READY on Hobby. Cost PHP 0. No official release, Git publication or tag.
+The owner approved all eight candidate and hosting checks on December 28, 2026, including personal non-commercial use and asset rights. Vercel requires production for the first deployment. The owner separately authorized that initial deployment with indexing disabled. The owner accepted the controlled candidate at [aether-three-flame.vercel.app](https://aether-three-flame.vercel.app). Deployment dpl_D8DN3De3VfBnPEhV6bLQ39mRJZeW is READY on Hobby. Cost PHP 0. The candidate preceded Git publication and tagging.
 
-Direct loads, refreshes, Workshop, gallery, observations, WebGL and static fallback passed. The live candidate remains noindex until replaced. First-deployment recovery requires authorization to pause the project or deploy a correction. No prior deployment is available for rollback.
+Direct loads, refreshes, Workshop, gallery, observations, WebGL and static fallback passed. The original candidate blocked indexing until replaced. First-deployment recovery requires authorization to pause the project or deploy a correction. No earlier deployment existed at that time.
 
-On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Git publication, final production deployment and official v1.0.0 release remain pending.
+On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Publication followed the candidate checks recorded here.
 
 All seven experiences and 23/23 canonical routes passed. Nine hosted accessibility scans reported zero violations. PNG export measured 1080 × 1920. All 109 recorded source input hashes matched the verified candidate based on ae6647d plus working-tree changes. The manifest predates the indexing edits. Hosted initial JS and homepage sizes were 75.36 and 147.39 KiB with Brotli, and 74.27 and 145.80 KiB with gzip (homepage calculated). Mandatory budgets passed with just 2,677 B of homepage headroom under Brotli. PHP 0 spent. Zero new dependencies.
 

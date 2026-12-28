@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 · Unreleased
+## [1.0.0](https://github.com/pauljohnsuela64-prog/AETHER/releases/tag/v1.0.0) · December 28, 2026
 
 ### Added
 
@@ -13,4 +13,4 @@
 - Deferred rendering, adaptive quality, resource cleanup and WebGL recovery.
 - Preserved first-Tab focus handling, gallery transaction synchronization, camera reset, contrast corrections and isolated deterministic screenshot coverage.
 
-See [release notes](docs/release-notes.md), [QA limitations](docs/qa.md) and [candidate evidence](docs/release.md).
+See [release notes](docs/release-notes.md), [QA limitations](docs/qa.md) and [release evidence](docs/release.md).

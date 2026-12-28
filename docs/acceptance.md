@@ -217,8 +217,14 @@ WebKit skipped links on first Tab even on a control page. Three rapid emulated e
 
 [Owner preview and outstanding checks](qa.md#owner-preview)
 
-## Phase 15 · Hosted candidate owner-accepted
+## Phase 15 · Release accepted and closed
 
-[Owner checklist and local evidence](release.md#owner-checklist). The owner approved all eight candidate and hosting checks on December 28, 2026, including personal non-commercial use and redistribution rights. Separately authorized first production deployment completed with indexing blocked. [Hosted results](hosted.md). On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Git publication, final production deployment and official v1.0.0 release remain pending.
+[AETHER v1.0.0](https://github.com/pauljohnsuela64-prog/AETHER/releases/tag/v1.0.0) was published on December 28, 2026. All 16 phases (00–15) are complete. Total expenditure was PHP 0.
+
+[PR #16](https://github.com/pauljohnsuela64-prog/AETHER/pull/16) merged at [a6e98e56516400b9a77e16c427c1c37f9fe2f8f0](https://github.com/pauljohnsuela64-prog/AETHER/commit/a6e98e56516400b9a77e16c427c1c37f9fe2f8f0). [Main CI 52227228871](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52227228871) and [tag CI 52245460764](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52245460764) passed. The annotated tag v1.0.0 resolves to that commit. The public release is neither a draft nor a prerelease.
+
+### Candidate checks
+
+[Owner checklist and local evidence](release.md#owner-checklist). The owner approved all eight candidate and hosting checks on December 28, 2026, including personal non-commercial use and redistribution rights. Separately authorized first production deployment completed with indexing blocked. [Hosted results](hosted.md). On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. The release followed the production checks recorded in [hosted evidence](hosted.md).
 
 All seven experiences and 23/23 canonical routes passed. Nine hosted accessibility scans reported zero violations. PNG export measured 1080 × 1920. All 109 recorded source input hashes matched the verified candidate based on ae6647d plus working-tree changes. The manifest predates the indexing edits. Hosted initial JS and homepage sizes were 75.36 and 147.39 KiB with Brotli, and 74.27 and 145.80 KiB with gzip (homepage calculated). Mandatory budgets passed with just 2,677 B of homepage headroom under Brotli. PHP 0 spent. Zero new dependencies. Keep the Phase 14 limitations above.

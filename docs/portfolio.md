@@ -8,7 +8,7 @@ AETHER is an interactive astronomy lab built with React, TypeScript and Three.js
 
 [Source repository](https://github.com/pauljohnsuela64-prog/AETHER) · [Release notes](release-notes.md) · [Technical evidence](release.md)
 
-[Hosted candidate](https://aether-three-flame.vercel.app/) accepted by the owner on December 28, 2026. Hold portfolio publication and release links until approval. Use the approved origin with /explore/saturn, /discover/orion and /simulate for a short guided tour.
+[Live application](https://aether-three-flame.vercel.app/) · [v1.0.0 release](https://github.com/pauljohnsuela64-prog/AETHER/releases/tag/v1.0.0) · December 28, 2026. Use the approved origin with /explore/saturn, /discover/orion and /simulate for a short guided tour.
 
 ## Selected project captures
 

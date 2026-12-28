@@ -1,8 +1,18 @@
-# AETHER v1.0.0 · Release candidate report
+# AETHER v1.0.0 · Release report
 
-**Approved 8/8 on December 28, 2026.** [Hosted candidate evidence and recovery](hosted.md). On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Git publication, final production deployment and official v1.0.0 release remain pending. Prepared December 28, 2026 on feat/aether-phase-15 from ae6647db29d35abb514edee3572f9b48b8dfa18a. Phase 14 closed through PR #15. Main CI 52217336417 passed with the Node.js 20 Actions warning resolved in the reported run. That evidence covers the baseline only.
+[AETHER v1.0.0](https://github.com/pauljohnsuela64-prog/AETHER/releases/tag/v1.0.0) was published on December 28, 2026. All 16 phases (00–15) are complete. Total expenditure was PHP 0.
 
-The first production deployment is a controlled release candidate with indexing blocked. No Git publication, tag or GitHub release. Zero new dependencies and PHP 0 expenditure. Package metadata targets 1.0.0 and remains private.
+[PR #16](https://github.com/pauljohnsuela64-prog/AETHER/pull/16) merged at [a6e98e56516400b9a77e16c427c1c37f9fe2f8f0](https://github.com/pauljohnsuela64-prog/AETHER/commit/a6e98e56516400b9a77e16c427c1c37f9fe2f8f0). [Main CI 52227228871](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52227228871) and [tag CI 52245460764](https://github.com/pauljohnsuela64-prog/AETHER/actions/runs/52245460764) passed. The annotated tag v1.0.0 resolves to that commit. The public release is neither a draft nor a prerelease.
+
+[Production](https://aether-three-flame.vercel.app/) runs dpl_ETZWEiAw8tP6dbDd6v3Ev93WboyK on Vercel Hobby. All 109 deployment input hashes matched the published build inputs. The 23 public URLs returned HTTP 200 with matching canonical tags and indexing enabled. [robots.txt](https://aether-three-flame.vercel.app/robots.txt) allows crawling and names the [sitemap](https://aether-three-flame.vercel.app/sitemap.xml). Preview protection remains in place.
+
+[Release notes and accepted limitations](release-notes.md) · [Production checks and recovery](hosted.md)
+
+## Candidate history
+
+**Approved 8/8 on December 28, 2026.** [Hosted candidate evidence and recovery](hosted.md). On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Prepared December 28, 2026 on feat/aether-phase-15 from ae6647db29d35abb514edee3572f9b48b8dfa18a. Phase 14 closed through PR #15. Main CI 52217336417 passed with the Node.js 20 Actions warning resolved in the reported run. That evidence covers the baseline only.
+
+The first production deployment was a controlled release candidate with indexing blocked. It preceded Git publication, tagging and release. Zero new dependencies and PHP 0 expenditure. Package metadata targets 1.0.0 and remains private.
 
 ## Final indexing rehearsal
 
@@ -43,7 +53,7 @@ Both profiles fit. The gzip estimate leaves **5,115 B**. Chrome continued to cho
 - [x] Confirm personal non-commercial eligibility, asset redistribution rights and Hobby hosting.
 - [x] Accept documented limits, local budget margin and first-deployment rollback constraints.
 - [x] Accept the hosted candidate, its limitations and margins, and authorize final production indexing (16/16).
-- [ ] Separately authorize Git publication. Require successful candidate CI and verify the intended commit.
+- [x] Verify Git publication, approved commit and successful main CI.
 - [x] Verify the original candidate under its blocked indexing policy and [record hosted results](hosted.md).
-- [ ] Obtain approval for final production deployment, record the new ID and revision, then repeat [hosted checks](deployment.md#exact-production-verification-after-deployment) including indexing and budgets.
-- [ ] Confirm the final public links and obtain separate approval for tag and GitHub release publication. Leave the closure record open until verified.
+- [x] Obtain approval for final production deployment, record the new ID and revision, then repeat [hosted checks](deployment.md#exact-production-verification-after-deployment) including indexing and budgets.
+- [x] Confirm owner authorization, remote annotated tag, tag CI, public stable release and live indexing. Close Phase 15.

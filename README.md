@@ -1,8 +1,10 @@
 # AETHER
 
-**v1.0.0 release candidate** · [Hosted candidate](https://aether-three-flame.vercel.app/) · [Verification and rollback](docs/hosted.md). On December 28, 2026 the owner accepted the hosted candidate (16/16 checks), authorized final production indexing and accepted the documented limitations and narrow transfer margins. Git publication, final production deployment and official v1.0.0 release remain pending.
+**[Explore AETHER](https://aether-three-flame.vercel.app/)** · [v1.0.0](https://github.com/pauljohnsuela64-prog/AETHER/releases/tag/v1.0.0) · [Production verification and rollback](docs/hosted.md)
 
-[Release report and owner checklist](docs/release.md) · [Hosting, rollback and verification](docs/deployment.md) · [Changelog](CHANGELOG.md) · [Draft release notes](docs/release-notes.md) · [Portfolio screenshots](docs/portfolio.md)
+Released December 28, 2026. All 16 phases are complete. Total expenditure was PHP 0.
+
+[Release report and owner checklist](docs/release.md) · [Hosting, rollback and verification](docs/deployment.md) · [Changelog](CHANGELOG.md) · [Release notes](docs/release-notes.md) · [Portfolio screenshots](docs/portfolio.md)
 
 ![AETHER homepage with Saturn and its rings](public/social.jpg)
 
